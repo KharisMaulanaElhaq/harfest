@@ -15,8 +15,14 @@
                 </p>
             </div>
 
-            <!-- Filter Tabs -->
-            <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-300 text-xs font-display">
+            <!-- Filter Tabs & Payment Settings Link -->
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('admin.payment-settings.edit') }}"
+                   class="px-3 py-1.5 rounded-xl border-2 border-hf-purple-900 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 text-xs font-display shadow-hard-xs transition-colors">
+                    🏦 Atur Rekening & QRIS
+                </a>
+
+                <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-300 text-xs font-display">
                 <a href="{{ route('admin.payments.index', ['status' => 'pending']) }}" 
                    class="px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $statusFilter === 'pending' ? 'bg-hf-purple-900 text-hf-yellow-400 shadow-xs' : 'text-slate-600 hover:text-hf-purple-900' }}">
                     <span>Menunggu</span>
@@ -41,6 +47,7 @@
                    class="px-3 py-1.5 rounded-lg transition-colors {{ $statusFilter === 'all' ? 'bg-hf-purple-900 text-hf-yellow-400 shadow-xs' : 'text-slate-600 hover:text-hf-purple-900' }}">
                     Semua
                 </a>
+                </div>
             </div>
         </div>
 

@@ -27,6 +27,10 @@ class Event extends Model
         'status',
         'sales_open_at',
         'sales_close_at',
+        'bank_name',
+        'bank_account_number',
+        'bank_account_holder',
+        'qris_image',
     ];
 
     protected function casts(): array
@@ -47,7 +51,7 @@ class Event extends Model
                 $event->edition = (static::max('edition') ?? 0) + 1;
             }
             if (empty($event->slug)) {
-                $event->slug = 'vol-' . $event->edition;
+                $event->slug = 'vol-'.$event->edition;
             }
             if (empty($event->status)) {
                 $event->status = EventStatus::Draft;
@@ -132,7 +136,7 @@ class Event extends Model
     public function logoUrl(): string
     {
         if ($this->logo && Storage::disk('public')->exists($this->logo)) {
-            return asset('storage/' . $this->logo);
+            return asset('storage/'.$this->logo);
         }
 
         return asset('images/brand/harfest-logo.png');
@@ -144,7 +148,54 @@ class Event extends Model
     public function bannerUrl(): ?string
     {
         if ($this->banner && Storage::disk('public')->exists($this->banner)) {
-            return asset('storage/' . $this->banner);
+            return asset('storage/'.$this->banner);
+        }
+
+        return null;
+    }
+
+    /**
+     * Return configured bank name or fall back to global config.
+     */
+    public function paymentBankName(): string
+    {
+        return filled($this->bank_name)
+            ? $this->bank_name
+            : (string) config('harfest.bank.name', 'BCA');
+    }
+
+    /**
+     * Return configured bank account number or fall back to global config.
+     */
+    public function paymentAccountNumber(): string
+    {
+        return filled($this->bank_account_number)
+            ? $this->bank_account_number
+            : (string) config('harfest.bank.account_number', '1234567890');
+    }
+
+    /**
+     * Return configured bank account holder or fall back to global config.
+     */
+    public function paymentAccountHolder(): string
+    {
+        return filled($this->bank_account_holder)
+            ? $this->bank_account_holder
+            : (string) config('harfest.bank.account_holder', 'Panitia Harfest');
+    }
+
+    /**
+     * Return uploaded QRIS image URL or fall back to configured static image if it exists.
+     */
+    public function qrisImageUrl(): ?string
+    {
+        if ($this->qris_image && Storage::disk('public')->exists($this->qris_image)) {
+            return asset('storage/'.$this->qris_image);
+        }
+
+        $fallbackPath = config('harfest.qris_image');
+        if ($fallbackPath && file_exists(public_path($fallbackPath))) {
+            return asset($fallbackPath);
         }
 
         return null;
