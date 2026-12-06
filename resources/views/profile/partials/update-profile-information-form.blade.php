@@ -39,7 +39,11 @@
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-medium text-sm text-green-600">
+                        <p x-data="{ show: true }"
+                           x-show="show"
+                           x-init="setTimeout(() => show = false, 3000)"
+                           x-transition
+                           class="mt-2 font-medium text-sm text-green-600">
                             {{ __('A new verification link has been sent to your email address.') }}
                         </p>
                     @endif
@@ -55,7 +59,7 @@
                     x-data="{ show: true }"
                     x-show="show"
                     x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
+                    x-init="setTimeout(() => show = false, 3000)"
                     class="text-sm text-gray-600"
                 >{{ __('Saved.') }}</p>
             @endif

@@ -134,6 +134,15 @@
                             <span>Lineup Band</span>
                         </div>
                     </a>
+
+                    <!-- Kelola Pengguna -->
+                    <a href="{{ route('admin.users.index') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.users.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <span class="text-lg">👥</span>
+                            <span>Kelola Pengguna</span>
+                        </div>
+                    </a>
                     @endcan
 
                     <!-- Scanner Check-in (FR-20) -->
@@ -209,20 +218,40 @@
 
             <!-- Notification Messages -->
             @if (session('success'))
-                <div class="mx-4 sm:mx-6 mt-4 p-4 bg-emerald-50 border-3 border-emerald-500 rounded-2xl shadow-hard-sm text-emerald-950 flex items-center justify-between">
+                <div x-data="{ show: true }"
+                     x-show="show"
+                     x-init="setTimeout(() => show = false, 3000)"
+                     x-transition:leave="transition ease-in duration-300"
+                     x-transition:leave-start="opacity-100 translate-y-0"
+                     x-transition:leave-end="opacity-0 -translate-y-2"
+                     class="mx-4 sm:mx-6 mt-4 p-4 bg-emerald-50 border-3 border-emerald-500 rounded-2xl shadow-hard-sm text-emerald-950 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <span class="text-xl">✅</span>
                         <span class="font-sans font-bold text-sm">{{ session('success') }}</span>
                     </div>
+                    <button type="button" @click="show = false" aria-label="Tutup notifikasi"
+                            class="text-emerald-700 hover:text-emerald-950 font-bold text-lg leading-none px-1 cursor-pointer">
+                        &times;
+                    </button>
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="mx-4 sm:mx-6 mt-4 p-4 bg-rose-50 border-3 border-rose-500 rounded-2xl shadow-hard-sm text-rose-950 flex items-center justify-between">
+                <div x-data="{ show: true }"
+                     x-show="show"
+                     x-init="setTimeout(() => show = false, 3000)"
+                     x-transition:leave="transition ease-in duration-300"
+                     x-transition:leave-start="opacity-100 translate-y-0"
+                     x-transition:leave-end="opacity-0 -translate-y-2"
+                     class="mx-4 sm:mx-6 mt-4 p-4 bg-rose-50 border-3 border-rose-500 rounded-2xl shadow-hard-sm text-rose-950 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <span class="text-xl">⚠️</span>
                         <span class="font-sans font-bold text-sm">{{ session('error') }}</span>
                     </div>
+                    <button type="button" @click="show = false" aria-label="Tutup notifikasi"
+                            class="text-rose-700 hover:text-rose-950 font-bold text-lg leading-none px-1 cursor-pointer">
+                        &times;
+                    </button>
                 </div>
             @endif
 
