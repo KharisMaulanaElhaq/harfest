@@ -13,6 +13,7 @@
             history: [],
             scannerRunning: false,
             scanner: null,
+            cameraError: null,
             audioEnabled: true,
 
             init() {
@@ -67,6 +68,7 @@
                 const qrReaderElement = document.getElementById('qr-reader');
                 if (!qrReaderElement) return;
 
+                this.cameraError = null;
                 this.scanner = new Html5Qrcode('qr-reader');
                 const config = { fps: 10, qrbox: { width: 250, height: 250 } };
 
@@ -83,9 +85,11 @@
                     }
                 ).then(() => {
                     this.scannerRunning = true;
+                    this.cameraError = null;
                 }).catch((err) => {
-                    console.error('Failed to start camera scanner:', err);
+                    console.warn('Camera scanner unavailable:', err);
                     this.scannerRunning = false;
+                    this.cameraError = 'Kamera tidak tersedia atau izin kamera ditolak. Silakan gunakan Input Manual.';
                 });
             },
 
@@ -256,6 +260,19 @@
                     <!-- Video Viewfinder Container -->
                     <div class="relative bg-black rounded-2xl overflow-hidden border-2 border-hf-purple-900 aspect-square flex items-center justify-center">
                         <div id="qr-reader" class="w-full h-full"></div>
+
+                        <!-- Camera Error / Permission Fallback -->
+                        <div x-show="cameraError && !scannerRunning"
+                             style="display: none;"
+                             class="absolute inset-0 bg-slate-900/95 p-6 flex flex-col items-center justify-center text-center text-white space-y-3 z-10">
+                            <span class="text-4xl">📷</span>
+                            <p class="text-xs sm:text-sm font-sans text-slate-200 max-w-xs" x-text="cameraError"></p>
+                            <button type="button"
+                                    @click="switchTab('manual')"
+                                    class="px-4 py-2 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 cursor-pointer">
+                                Beralih ke Input Manual
+                            </button>
+                        </div>
 
                         <!-- Processing overlay -->
                         <div x-show="isProcessing" 

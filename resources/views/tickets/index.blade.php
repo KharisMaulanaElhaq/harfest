@@ -16,6 +16,9 @@
 
             <!-- Tickets Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                @php
+                    $isSalesOpen = $event?->isSalesOpen() ?? false;
+                @endphp
                 @forelse ($ticketTypes as $index => $type)
                     @php
                         $remaining = $type->remaining_quota;
@@ -95,7 +98,11 @@
 
                             <!-- Action -->
                             <div class="pt-4 border-t-2 border-gray-100">
-                                @if ($isSoldOut)
+                                @if (! $isSalesOpen)
+                                    <button disabled class="w-full py-3 bg-gray-300 text-gray-600 border-3 border-gray-400 rounded-2xl font-display text-base uppercase tracking-wider cursor-not-allowed select-none">
+                                        Penjualan Ditutup 🔒
+                                    </button>
+                                @elseif ($isSoldOut)
                                     <button disabled class="w-full py-3 bg-gray-300 text-gray-500 border-3 border-gray-400 rounded-2xl font-display text-base uppercase tracking-wider cursor-not-allowed select-none">
                                         Tiket Sold Out 🚫
                                     </button>

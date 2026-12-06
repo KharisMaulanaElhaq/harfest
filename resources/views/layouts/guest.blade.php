@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="overflow-x-hidden">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ isset($title) ? $title . ' - Harfest' : 'Masuk / Daftar - Harfest 2026' }}</title>
+    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest') : 'Masuk / Daftar - Harfest 2026' }}</title>
 
     <!-- Google Fonts: Montserrat & Lilita One -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,12 +26,12 @@
     <!-- Container with Mascots -->
     <div class="w-full max-w-md relative">
         <!-- Floating Retro Device Mascot (Top-Left) -->
-        <div class="absolute -top-12 -left-8 md:-left-12 z-20 pointer-events-none">
+        <div class="absolute -top-12 -left-3 sm:-left-8 md:-left-12 z-20 pointer-events-none">
             <x-mascot type="retro" size="md" />
         </div>
 
         <!-- Floating Blob Mascot (Top-Right) -->
-        <div class="absolute -top-14 -right-6 md:-right-10 z-20 pointer-events-none">
+        <div class="absolute -top-14 -right-3 sm:-right-6 md:-right-10 z-20 pointer-events-none">
             <x-mascot type="blob" size="md" />
         </div>
 

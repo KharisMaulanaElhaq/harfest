@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ isset($title) ? $title . ' - Harfest Admin' : 'Admin Panel - Harfest 2026' }}</title>
+    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest Admin') : 'Admin Panel - Harfest 2026' }}</title>
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Google Fonts: Montserrat & Lilita One -->

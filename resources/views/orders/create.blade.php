@@ -60,6 +60,20 @@
                       class="p-6 sm:p-8 space-y-6">
                     @csrf
 
+                    @if ($errors->has('event') || $errors->has('order') || $errors->any())
+                        <div class="p-4 bg-rose-50 text-rose-900 border-2 border-rose-500 rounded-2xl text-xs sm:text-sm font-sans space-y-1">
+                            <p class="font-bold flex items-center gap-2">
+                                <span>⚠️</span>
+                                <span>Pesanan tidak dapat diproses:</span>
+                            </p>
+                            <ul class="list-disc list-inside space-y-0.5">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <input type="hidden" name="ticket_type_id" value="{{ $ticketType->id }}">
 
                     <!-- Pemesan Info (Readonly) -->
