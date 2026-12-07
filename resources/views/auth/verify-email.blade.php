@@ -11,7 +11,13 @@
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 p-3 bg-emerald-100 border-2 border-emerald-500 rounded-xl font-medium text-sm text-emerald-800 text-center">
+        <div x-data="{ show: true }"
+             x-show="show"
+             x-init="setTimeout(() => show = false, 3000)"
+             x-transition:leave="transition ease-in duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="mb-4 p-3 bg-emerald-100 border-2 border-emerald-500 rounded-xl font-medium text-sm text-emerald-800 text-center">
             Tautan verifikasi baru telah dikirimkan ke email yang kamu daftarkan.
         </div>
     @endif
