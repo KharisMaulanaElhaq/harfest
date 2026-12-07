@@ -128,6 +128,14 @@
                                 </p>
                             </div>
 
+                            @php
+                                $orderEvent = $order->ticketType?->event ?? $order->event;
+                                $bankName = $orderEvent?->paymentBankName() ?? config('harfest.bank.name');
+                                $bankAccount = $orderEvent?->paymentAccountNumber() ?? config('harfest.bank.account_number');
+                                $bankHolder = $orderEvent?->paymentAccountHolder() ?? config('harfest.bank.account_holder');
+                                $qrisImageUrl = $orderEvent?->qrisImageUrl();
+                            @endphp
+
                             <!-- Rekening Panitia & QRIS Card -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                                 <!-- Rekening Bank -->
@@ -135,7 +143,7 @@
                                     <div>
                                         <div class="flex items-center justify-between mb-2">
                                             <span class="font-display text-lg text-hf-purple-900 uppercase">
-                                                Transfer Bank {{ config('harfest.bank.name') }}
+                                                Transfer Bank {{ $bankName }}
                                             </span>
                                             <span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-xs font-bold rounded-lg">
                                                 Manual
@@ -145,10 +153,10 @@
                                         <p class="text-xs text-gray-500 font-sans">Nomor Rekening Resmi Panitia:</p>
                                         <div class="flex items-center justify-between mt-1 p-2 bg-purple-50 rounded-xl border border-purple-200">
                                             <span class="font-display text-xl text-hf-purple-900 tracking-wider">
-                                                {{ config('harfest.bank.account_number') }}
+                                                {{ $bankAccount }}
                                             </span>
                                             <button type="button" 
-                                                    @click="navigator.clipboard.writeText('{{ config('harfest.bank.account_number') }}'); copied = true; setTimeout(() => copied = false, 2000)"
+                                                    @click="navigator.clipboard.writeText('{{ $bankAccount }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                     class="px-2.5 py-1 bg-hf-yellow-400 text-hf-purple-900 text-xs font-display rounded-lg border border-hf-purple-900 hover:bg-hf-yellow-500">
                                                 <span x-show="!copied">Salin</span>
                                                 <span x-show="copied" style="display: none;">✓</span>
@@ -156,7 +164,7 @@
                                         </div>
 
                                         <p class="text-xs text-gray-600 font-sans mt-2">
-                                            Atas Nama: <strong>{{ config('harfest.bank.account_holder') }}</strong>
+                                            Atas Nama: <strong>{{ $bankHolder }}</strong>
                                         </p>
                                     </div>
 
@@ -175,13 +183,21 @@
                                             Scan via BCA, Mandiri, GoPay, OVO, Dana, ShopeePay
                                         </p>
                                         
-                                        <!-- QRIS Placeholder Box -->
-                                        <div class="w-36 h-36 bg-gray-100 rounded-2xl border-2 border-dashed border-hf-purple-900 p-2 flex flex-col items-center justify-center mx-auto shadow-sm">
-                                            <svg class="w-20 h-20 text-hf-purple-900 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                                            </svg>
-                                            <span class="text-[10px] text-gray-500 font-sans mt-1">QRIS Panitia</span>
-                                        </div>
+                                        <!-- QRIS Image or Placeholder Box -->
+                                        @if ($qrisImageUrl)
+                                            <div class="w-40 h-40 bg-white rounded-2xl border-2 border-hf-purple-900 p-1.5 flex items-center justify-center mx-auto shadow-sm overflow-hidden">
+                                                <img src="{{ $qrisImageUrl }}"
+                                                     alt="QRIS Panitia Harfest"
+                                                     class="w-full h-full object-contain rounded-xl">
+                                            </div>
+                                        @else
+                                            <div class="w-36 h-36 bg-gray-100 rounded-2xl border-2 border-dashed border-hf-purple-900 p-2 flex flex-col items-center justify-center mx-auto shadow-sm">
+                                                <svg class="w-20 h-20 text-hf-purple-900 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                                                </svg>
+                                                <span class="text-[10px] text-gray-500 font-sans mt-1">QRIS Panitia</span>
+                                            </div>
+                                        @endif
                                     </div>
 
                                     <span class="text-[11px] text-gray-500 mt-3">
@@ -371,7 +387,10 @@
                                             Unggah Ulang Bukti Pembayaran
                                         </h4>
                                         <p class="text-xs text-gray-600 font-sans">
-                                            Total yang harus ditransfer: <strong class="text-hf-purple-900 font-black">Rp{{ number_format($order->total_price, 0, ',', '.') }}</strong> ke {{ config('harfest.bank.name') }} ({{ config('harfest.bank.account_number') }})
+                                            @php
+                                                $reuploadEvent = $order->ticketType?->event ?? $order->event;
+                                            @endphp
+                                            Total yang harus ditransfer: <strong class="text-hf-purple-900 font-black">Rp{{ number_format($order->total_price, 0, ',', '.') }}</strong> ke {{ $reuploadEvent?->paymentBankName() ?? config('harfest.bank.name') }} ({{ $reuploadEvent?->paymentAccountNumber() ?? config('harfest.bank.account_number') }})
                                         </p>
                                     </div>
                                 </div>

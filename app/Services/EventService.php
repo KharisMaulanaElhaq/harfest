@@ -64,7 +64,7 @@ class EventService
         return DB::transaction(function () use ($source) {
             $maxEdition = (int) (Event::max('edition') ?? 1);
             $newEdition = $maxEdition + 1;
-            $newSlug = 'vol-' . $newEdition;
+            $newSlug = 'vol-'.$newEdition;
 
             // Ensure unique slug
             $counter = 1;
@@ -87,6 +87,10 @@ class EventService
                 'status' => EventStatus::Draft,
                 'sales_open_at' => null,
                 'sales_close_at' => null,
+                'bank_name' => $source->bank_name,
+                'bank_account_number' => $source->bank_account_number,
+                'bank_account_holder' => $source->bank_account_holder,
+                'qris_image' => null,
             ]);
 
             // Duplicate ticket types

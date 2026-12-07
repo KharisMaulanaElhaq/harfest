@@ -113,7 +113,10 @@
                         </div>
                         <div>
                             <span class="text-slate-500 block">Rekening Tujuan Panitia:</span>
-                            <span class="text-slate-800 font-medium">{{ config('harfest.bank.name') }} - {{ config('harfest.bank.account_number') }}</span>
+                            @php
+                                $paymentEvent = $payment->order->event ?? $payment->order->ticketType?->event;
+                            @endphp
+                            <span class="text-slate-800 font-medium">{{ $paymentEvent?->paymentBankName() ?? config('harfest.bank.name') }} - {{ $paymentEvent?->paymentAccountNumber() ?? config('harfest.bank.account_number') }}</span>
                         </div>
                     </div>
                 </div>

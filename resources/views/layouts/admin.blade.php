@@ -96,6 +96,15 @@
                             </span>
                         @endif
                     </a>
+
+                    <!-- Pengaturan Pembayaran -->
+                    <a href="{{ route('admin.payment-settings.edit') }}"
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.payment-settings.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <span class="text-lg">🏦</span>
+                            <span>Rekening & QRIS</span>
+                        </div>
+                    </a>
                     @endcan
 
                     <!-- Data Pesanan & Ekspor -->

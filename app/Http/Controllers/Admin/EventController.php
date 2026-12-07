@@ -36,7 +36,7 @@ class EventController extends Controller
     public function create(): View
     {
         $nextEdition = (Event::max('edition') ?? 0) + 1;
-        $defaultSlug = 'vol-' . $nextEdition;
+        $defaultSlug = 'vol-'.$nextEdition;
 
         return view('admin.events.create', compact('nextEdition', 'defaultSlug'));
     }
@@ -51,7 +51,7 @@ class EventController extends Controller
             $request->merge(['edition' => $nextEd]);
         }
         if (! $request->filled('slug')) {
-            $request->merge(['slug' => 'vol-' . $request->input('edition')]);
+            $request->merge(['slug' => 'vol-'.$request->input('edition')]);
         }
         if (! $request->filled('status')) {
             $request->merge(['status' => EventStatus::Draft->value]);
@@ -212,6 +212,10 @@ class EventController extends Controller
 
         if ($event->banner && Storage::disk('public')->exists($event->banner)) {
             Storage::disk('public')->delete($event->banner);
+        }
+
+        if ($event->qris_image && Storage::disk('public')->exists($event->qris_image)) {
+            Storage::disk('public')->delete($event->qris_image);
         }
 
         $event->delete();
