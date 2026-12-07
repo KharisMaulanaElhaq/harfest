@@ -32,6 +32,12 @@ class OrderController extends Controller
      */
     public function create(TicketType $ticketType): View|RedirectResponse
     {
+        $event = $ticketType->event;
+
+        if (! $event || ! $event->isSalesOpen()) {
+            return redirect()->route('tickets.index')->with('error', 'Penjualan tiket untuk event ini sedang tidak dibuka atau sudah ditutup.');
+        }
+
         if (! $ticketType->is_active) {
             return redirect()->route('tickets.index')->with('error', 'Kategori tiket ini sedang tidak aktif.');
         }
@@ -39,8 +45,6 @@ class OrderController extends Controller
         if ($ticketType->remaining_quota <= 0) {
             return redirect()->route('tickets.index')->with('error', 'Maaf, kuota tiket kategori ini sudah habis (Sold Out).');
         }
-
-        $event = $ticketType->event;
 
         return view('orders.create', compact('ticketType', 'event'));
     }

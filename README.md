@@ -99,6 +99,7 @@ Tampilan web ini terinspirasi langsung dari feed Instagram `@harkatnegerifest`:
 | Role | Email | Password | Akses |
 |---|---|---|---|
 | **Administrator** | `admin@harfest.test` | `password` | Akses penuh dashboard, CRUD, verifikasi, dan gate check-in |
+| **Staff** | `staff@harfest.test` | `password` | Dashboard, verifikasi, dan gate check-in |
 | **User (Demo)** | `user@harfest.test` | `password` | Pemesanan tiket, upload bukti, riwayat, dan e-tiket |
 
 ---

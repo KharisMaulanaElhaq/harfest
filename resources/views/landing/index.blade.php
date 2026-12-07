@@ -214,6 +214,9 @@
 
             <!-- 3 Ticket Cards Grid (Dynamic Prices from Database) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                @php
+                    $isSalesOpen = $event?->isSalesOpen() ?? false;
+                @endphp
                 @forelse ($ticketTypes as $index => $type)
                     @php
                         $remaining = $type->remaining_quota;
@@ -294,19 +297,23 @@
 
                             <!-- Buy Button with SVG Icon (Montserrat 800) -->
                             <div class="pt-4 border-t-2 border-gray-100">
-                                @if ($isSoldOut)
+                                @if (! $isSalesOpen)
+                                    <button disabled class="w-full py-3.5 bg-gray-300 text-gray-600 border-3 border-gray-400 rounded-2xl font-sans font-bold text-base uppercase tracking-wider cursor-not-allowed select-none">
+                                        Penjualan Ditutup
+                                    </button>
+                                @elseif ($isSoldOut)
                                     <button disabled class="w-full py-3.5 bg-gray-300 text-gray-500 border-3 border-gray-400 rounded-2xl font-sans font-bold text-base uppercase tracking-wider cursor-not-allowed select-none">
                                         Tiket Sold Out
                                     </button>
                                 @else
                                     @auth
                                         <a href="{{ route('orders.create', $type->id) }}" class="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 rounded-2xl font-sans font-extrabold text-base uppercase tracking-wider shadow-hard btn-press hover:bg-hf-yellow-500 transition-all">
-                                            <svg class="w-5 h-5 fill-current" viewBox="0 20 20"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd"/></svg>
+                                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd"/></svg>
                                             <span>Pesan Tiket Ini</span>
                                         </a>
                                     @else
                                         <a href="{{ route('login') }}" class="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 rounded-2xl font-sans font-extrabold text-base uppercase tracking-wider shadow-hard btn-press hover:bg-hf-yellow-500 transition-all">
-                                            <svg class="w-5 h-5 fill-current" viewBox="0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
                                             <span>Login untuk Memesan</span>
                                         </a>
                                     @endauth
@@ -456,7 +463,7 @@
             </p>
 
             <x-button href="#tiket" variant="primary" size="lg" class="shadow-hard-lg group">
-                <svg class="w-6 h-6 mr-2 text-hf-purple-900 flex-shrink-0 fill-current" viewBox="0 0 20 20">
+                <svg class="w-6 h-6 mr-2 text-hf-purple-900 flex-shrink-0 fill-current" viewBox="0 0 24 24">
                     <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd" />
                 </svg>
                 <span>BELI TIKET SEKARANG</span>
