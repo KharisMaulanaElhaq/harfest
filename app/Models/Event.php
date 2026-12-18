@@ -122,12 +122,9 @@ class Event extends Model
                 WHEN status = 'finished' THEN 3
                 ELSE 4
             END ASC
-        ")->orderByRaw("
-            CASE 
-                WHEN status = 'finished' THEN UNIX_TIMESTAMP(event_date) * -1
-                ELSE UNIX_TIMESTAMP(event_date)
-            END ASC
-        ");
+        ")
+            ->orderByRaw("CASE WHEN status = 'finished' THEN event_date END DESC")
+            ->orderBy('event_date');
     }
 
     /**
