@@ -55,6 +55,17 @@
                                             🎓 Wajib KTM Civitas
                                         </span>
                                     @endif
+                                    @if ($type->sales_start_at || $type->sales_end_at)
+                                        <span class="block mt-1 text-[10px] text-amber-700 font-bold">
+                                            ⏰ {{ $type->sales_start_at ? format_wib($type->sales_start_at, 'd M Y, H:i') : 'Sekarang' }}
+                                            s/d {{ $type->sales_end_at ? format_wib($type->sales_end_at, 'd M Y, H:i') : 'kuota habis' }}
+                                        </span>
+                                    @endif
+                                    @if ($type->opensAfter)
+                                        <span class="block mt-1 text-[10px] text-amber-700 font-bold">
+                                            ↪ Dibuka setelah {{ $type->opensAfter->name }} habis
+                                        </span>
+                                    @endif
                                 </td>
 
                                 <td class="p-3.5 font-display text-sm font-bold text-hf-purple-900">

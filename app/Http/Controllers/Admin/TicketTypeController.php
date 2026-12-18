@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\TicketType;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TicketTypeController extends Controller
@@ -19,7 +20,7 @@ class TicketTypeController extends Controller
         $currentEvent = $request->attributes->get('admin_event');
         $allEvents = Event::orderBy('edition', 'desc')->get();
 
-        $query = TicketType::with('event')->orderBy('price');
+        $query = TicketType::with(['event', 'opensAfter'])->orderBy('price');
 
         if ($request->has('event_id') && $request->input('event_id') !== 'all') {
             $query->where('event_id', $request->input('event_id'));
@@ -39,8 +40,9 @@ class TicketTypeController extends Controller
     {
         $currentEvent = $request->attributes->get('admin_event');
         $events = Event::orderBy('edition', 'desc')->get();
+        $predecessorOptions = TicketType::with('event')->orderBy('event_id')->orderBy('price')->get();
 
-        return view('admin.ticket-types.create', compact('events', 'currentEvent'));
+        return view('admin.ticket-types.create', compact('events', 'currentEvent', 'predecessorOptions'));
     }
 
     /**
@@ -57,6 +59,7 @@ class TicketTypeController extends Controller
             'people_per_ticket' => ['required', 'integer', 'min:1', 'max:10'],
             'requires_student_id' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
+            ...$this->salesScheduleRules($request),
         ]);
 
         $validated['requires_student_id'] = $request->boolean('requires_student_id');
@@ -74,8 +77,13 @@ class TicketTypeController extends Controller
     {
         $events = Event::orderBy('edition', 'desc')->get();
         $committedQuota = $ticketType->committedQuota();
+        $predecessorOptions = TicketType::with('event')
+            ->whereKeyNot($ticketType->id)
+            ->orderBy('event_id')
+            ->orderBy('price')
+            ->get();
 
-        return view('admin.ticket-types.edit', compact('ticketType', 'events', 'committedQuota'));
+        return view('admin.ticket-types.edit', compact('ticketType', 'events', 'committedQuota', 'predecessorOptions'));
     }
 
     /**
@@ -91,10 +99,11 @@ class TicketTypeController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'description' => ['required', 'string'],
             'price' => ['required', 'integer', 'min:0'],
-            'quota' => ['required', 'integer', 'min:' . $minQuota],
+            'quota' => ['required', 'integer', 'min:'.$minQuota],
             'people_per_ticket' => ['required', 'integer', 'min:1', 'max:10'],
             'requires_student_id' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
+            ...$this->salesScheduleRules($request, $ticketType),
         ], [
             'quota.min' => "Kuota tiket tidak boleh di bawah jumlah yang telah terjual / dipesan ({$minQuota} paket).",
         ]);
@@ -119,5 +128,24 @@ class TicketTypeController extends Controller
         $ticketType->delete();
 
         return redirect()->route('admin.ticket-types.index')->with('success', 'Kategori tiket berhasil dihapus.');
+    }
+
+    /**
+     * Validation rules for the per-ticket sales schedule (early bird, tiered releases).
+     *
+     * @return array<string, array<int, mixed>>
+     */
+    private function salesScheduleRules(Request $request, ?TicketType $ticketType = null): array
+    {
+        return [
+            'sales_start_at' => ['nullable', 'date'],
+            'sales_end_at' => ['nullable', 'date', 'after_or_equal:sales_start_at'],
+            'opens_after_ticket_type_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('ticket_types', 'id')->where('event_id', $request->input('event_id')),
+                Rule::notIn(array_filter([$ticketType?->id])),
+            ],
+        ];
     }
 }

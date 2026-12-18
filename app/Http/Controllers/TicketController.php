@@ -23,8 +23,8 @@ class TicketController extends Controller
     {
         $event = $eventService->active();
 
-        $ticketTypes = $event 
-            ? $event->ticketTypes()->withQuotaStats()->where('is_active', true)->orderBy('price')->get() 
+        $ticketTypes = $event
+            ? $event->ticketTypes()->withQuotaStats()->with('opensAfter')->where('is_active', true)->orderBy('price')->get()
             : collect();
 
         return view('tickets.index', compact('event', 'ticketTypes'));
@@ -76,7 +76,7 @@ class TicketController extends Controller
 
         $logoPath = public_path('images/brand/harfest-logo.png');
         $logoDataUri = file_exists($logoPath)
-            ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
+            ? 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath))
             : null;
 
         $pdf = Pdf::loadView('etickets.pdf', [
@@ -85,8 +85,8 @@ class TicketController extends Controller
             'event' => $event,
             'logoDataUri' => $logoDataUri,
         ])->setPaper('a4', 'portrait')
-          ->setOption('isHtml5ParserEnabled', true)
-          ->setOption('isRemoteEnabled', true);
+            ->setOption('isHtml5ParserEnabled', true)
+            ->setOption('isRemoteEnabled', true);
 
         return $pdf->download("e-tiket-{$order->booking_code}.pdf");
     }
@@ -113,7 +113,7 @@ class TicketController extends Controller
 
         $logoPath = public_path('images/brand/harfest-logo.png');
         $logoDataUri = file_exists($logoPath)
-            ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
+            ? 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath))
             : null;
 
         $pdf = Pdf::loadView('etickets.pdf', [
@@ -122,8 +122,8 @@ class TicketController extends Controller
             'event' => $event,
             'logoDataUri' => $logoDataUri,
         ])->setPaper('a4', 'portrait')
-          ->setOption('isHtml5ParserEnabled', true)
-          ->setOption('isRemoteEnabled', true);
+            ->setOption('isHtml5ParserEnabled', true)
+            ->setOption('isRemoteEnabled', true);
 
         return $pdf->download("e-tiket-{$ticket->ticket_code}.pdf");
     }

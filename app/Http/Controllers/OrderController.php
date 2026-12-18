@@ -38,12 +38,8 @@ class OrderController extends Controller
             return redirect()->route('tickets.index')->with('error', 'Penjualan tiket untuk event ini sedang tidak dibuka atau sudah ditutup.');
         }
 
-        if (! $ticketType->is_active) {
-            return redirect()->route('tickets.index')->with('error', 'Kategori tiket ini sedang tidak aktif.');
-        }
-
-        if ($ticketType->remaining_quota <= 0) {
-            return redirect()->route('tickets.index')->with('error', 'Maaf, kuota tiket kategori ini sudah habis (Sold Out).');
+        if ($ticketType->saleBlockReason() !== null) {
+            return redirect()->route('tickets.index')->with('error', $ticketType->saleBlockMessage());
         }
 
         return view('orders.create', compact('ticketType', 'event'));
@@ -94,6 +90,6 @@ class OrderController extends Controller
 
         return redirect()
             ->route('orders.show', $order->booking_code)
-            ->with('success', 'Pesanan ' . $order->booking_code . ' berhasil dibatalkan. Kuota tiket telah dikembalikan.');
+            ->with('success', 'Pesanan '.$order->booking_code.' berhasil dibatalkan. Kuota tiket telah dikembalikan.');
     }
 }

@@ -123,7 +123,9 @@
                 @forelse ($ticketTypes as $type)
                     @php
                         $remaining = $type->remaining_quota;
-                        $isSoldOut = $remaining <= 0;
+                        $saleBlockReason = $type->saleBlockReason();
+                        $isSoldOut = $saleBlockReason === 'sold_out';
+                        $isNotYetOrEnded = in_array($saleBlockReason, ['not_started', 'waiting_previous', 'ended', 'inactive'], true);
                         $isCivitas = $type->requires_student_id;
                         $isBundling = $type->people_per_ticket > 1;
                     @endphp
@@ -164,7 +166,11 @@
                             </div>
 
                             <div class="mt-4">
-                                @if ($isSoldOut)
+                                @if ($isNotYetOrEnded)
+                                    <button disabled class="w-full py-3 bg-gray-300 text-gray-500 font-sans font-black text-sm uppercase rounded-2xl border-3 border-gray-400 cursor-not-allowed">
+                                        {{ $type->saleBlockLabel() }}
+                                    </button>
+                                @elseif ($isSoldOut)
                                     <button disabled class="w-full py-3 bg-gray-300 text-gray-500 font-sans font-black text-sm uppercase rounded-2xl border-3 border-gray-400 cursor-not-allowed">
                                         Tiket Habis
                                     </button>
