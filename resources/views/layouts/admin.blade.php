@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-pwa-meta />
 
     <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest Admin') : 'Admin Panel - Harfest 2026' }}</title>
     <meta name="robots" content="noindex, nofollow">

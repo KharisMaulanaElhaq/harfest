@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-pwa-meta />
 
     <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest') : 'Harfest 2026 - Harkat Negeri Fest' }}</title>
     <meta name="description" content="Pemesanan tiket online konser kampus Harfest Universitas Harkat Negeri. Pilih tiketmu sekarang!">
@@ -70,5 +71,8 @@
 
     <!-- Footer -->
     <x-footer />
+
+    <!-- Petunjuk pasang PWA untuk iOS -->
+    <x-ios-install-hint />
 </body>
 </html>
