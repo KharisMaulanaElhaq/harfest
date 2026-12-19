@@ -31,16 +31,24 @@ class OrderService
                 ]);
             }
 
-            // 3. Validasi aktif dan sisa kuota
+            // 3. Validasi jadwal jual jenis tiket (early bird, tiket bertahap)
+            $blockReason = $lockedType->saleBlockReason();
+            if ($blockReason !== null && $blockReason !== 'sold_out') {
+                throw ValidationException::withMessages([
+                    'ticket_type_id' => $lockedType->saleBlockMessage(),
+                ]);
+            }
+
+            // 4. Validasi sisa kuota
             $used = Order::where('ticket_type_id', $lockedType->id)
                 ->whereIn('status', OrderStatus::countingStatuses())
                 ->sum('quantity');
 
             $remaining = $lockedType->quota - $used;
 
-            if (! $lockedType->is_active || $qty > $remaining) {
+            if ($qty > $remaining) {
                 throw ValidationException::withMessages([
-                    'quantity' => 'Sisa kuota tidak mencukupi untuk jumlah yang diminta (' . max(0, $remaining) . ' paket tersisa).',
+                    'quantity' => 'Sisa kuota tidak mencukupi untuk jumlah yang diminta ('.max(0, $remaining).' paket tersisa).',
                 ]);
             }
 
@@ -62,7 +70,7 @@ class OrderService
 
             $edition = $lockedType->event->edition ?? 1;
 
-            // 4. Buat order, total dihitung server
+            // 5. Buat order, total dihitung server
             return Order::create([
                 'booking_code' => $this->generateBookingCode($edition),
                 'event_id' => $lockedType->event_id,
@@ -105,10 +113,10 @@ class OrderService
      */
     public function generateBookingCode(?int $edition = null): string
     {
-        $prefix = 'HF' . ($edition ?? 1) . '-' . date('Ymd') . '-';
+        $prefix = 'HF'.($edition ?? 1).'-'.date('Ymd').'-';
 
         do {
-            $code = $prefix . strtoupper(Str::random(4));
+            $code = $prefix.strtoupper(Str::random(4));
         } while (Order::where('booking_code', $code)->exists());
 
         return $code;

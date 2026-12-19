@@ -220,7 +220,9 @@
                 @forelse ($ticketTypes as $index => $type)
                     @php
                         $remaining = $type->remaining_quota;
-                        $isSoldOut = $remaining <= 0;
+                        $saleBlockReason = $type->saleBlockReason();
+                        $isSoldOut = $saleBlockReason === 'sold_out';
+                        $isNotYetOrEnded = in_array($saleBlockReason, ['not_started', 'waiting_previous', 'ended', 'inactive'], true);
                         $isCivitas = $type->requires_student_id;
                         $isBundling = $type->people_per_ticket > 1;
                     @endphp
@@ -300,6 +302,10 @@
                                 @if (! $isSalesOpen)
                                     <button disabled class="w-full py-3.5 bg-gray-300 text-gray-600 border-3 border-gray-400 rounded-2xl font-sans font-bold text-base uppercase tracking-wider cursor-not-allowed select-none">
                                         Penjualan Ditutup
+                                    </button>
+                                @elseif ($isNotYetOrEnded)
+                                    <button disabled class="w-full py-3.5 bg-gray-300 text-gray-500 border-3 border-gray-400 rounded-2xl font-sans font-bold text-base uppercase tracking-wider cursor-not-allowed select-none">
+                                        {{ $type->saleBlockLabel() }}
                                     </button>
                                 @elseif ($isSoldOut)
                                     <button disabled class="w-full py-3.5 bg-gray-300 text-gray-500 border-3 border-gray-400 rounded-2xl font-sans font-bold text-base uppercase tracking-wider cursor-not-allowed select-none">

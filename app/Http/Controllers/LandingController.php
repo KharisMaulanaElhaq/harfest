@@ -17,7 +17,7 @@ class LandingController extends Controller
         if ($event) {
             $event->load([
                 'bands' => fn ($query) => $query->orderBy('sort_order'),
-                'ticketTypes' => fn ($query) => $query->where('is_active', true)->orderBy('price'),
+                'ticketTypes' => fn ($query) => $query->with('opensAfter')->where('is_active', true)->orderBy('price'),
             ]);
         }
 

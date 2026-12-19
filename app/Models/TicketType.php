@@ -22,6 +22,9 @@ class TicketType extends Model
         'people_per_ticket',
         'requires_student_id',
         'is_active',
+        'sales_start_at',
+        'sales_end_at',
+        'opens_after_ticket_type_id',
     ];
 
     protected function casts(): array
@@ -32,6 +35,8 @@ class TicketType extends Model
             'people_per_ticket' => 'integer',
             'requires_student_id' => 'boolean',
             'is_active' => 'boolean',
+            'sales_start_at' => 'datetime',
+            'sales_end_at' => 'datetime',
         ];
     }
 
@@ -43,6 +48,91 @@ class TicketType extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /**
+     * The ticket type (e.g. Early Bird) that must close before this one opens.
+     */
+    public function opensAfter(): BelongsTo
+    {
+        return $this->belongsTo(TicketType::class, 'opens_after_ticket_type_id');
+    }
+
+    /**
+     * Whether this ticket type's own sales window has passed its end date.
+     */
+    public function hasSalesEnded(): bool
+    {
+        return $this->sales_end_at !== null && now()->gt($this->sales_end_at);
+    }
+
+    /**
+     * Whether this ticket type can no longer be bought: inactive, past its end date, or sold out.
+     */
+    public function isClosed(): bool
+    {
+        return ! $this->is_active || $this->hasSalesEnded() || $this->remaining_quota <= 0;
+    }
+
+    /**
+     * Why this ticket type cannot be bought right now, or null when it is on sale.
+     *
+     * Does not check the event's own sales window; use Event::isSalesOpen() for that.
+     *
+     * @return 'inactive'|'not_started'|'waiting_previous'|'ended'|'sold_out'|null
+     */
+    public function saleBlockReason(): ?string
+    {
+        if (! $this->is_active) {
+            return 'inactive';
+        }
+
+        if ($this->hasSalesEnded()) {
+            return 'ended';
+        }
+
+        if ($this->sales_start_at !== null && now()->lt($this->sales_start_at)) {
+            return 'not_started';
+        }
+
+        if ($this->opensAfter !== null && ! $this->opensAfter->isClosed()) {
+            return 'waiting_previous';
+        }
+
+        if ($this->remaining_quota <= 0) {
+            return 'sold_out';
+        }
+
+        return null;
+    }
+
+    /**
+     * Short button label for a ticket type that is not (or no longer) on sale.
+     */
+    public function saleBlockLabel(): ?string
+    {
+        return match ($this->saleBlockReason()) {
+            'inactive', 'ended' => 'Penjualan Berakhir',
+            'not_started' => 'Dibuka '.format_wib($this->sales_start_at, 'd M Y, H:i'),
+            'waiting_previous' => 'Dibuka Setelah '.$this->opensAfter->name.' Habis',
+            'sold_out' => 'Tiket Sold Out',
+            default => null,
+        };
+    }
+
+    /**
+     * Human readable (Indonesian) message for saleBlockReason().
+     */
+    public function saleBlockMessage(): ?string
+    {
+        return match ($this->saleBlockReason()) {
+            'inactive' => 'Kategori tiket ini sedang tidak aktif.',
+            'ended' => 'Masa penjualan kategori tiket ini sudah berakhir.',
+            'not_started' => 'Kategori tiket ini baru dijual mulai '.format_wib($this->sales_start_at).'.',
+            'waiting_previous' => 'Kategori tiket ini baru dijual setelah tiket '.$this->opensAfter->name.' habis atau ditutup.',
+            'sold_out' => 'Maaf, kuota tiket kategori ini sudah habis (Sold Out).',
+            default => null,
+        };
     }
 
     /**

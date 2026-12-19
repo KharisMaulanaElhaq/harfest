@@ -31,7 +31,7 @@ class EventController extends Controller
     {
         $event->load([
             'bands' => fn ($q) => $q->orderBy('sort_order'),
-            'ticketTypes' => fn ($q) => $q->where('is_active', true)->orderBy('price'),
+            'ticketTypes' => fn ($q) => $q->with('opensAfter')->where('is_active', true)->orderBy('price'),
         ]);
 
         $headliners = $event->headliners;

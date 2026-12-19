@@ -78,6 +78,53 @@
                     @error('description') <p class="text-xs text-rose-600 font-bold mt-1">{{ $message }}</p> @enderror
                 </div>
 
+                <!-- Sales Schedule (Early Bird) -->
+                <div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-300 space-y-4">
+                    <div>
+                        <span class="font-display text-xs uppercase tracking-wider text-hf-purple-900 block">
+                            ⏰ Jadwal Jual Tiket Ini (Opsional, untuk Early Bird / Presale)
+                        </span>
+                        <span class="text-[10px] text-slate-500 block mt-1">
+                            Kosongkan untuk mengikuti jadwal penjualan event. Tiket otomatis ditutup saat kuota habis atau tanggal selesai lewat.
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sales_start_at" class="block text-xs font-sans text-slate-700 font-bold mb-1">Mulai Dijual:</label>
+                            <input type="datetime-local" id="sales_start_at" name="sales_start_at" value="{{ old('sales_start_at') }}"
+                                   class="w-full px-3.5 py-2 bg-white rounded-xl border border-yellow-400 font-sans text-xs focus:ring-2 focus:ring-hf-yellow-400">
+                            @error('sales_start_at') <p class="text-xs text-rose-600 font-bold mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="sales_end_at" class="block text-xs font-sans text-slate-700 font-bold mb-1">Berhenti Dijual:</label>
+                            <input type="datetime-local" id="sales_end_at" name="sales_end_at" value="{{ old('sales_end_at') }}"
+                                   class="w-full px-3.5 py-2 bg-white rounded-xl border border-yellow-400 font-sans text-xs focus:ring-2 focus:ring-hf-yellow-400">
+                            @error('sales_end_at') <p class="text-xs text-rose-600 font-bold mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="opens_after_ticket_type_id" class="block text-xs font-sans text-slate-700 font-bold mb-1">
+                            Baru Dijual Setelah Tiket Ini Habis / Ditutup:
+                        </label>
+                        <select id="opens_after_ticket_type_id" name="opens_after_ticket_type_id"
+                                class="w-full px-3.5 py-2 bg-white rounded-xl border border-yellow-400 font-sans text-xs focus:ring-2 focus:ring-hf-yellow-400">
+                            <option value="">Tidak ada (langsung dijual)</option>
+                            @foreach ($predecessorOptions as $option)
+                                <option value="{{ $option->id }}" {{ old('opens_after_ticket_type_id') == $option->id ? 'selected' : '' }}>
+                                    {{ $option->name }} ({{ $option->event?->name }})
+                                </option>
+                            @endforeach
+                        </select>
+                        <span class="text-[10px] text-slate-500 block mt-1">
+                            Contoh: atur tiket Reguler agar baru dijual setelah tiket Early Bird habis atau masa jualnya lewat.
+                        </span>
+                        @error('opens_after_ticket_type_id') <p class="text-xs text-rose-600 font-bold mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
                 <!-- Checkboxes -->
                 <div class="space-y-3 p-4 bg-purple-50 rounded-2xl border border-purple-200">
                     <div class="flex items-center gap-3">
