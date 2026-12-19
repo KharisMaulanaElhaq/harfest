@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Console\Commands\CloseFinishedSales;
 use App\Enums\EventStatus;
 use App\Enums\OrderStatus;
 use App\Enums\UserRole;
@@ -16,7 +15,6 @@ use App\Services\CheckinService;
 use App\Services\EventService;
 use App\Services\OrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -25,10 +23,15 @@ class MultiEditionEventTest extends TestCase
     use RefreshDatabase;
 
     private User $buyer;
+
     private User $admin;
+
     private Event $vol1;
+
     private Event $vol2;
+
     private TicketType $vol1Ticket;
+
     private TicketType $vol2Ticket;
 
     protected function setUp(): void
@@ -122,6 +125,8 @@ class MultiEditionEventTest extends TestCase
     {
         $vol3Draft = Event::create([
             'name' => 'Harfest Vol. 3',
+            'description' => 'Edisi uji urutan',
+            'venue' => 'Kampus',
             'edition' => 3,
             'slug' => 'vol-3',
             'status' => EventStatus::Draft,
@@ -389,5 +394,33 @@ class MultiEditionEventTest extends TestCase
             ->assertExitCode(0);
 
         $this->assertEquals(EventStatus::Finished, $expiredSaleEvent->fresh()->status);
+    }
+
+    public function test_active_scope_orders_on_sale_then_upcoming_then_newest_finished(): void
+    {
+        $upcoming = Event::create([
+            'name' => 'Harfest Vol. 3',
+            'description' => 'Edisi uji urutan',
+            'venue' => 'Kampus',
+            'edition' => 3,
+            'event_date' => now()->addYear(),
+            'status' => EventStatus::Upcoming,
+        ]);
+
+        $olderFinished = Event::create([
+            'name' => 'Harfest Vol. 0',
+            'description' => 'Edisi uji urutan',
+            'venue' => 'Kampus',
+            'edition' => 4,
+            'event_date' => now()->subYears(2),
+            'status' => EventStatus::Finished,
+        ]);
+
+        $orderedIds = Event::query()->active()->pluck('id')->all();
+
+        $this->assertSame(
+            [$this->vol2->id, $upcoming->id, $this->vol1->id, $olderFinished->id],
+            $orderedIds,
+        );
     }
 }

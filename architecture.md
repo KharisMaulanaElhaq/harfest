@@ -8,7 +8,7 @@
 | Layer | Pilihan | Catatan |
 |---|---|---|
 | Bahasa | PHP 8.3 | |
-| Framework | Laravel 12 | Monolith MVC |
+| Framework | Laravel 13 | Monolith MVC |
 | Auth | Laravel Breeze (Blade) | Tambah kolom `phone` dan `role` |
 | Frontend | Blade + Tailwind CSS + Alpine.js | Bawaan Breeze, tanpa SPA |
 | Build | Vite | |
@@ -31,7 +31,7 @@
         | HTTPS
         v
 +------------------------------------------------+
-|                 Laravel 12 App                 |
+|                 Laravel 13 App                 |
 |                                                |
 |  routes/web.php                                |
 |     |                                          |
@@ -77,7 +77,6 @@ harfest/
 │   │   │   ├── EventController.php             # arsip /events dan /events/{slug}
 │   │   │   ├── OrderController.php             # create, store, index, show, cancel
 │   │   │   ├── PaymentProofController.php      # upload / reupload bukti
-│   │   │   ├── ETicketController.php           # tampil / unduh e-tiket
 │   │   │   ├── FileController.php              # serve file privat (bukti, KTM) dengan otorisasi
 │   │   │   └── Admin/
 │   │   │       ├── DashboardController.php
@@ -274,8 +273,8 @@ POST /orders                            OrderController@store          name: ord
 GET  /orders/{order:booking_code}       OrderController@show           name: orders.show
 POST /orders/{order:booking_code}/cancel        OrderController@cancel
 POST /orders/{order:booking_code}/payment       PaymentProofController@store
-GET  /orders/{order:booking_code}/tickets       ETicketController@show
-GET  /orders/{order:booking_code}/tickets/download   ETicketController@download
+GET  /orders/{order:booking_code}/tickets       TicketController@showOrderTickets
+GET  /orders/{order:booking_code}/tickets/download   TicketController@downloadOrderTicketsPdf
 GET  /files/payment/{payment}           FileController@payment         (pemilik atau admin)
 GET  /files/student-card/{order}        FileController@studentCard     (pemilik atau admin)
 
