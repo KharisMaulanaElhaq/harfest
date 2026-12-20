@@ -219,6 +219,8 @@
                     </div>
                 </div>
 
+                @include('admin.events.partials.video-fields')
+
                 <div class="pt-6 border-t-2 border-slate-100 flex items-center gap-3">
                     <button type="submit" 
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">

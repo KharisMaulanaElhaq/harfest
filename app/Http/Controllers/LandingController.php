@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EventStatus;
+use App\Models\Event;
 use App\Services\EventService;
 use Illuminate\View\View;
 
@@ -26,6 +28,27 @@ class LandingController extends Controller
         $regularBands = $event ? $event->regularBands : collect();
         $ticketTypes = $event ? $event->ticketTypes : collect();
 
-        return view('landing.index', compact('event', 'bands', 'headliners', 'regularBands', 'ticketTypes'));
+        $heroVideo = $event?->heroVideo();
+        $memoryVideos = $this->memoryVideos();
+
+        return view('landing.index', compact('event', 'bands', 'headliners', 'regularBands', 'ticketTypes', 'heroVideo', 'memoryVideos'));
+    }
+
+    /**
+     * Collect concert memory videos from every published edition, newest edition first.
+     *
+     * @return list<array{type: string, id: ?string, url: string, embed_url: string, thumbnail_url: ?string, event_name: string}>
+     */
+    protected function memoryVideos(): array
+    {
+        return Event::query()
+            ->where('status', '!=', EventStatus::Draft)
+            ->whereNotNull('memory_video_urls')
+            ->orderByDesc('edition')
+            ->get()
+            ->flatMap(fn (Event $memoryEvent) => collect($memoryEvent->memoryVideos())
+                ->map(fn (array $video) => [...$video, 'event_name' => $memoryEvent->name]))
+            ->values()
+            ->all();
     }
 }

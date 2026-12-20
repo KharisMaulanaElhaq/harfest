@@ -6,6 +6,7 @@ use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Services\EventService;
+use App\Services\VideoEmbedService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -15,7 +16,8 @@ use Illuminate\View\View;
 class EventController extends Controller
 {
     public function __construct(
-        protected EventService $eventService
+        protected EventService $eventService,
+        protected VideoEmbedService $videoEmbedService
     ) {}
 
     /**
@@ -57,6 +59,8 @@ class EventController extends Controller
             $request->merge(['status' => EventStatus::Draft->value]);
         }
 
+        $this->normalizeMemoryVideoUrls($request);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'edition' => ['required', 'integer', 'min:1', 'unique:events,edition'],
@@ -71,6 +75,7 @@ class EventController extends Controller
             'poster' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,svg', 'max:2048'],
             'banner' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:4096'],
+            ...$this->videoRules(),
         ]);
 
         if ($request->hasFile('poster')) {
@@ -83,6 +88,10 @@ class EventController extends Controller
 
         if ($request->hasFile('banner')) {
             $validated['banner'] = $request->file('banner')->store('events/banners', 'public');
+        }
+
+        if ($request->hasFile('hero_video')) {
+            $validated['hero_video'] = $request->file('hero_video')->store('events/videos', 'public');
         }
 
         $event = Event::create($validated);
@@ -114,6 +123,8 @@ class EventController extends Controller
             $request->merge(['status' => $event->status->value]);
         }
 
+        $this->normalizeMemoryVideoUrls($request);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'edition' => ['required', 'integer', 'min:1', Rule::unique('events', 'edition')->ignore($event->id)],
@@ -128,6 +139,7 @@ class EventController extends Controller
             'poster' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,svg', 'max:2048'],
             'banner' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:4096'],
+            ...$this->videoRules(),
         ]);
 
         if ($request->hasFile('poster')) {
@@ -149,6 +161,15 @@ class EventController extends Controller
                 Storage::disk('public')->delete($event->banner);
             }
             $validated['banner'] = $request->file('banner')->store('events/banners', 'public');
+        }
+
+        if ($request->hasFile('hero_video') || $request->boolean('remove_hero_video')) {
+            if ($event->hero_video && Storage::disk('public')->exists($event->hero_video)) {
+                Storage::disk('public')->delete($event->hero_video);
+            }
+            $validated['hero_video'] = $request->hasFile('hero_video')
+                ? $request->file('hero_video')->store('events/videos', 'public')
+                : null;
         }
 
         $event->update($validated);
@@ -218,9 +239,59 @@ class EventController extends Controller
             Storage::disk('public')->delete($event->qris_image);
         }
 
+        if ($event->hero_video && Storage::disk('public')->exists($event->hero_video)) {
+            Storage::disk('public')->delete($event->hero_video);
+        }
+
         $event->delete();
         $this->eventService->clearCache();
 
         return redirect()->route('admin.events.index')->with('success', 'Event berhasil dihapus.');
+    }
+
+    /**
+     * Validation rules for the hero background video and concert memory video links.
+     *
+     * @return array<string, array<int, mixed>>
+     */
+    protected function videoRules(): array
+    {
+        return [
+            'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:20480'],
+            'hero_video_url' => ['nullable', 'url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
+                $video = $this->videoEmbedService->resolve($value);
+
+                if (! $video || $video['type'] === 'instagram') {
+                    $fail('Link video latar harus link YouTube atau file .mp4/.webm (link Instagram tidak bisa diputar otomatis sebagai latar).');
+                }
+            }],
+            'memory_video_urls' => ['nullable', 'array', 'max:12'],
+            'memory_video_urls.*' => ['url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
+                if (! $this->videoEmbedService->isSupported($value)) {
+                    $fail("Link {$value} belum didukung. Gunakan link Instagram Reel, YouTube, atau file .mp4/.webm.");
+                }
+            }],
+        ];
+    }
+
+    /**
+     * Turn the "one link per line" textarea into a clean list of links.
+     */
+    protected function normalizeMemoryVideoUrls(Request $request): void
+    {
+        $rawLinks = $request->input('memory_video_urls');
+
+        if (is_array($rawLinks)) {
+            return;
+        }
+
+        $links = collect(preg_split('/\r\n|\r|\n/', (string) $rawLinks))
+            ->map(fn (string $link) => trim($link))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        $request->merge(['memory_video_urls' => $links === [] ? null : $links]);
     }
 }
