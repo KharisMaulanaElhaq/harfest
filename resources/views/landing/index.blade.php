@@ -17,7 +17,8 @@
                         style="width: max(100%, 177.78vh); height: max(100%, 56.25vw);"></iframe>
             @else
                 <video src="{{ $heroVideo['embed_url'] }}" autoplay muted loop playsinline preload="metadata"
-                       class="absolute inset-0 w-full h-full object-cover"></video>
+                       class="absolute inset-0 w-full h-full object-cover"
+                       style="filter: contrast(1.15) saturate(1.1);"></video>
             @endif
             <!-- Tint gelap tipis agar video tetap jelas tapi teks masih terbaca -->
             <div class="absolute inset-0"
@@ -26,11 +27,10 @@
     @endif
 
     <!-- Pattern: tone-on-tone, sedikit lebih terang dari dasar -->
-    @unless ($heroVideo ?? null)
     <img src="{{ asset('images/brand/bg_pettern.png') }}"
          alt="Hero Pattern"
-         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 opacity-100 mix-blend-overlay select-none">
-    @endunless
+         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 mix-blend-overlay select-none"
+         style="opacity: {{ ($heroVideo ?? null) ? '0.35' : '1' }};">
 
     <!-- Glow oranye kiri atas -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
