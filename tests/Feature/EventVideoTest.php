@@ -124,10 +124,8 @@ class EventVideoTest extends TestCase
         $this->get(route('home'))->assertSee('storage/'.$heroVideoPath, false);
 
         $this->actingAs($this->admin)
-            ->put(route('admin.events.update', $this->event), $this->eventPayload([
-                'remove_hero_video' => '1',
-            ]))
-            ->assertSessionHasNoErrors();
+            ->delete(route('admin.events.videos.destroy', $this->event), ['video_path' => $heroVideoPath])
+            ->assertRedirect(route('admin.events.edit', $this->event));
 
         $this->assertNull($this->event->fresh()->hero_video);
         Storage::disk('public')->assertMissing($heroVideoPath);
@@ -150,7 +148,7 @@ class EventVideoTest extends TestCase
             ->assertDontSee('DraftReel123');
     }
 
-    public function test_admin_can_upload_and_remove_memory_video_files_shown_without_frame(): void
+    public function test_admin_can_upload_and_delete_memory_video_files_shown_without_frame(): void
     {
         Storage::fake('public');
 
@@ -173,10 +171,14 @@ class EventVideoTest extends TestCase
             ->assertSee('<video src="'.asset('storage/'.$firstPath).'" controls', false);
 
         $this->actingAs($this->admin)
-            ->put(route('admin.events.update', $this->event), $this->eventPayload([
-                'remove_memory_videos' => [$firstPath],
-            ]))
-            ->assertSessionHasNoErrors();
+            ->get(route('admin.events.edit', $this->event))
+            ->assertOk()
+            ->assertSee('form="delete-event-video" name="video_path" value="'.$firstPath.'"', false)
+            ->assertSee('id="delete-event-video"', false);
+
+        $this->actingAs($this->admin)
+            ->delete(route('admin.events.videos.destroy', $this->event), ['video_path' => $firstPath])
+            ->assertRedirect(route('admin.events.edit', $this->event));
 
         $this->assertSame([$secondPath], $this->event->fresh()->memory_videos);
         Storage::disk('public')->assertMissing($firstPath);
@@ -193,5 +195,17 @@ class EventVideoTest extends TestCase
             ->assertSessionHasErrors('memory_video_files.0');
 
         $this->assertNull($this->event->fresh()->memory_videos);
+    }
+
+    public function test_delete_video_ignores_paths_not_owned_by_the_event(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('events/posters/poster.png', 'image');
+
+        $this->actingAs($this->admin)
+            ->delete(route('admin.events.videos.destroy', $this->event), ['video_path' => 'events/posters/poster.png'])
+            ->assertSessionHas('error');
+
+        Storage::disk('public')->assertExists('events/posters/poster.png');
     }
 }

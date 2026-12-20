@@ -26,10 +26,11 @@
             @if ($currentEvent?->hero_video)
                 <div class="p-2 bg-white rounded-xl border space-y-2">
                     <video src="{{ asset('storage/' . $currentEvent->hero_video) }}" class="w-full h-24 object-cover rounded-lg" muted playsinline preload="metadata"></video>
-                    <label class="flex items-center gap-2 text-xs text-rose-600 font-bold">
-                        <input type="checkbox" name="remove_hero_video" value="1" class="rounded border-rose-400">
-                        Hapus video yang sudah diunggah
-                    </label>
+                    <button type="submit" form="delete-event-video" name="video_path" value="{{ $currentEvent->hero_video }}"
+                            onclick="return confirm('Hapus video latar ini?');"
+                            class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-300 cursor-pointer">
+                        🗑 Hapus video latar
+                    </button>
                 </div>
             @endif
 
@@ -65,10 +66,11 @@
                         <div class="p-2 bg-white rounded-xl border flex items-center gap-3">
                             <video src="{{ asset('storage/' . $memoryVideoPath) }}" class="w-20 h-12 object-cover rounded-lg bg-black" muted playsinline preload="metadata"></video>
                             <span class="flex-1 text-[11px] text-slate-500 font-mono truncate">{{ basename($memoryVideoPath) }}</span>
-                            <label class="flex items-center gap-1.5 text-xs text-rose-600 font-bold">
-                                <input type="checkbox" name="remove_memory_videos[]" value="{{ $memoryVideoPath }}" class="rounded border-rose-400">
-                                Hapus
-                            </label>
+                            <button type="submit" form="delete-event-video" name="video_path" value="{{ $memoryVideoPath }}"
+                                    onclick="return confirm('Hapus video kenangan ini?');"
+                                    class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-300 cursor-pointer">
+                                🗑 Hapus
+                            </button>
                         </div>
                     @endforeach
                 </div>

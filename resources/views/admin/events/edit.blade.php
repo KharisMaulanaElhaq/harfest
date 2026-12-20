@@ -231,6 +231,12 @@
                     </a>
                 </div>
             </form>
+
+            <!-- Form terpisah untuk tombol hapus video (tombolnya ada di dalam form utama lewat atribut form=) -->
+            <form id="delete-event-video" action="{{ route('admin.events.videos.destroy', $event->id) }}" method="POST" class="hidden">
+                @csrf
+                @method('DELETE')
+            </form>
         </div>
 
     </div>

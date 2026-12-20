@@ -94,7 +94,7 @@ class EventController extends Controller
             $validated['hero_video'] = $request->file('hero_video')->store('events/videos', 'public');
         }
 
-        unset($validated['memory_video_files'], $validated['remove_memory_videos']);
+        unset($validated['memory_video_files']);
         $validated['memory_videos'] = $this->storeMemoryVideoFiles($request, []);
 
         $event = Event::create($validated);
@@ -166,22 +166,43 @@ class EventController extends Controller
             $validated['banner'] = $request->file('banner')->store('events/banners', 'public');
         }
 
-        if ($request->hasFile('hero_video') || $request->boolean('remove_hero_video')) {
+        if ($request->hasFile('hero_video')) {
             if ($event->hero_video && Storage::disk('public')->exists($event->hero_video)) {
                 Storage::disk('public')->delete($event->hero_video);
             }
-            $validated['hero_video'] = $request->hasFile('hero_video')
-                ? $request->file('hero_video')->store('events/videos', 'public')
-                : null;
+            $validated['hero_video'] = $request->file('hero_video')->store('events/videos', 'public');
         }
 
-        unset($validated['memory_video_files'], $validated['remove_memory_videos']);
-        $validated['memory_videos'] = $this->storeMemoryVideoFiles($request, $this->removeMemoryVideos($request, $event));
+        unset($validated['memory_video_files']);
+        $validated['memory_videos'] = $this->storeMemoryVideoFiles($request, $event->memory_videos ?? []);
 
         $event->update($validated);
         $this->eventService->clearCache();
 
         return redirect()->route('admin.events.index')->with('success', 'Data event berhasil diperbarui!');
+    }
+
+    /**
+     * Delete one uploaded hero or memory video of the event right away.
+     */
+    public function destroyVideo(Request $request, Event $event): RedirectResponse
+    {
+        $videoPath = (string) $request->input('video_path');
+
+        if ($videoPath !== '' && $videoPath === $event->hero_video) {
+            Storage::disk('public')->delete($videoPath);
+            $event->update(['hero_video' => null]);
+        } elseif ($videoPath !== '' && in_array($videoPath, $event->memory_videos ?? [], true)) {
+            Storage::disk('public')->delete($videoPath);
+            $remainingPaths = array_values(array_diff($event->memory_videos, [$videoPath]));
+            $event->update(['memory_videos' => $remainingPaths === [] ? null : $remainingPaths]);
+        } else {
+            return back()->with('error', 'Video tidak ditemukan pada event ini.');
+        }
+
+        $this->eventService->clearCache();
+
+        return redirect()->route('admin.events.edit', $event)->with('success', 'Video berhasil dihapus.');
     }
 
     /**
@@ -275,8 +296,6 @@ class EventController extends Controller
             }],
             'memory_video_files' => ['nullable', 'array', 'max:6'],
             'memory_video_files.*' => ['file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
-            'remove_memory_videos' => ['nullable', 'array'],
-            'remove_memory_videos.*' => ['string'],
             'memory_video_urls' => ['nullable', 'array', 'max:12'],
             'memory_video_urls.*' => ['url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
                 if (! $this->videoEmbedService->isSupported($value)) {
@@ -284,21 +303,6 @@ class EventController extends Controller
                 }
             }],
         ];
-    }
-
-    /**
-     * Delete the memory video files the admin ticked for removal and return the paths that remain.
-     *
-     * @return list<string>
-     */
-    protected function removeMemoryVideos(Request $request, Event $event): array
-    {
-        $currentPaths = $event->memory_videos ?? [];
-        $pathsToRemove = array_values(array_intersect($currentPaths, (array) $request->input('remove_memory_videos', [])));
-
-        Storage::disk('public')->delete($pathsToRemove);
-
-        return array_values(array_diff($currentPaths, $pathsToRemove));
     }
 
     /**
