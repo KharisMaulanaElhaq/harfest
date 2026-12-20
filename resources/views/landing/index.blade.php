@@ -226,18 +226,22 @@
 
                 @php
                     $isSingleMemoryVideo = count($memoryVideos) === 1;
+                    $memoryCardWidth = $isSingleMemoryVideo ? 'width: 100%; max-width: 56rem;' : 'width: min(85vw, 640px);';
                 @endphp
 
-                <div class="mt-8 {{ $isSingleMemoryVideo ? '' : 'overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0' }}">
-                    <div class="{{ $isSingleMemoryVideo ? 'flex justify-center' : 'flex gap-4 sm:gap-6 w-max mx-auto items-center' }}">
+                <!-- Ukuran video memakai inline style agar tidak terpotong walau CSS belum di-build ulang -->
+                <div class="mt-8 pb-4" style="{{ $isSingleMemoryVideo ? '' : 'overflow-x: auto; scroll-snap-type: x mandatory;' }}">
+                    <div class="flex gap-4 sm:gap-6 {{ $isSingleMemoryVideo ? 'justify-center' : '' }}" style="align-items: center; {{ $isSingleMemoryVideo ? '' : 'width: max-content; margin: 0 auto;' }}">
                         @foreach ($memoryVideos as $memoryVideo)
-                            <div class="snap-center flex-none overflow-hidden rounded-3xl border-4 border-hf-purple-900 shadow-hard bg-black {{ $isSingleMemoryVideo ? 'max-w-4xl' : '' }}">
+                            <div class="flex-none overflow-hidden rounded-3xl border-4 border-hf-purple-900 shadow-hard bg-black"
+                                 style="{{ $memoryCardWidth }} scroll-snap-align: center;">
                                 @if ($memoryVideo['type'] === 'file')
                                     <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="metadata"
                                            aria-label="Aftermovie {{ $memoryVideo['event_name'] }}"
-                                           class="block bg-black {{ $isSingleMemoryVideo ? 'w-auto max-w-full max-h-[75vh]' : 'h-[60vh] sm:h-[480px] w-auto max-w-[85vw]' }}"></video>
+                                           class="block bg-black"
+                                           style="width: 100%; height: auto; max-height: 75vh; object-fit: contain;"></video>
                                 @elseif ($memoryVideo['type'] === 'youtube')
-                                    <div class="relative aspect-video {{ $isSingleMemoryVideo ? 'w-[min(56rem,calc(100vw-2rem))]' : 'w-[85vw] sm:w-[640px]' }}">
+                                    <div class="relative" style="width: 100%; aspect-ratio: 16 / 9;">
                                         <iframe src="{{ $memoryVideo['embed_url'] }}?rel=0&modestbranding=1"
                                                 title="Aftermovie {{ $memoryVideo['event_name'] }}"
                                                 loading="lazy"
@@ -251,7 +255,8 @@
                                             loading="lazy"
                                             allowfullscreen
                                             scrolling="no"
-                                            class="block w-[78vw] sm:w-[340px] h-[560px] sm:h-[600px] bg-white border-0"></iframe>
+                                            class="block bg-white border-0"
+                                            style="width: 100%; height: 600px;"></iframe>
                                 @endif
                             </div>
                         @endforeach
