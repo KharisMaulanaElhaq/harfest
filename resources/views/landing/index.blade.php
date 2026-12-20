@@ -226,22 +226,36 @@
                     KENANGAN HARFEST
                 </x-section-title>
 
-                @php
-                    $isSingleMemoryVideo = count($memoryVideos) === 1;
-                    $memoryCardWidth = $isSingleMemoryVideo ? 'width: 100%; max-width: 56rem;' : 'width: min(85vw, 640px);';
-                @endphp
+                <!-- Slider video: satu video penuh per slide, geser pakai tombol panah (ukuran pakai inline style agar tidak bergantung build CSS) -->
+                <div x-data="{
+                        active: 0,
+                        total: {{ count($memoryVideos) }},
+                        go(index) {
+                            this.$root.querySelectorAll('video').forEach((video) => video.pause());
+                            this.active = (index + this.total) % this.total;
+                            this.$nextTick(() => {
+                                const nextVideo = this.$root.querySelectorAll('[data-memory-slide]')[this.active]?.querySelector('video');
+                                if (nextVideo) {
+                                    nextVideo.muted = false;
+                                    nextVideo.play().catch(() => {});
+                                }
+                            });
+                        },
+                     }"
+                     x-on:keydown.arrow-left="go(active - 1)"
+                     x-on:keydown.arrow-right="go(active + 1)"
+                     class="mt-8 relative mx-auto"
+                     style="width: 100%; max-width: 72rem;">
 
-                <!-- Ukuran video memakai inline style agar tidak terpotong walau CSS belum di-build ulang -->
-                <div class="mt-8 pb-4" style="{{ $isSingleMemoryVideo ? '' : 'overflow-x: auto; scroll-snap-type: x mandatory;' }}">
-                    <div class="flex gap-4 sm:gap-6 {{ $isSingleMemoryVideo ? 'justify-center' : '' }}" style="align-items: center; {{ $isSingleMemoryVideo ? '' : 'width: max-content; margin: 0 auto;' }}">
-                        @foreach ($memoryVideos as $memoryVideo)
-                            <div class="flex-none overflow-hidden rounded-3xl border-4 border-hf-purple-900 shadow-hard bg-black"
-                                 style="{{ $memoryCardWidth }} scroll-snap-align: center;">
+                    <div class="relative overflow-hidden rounded-3xl border-4 border-hf-purple-900 shadow-hard bg-black">
+                        @foreach ($memoryVideos as $memoryIndex => $memoryVideo)
+                            <div data-memory-slide x-show="active === {{ $memoryIndex }}" @if ($memoryIndex > 0) style="display: none;" @endif
+                                 role="group" aria-roledescription="slide" aria-label="Video {{ $memoryIndex + 1 }} dari {{ count($memoryVideos) }}">
                                 @if ($memoryVideo['type'] === 'file')
                                     <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="metadata"
                                            aria-label="Aftermovie {{ $memoryVideo['event_name'] }}"
                                            class="block bg-black"
-                                           style="width: 100%; height: auto; max-height: 75vh; object-fit: contain;"></video>
+                                           style="width: 100%; height: auto; max-height: 80vh; aspect-ratio: 16 / 9; object-fit: contain;"></video>
                                 @elseif ($memoryVideo['type'] === 'youtube')
                                     <div class="relative" style="width: 100%; aspect-ratio: 16 / 9;">
                                         <iframe src="{{ $memoryVideo['embed_url'] }}?rel=0&modestbranding=1"
@@ -257,12 +271,39 @@
                                             loading="lazy"
                                             allowfullscreen
                                             scrolling="no"
-                                            class="block bg-white border-0"
-                                            style="width: 100%; height: 600px;"></iframe>
+                                            class="block bg-white border-0 mx-auto"
+                                            style="width: 100%; max-width: 420px; height: 640px;"></iframe>
                                 @endif
                             </div>
                         @endforeach
+
+                        @if (count($memoryVideos) > 1)
+                            <!-- Tombol panah ala slide Instagram -->
+                            <button type="button" x-on:click="go(active - 1)" aria-label="Video sebelumnya"
+                                    class="flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-hf-purple-900 shadow-hard-sm border-2 border-hf-purple-900 transition"
+                                    style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; z-index: 10;">
+                                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <button type="button" x-on:click="go(active + 1)" aria-label="Video berikutnya"
+                                    class="flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-hf-purple-900 shadow-hard-sm border-2 border-hf-purple-900 transition"
+                                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; z-index: 10;">
+                                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                        @endif
                     </div>
+
+                    @if (count($memoryVideos) > 1)
+                        <!-- Titik penanda slide -->
+                        <div class="flex justify-center gap-2 mt-4">
+                            @foreach ($memoryVideos as $memoryIndex => $memoryVideo)
+                                <button type="button" x-on:click="go({{ $memoryIndex }})" aria-label="Ke video {{ $memoryIndex + 1 }}"
+                                        class="rounded-full border-2 border-hf-purple-900 transition-all"
+                                        :class="active === {{ $memoryIndex }} ? 'bg-hf-yellow-400' : 'bg-white/60'"
+                                        :style="'height: 12px; width: ' + (active === {{ $memoryIndex }} ? '28px' : '12px')"
+                                        style="height: 12px; width: {{ $memoryIndex === 0 ? '28px' : '12px' }};"></button>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
             </div>
