@@ -19,20 +19,22 @@
                 <video src="{{ $heroVideo['embed_url'] }}" autoplay muted loop playsinline preload="metadata"
                        class="absolute inset-0 w-full h-full object-cover"></video>
             @endif
-            <!-- Tint ungu agar warna brand & teks tetap terbaca di atas video -->
+            <!-- Tint gelap tipis agar video tetap jelas tapi teks masih terbaca -->
             <div class="absolute inset-0"
-                 style="background: linear-gradient(150deg, rgba(90, 10, 128, 0.78) 0%, rgba(77, 0, 112, 0.66) 45%, rgba(91, 10, 120, 0.78) 100%);"></div>
+                 style="background: linear-gradient(180deg, rgba(30, 0, 45, 0.55) 0%, rgba(45, 0, 70, 0.35) 45%, rgba(30, 0, 45, 0.65) 100%);"></div>
         </div>
     @endif
 
     <!-- Pattern: tone-on-tone, sedikit lebih terang dari dasar -->
+    @unless ($heroVideo ?? null)
     <img src="{{ asset('images/brand/bg_pettern.png') }}"
          alt="Hero Pattern"
          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 opacity-100 mix-blend-overlay select-none">
+    @endunless
 
     <!-- Glow oranye kiri atas -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
-         style="background: radial-gradient(circle at 0% 0%,
+         style="opacity: {{ ($heroVideo ?? null) ? '0.3' : '1' }}; background: radial-gradient(circle at 0% 0%,
                 rgba(255, 150, 90, 0.90) 0%,
                 rgba(230, 90, 130, 0.50) 20%,
                 rgba(140, 30, 110, 0.20) 40%,
@@ -40,7 +42,7 @@
 
     <!-- Glow oranye-pink kanan bawah -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
-         style="background: radial-gradient(circle at 100% 100%,
+         style="opacity: {{ ($heroVideo ?? null) ? '0.3' : '1' }}; background: radial-gradient(circle at 100% 100%,
                 rgba(255, 150, 90, 0.90) 0%,
                 rgba(230, 90, 130, 0.50) 20%,
                 rgba(140, 30, 110, 0.20) 40%,
@@ -48,7 +50,7 @@
 
     <!-- Vignette halus agar logo tetap fokus -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
-         style="background: radial-gradient(ellipse at center, transparent 45%, rgba(40, 0, 50, 0.35) 100%);"></div>
+         style="opacity: {{ ($heroVideo ?? null) ? '0.3' : '1' }}; background: radial-gradient(ellipse at center, transparent 45%, rgba(40, 0, 50, 0.35) 100%);"></div>
 
     <!-- Garis bawah (pengganti border-b-4), full width tanpa celah -->
     <div class="absolute bottom-0 left-0 right-0 h-1 bg-hf-purple-900 pointer-events-none z-[2]"></div>
