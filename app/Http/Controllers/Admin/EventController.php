@@ -94,6 +94,9 @@ class EventController extends Controller
             $validated['hero_video'] = $request->file('hero_video')->store('events/videos', 'public');
         }
 
+        unset($validated['memory_video_files'], $validated['remove_memory_videos']);
+        $validated['memory_videos'] = $this->storeMemoryVideoFiles($request, []);
+
         $event = Event::create($validated);
         $this->eventService->clearCache();
 
@@ -172,6 +175,9 @@ class EventController extends Controller
                 : null;
         }
 
+        unset($validated['memory_video_files'], $validated['remove_memory_videos']);
+        $validated['memory_videos'] = $this->storeMemoryVideoFiles($request, $this->removeMemoryVideos($request, $event));
+
         $event->update($validated);
         $this->eventService->clearCache();
 
@@ -243,6 +249,8 @@ class EventController extends Controller
             Storage::disk('public')->delete($event->hero_video);
         }
 
+        Storage::disk('public')->delete($event->memory_videos ?? []);
+
         $event->delete();
         $this->eventService->clearCache();
 
@@ -265,6 +273,10 @@ class EventController extends Controller
                     $fail('Link video latar harus link YouTube atau file .mp4/.webm (link Instagram tidak bisa diputar otomatis sebagai latar).');
                 }
             }],
+            'memory_video_files' => ['nullable', 'array', 'max:6'],
+            'memory_video_files.*' => ['file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
+            'remove_memory_videos' => ['nullable', 'array'],
+            'remove_memory_videos.*' => ['string'],
             'memory_video_urls' => ['nullable', 'array', 'max:12'],
             'memory_video_urls.*' => ['url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
                 if (! $this->videoEmbedService->isSupported($value)) {
@@ -272,6 +284,36 @@ class EventController extends Controller
                 }
             }],
         ];
+    }
+
+    /**
+     * Delete the memory video files the admin ticked for removal and return the paths that remain.
+     *
+     * @return list<string>
+     */
+    protected function removeMemoryVideos(Request $request, Event $event): array
+    {
+        $currentPaths = $event->memory_videos ?? [];
+        $pathsToRemove = array_values(array_intersect($currentPaths, (array) $request->input('remove_memory_videos', [])));
+
+        Storage::disk('public')->delete($pathsToRemove);
+
+        return array_values(array_diff($currentPaths, $pathsToRemove));
+    }
+
+    /**
+     * Store newly uploaded memory video files after the existing ones.
+     *
+     * @param  list<string>  $existingPaths
+     * @return list<string>|null
+     */
+    protected function storeMemoryVideoFiles(Request $request, array $existingPaths): ?array
+    {
+        foreach ($request->file('memory_video_files', []) as $videoFile) {
+            $existingPaths[] = $videoFile->store('events/memories', 'public');
+        }
+
+        return $existingPaths === [] ? null : $existingPaths;
     }
 
     /**

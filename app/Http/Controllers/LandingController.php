@@ -43,7 +43,7 @@ class LandingController extends Controller
     {
         return Event::query()
             ->where('status', '!=', EventStatus::Draft)
-            ->whereNotNull('memory_video_urls')
+            ->where(fn ($query) => $query->whereNotNull('memory_videos')->orWhereNotNull('memory_video_urls'))
             ->orderByDesc('edition')
             ->get()
             ->flatMap(fn (Event $memoryEvent) => collect($memoryEvent->memoryVideos())

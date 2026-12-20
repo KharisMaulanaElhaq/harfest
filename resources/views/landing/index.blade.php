@@ -216,61 +216,46 @@
         <!-- DECORATIVE DIVIDER KENANGAN -->
         <x-pattern-divider variant="purple" />
 
-        <!-- 2b. KENANGAN HARFEST (Aftermovie & Reels dari edisi sebelumnya) -->
+        <!-- 2b. KENANGAN HARFEST (Aftermovie dari edisi sebelumnya) -->
         <section id="kenangan" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-hf-pattern relative border-b-4 border-hf-purple-900 overflow-hidden">
             <div class="max-w-6xl mx-auto text-center relative z-10">
 
-                <x-section-title subtitle="AFTERMOVIE & MOMEN SERU" plate="true">
+                <x-section-title subtitle="AFTERMOVIE SERU" plate="true">
                     KENANGAN HARFEST
                 </x-section-title>
 
-                <p class="text-center text-sm sm:text-base md:text-lg text-pink-100 font-sans max-w-xl mx-auto mb-8 font-medium">
-                    Rasakan lagi gemuruh panggung, sorak penonton, dan momen tak terlupakan dari Harfest sebelumnya.
-                </p>
+                @php
+                    $isSingleMemoryVideo = count($memoryVideos) === 1;
+                @endphp
 
-                <div class="overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
-                <div class="flex gap-4 sm:gap-6 w-max mx-auto">
-                    @foreach ($memoryVideos as $memoryVideo)
-                        <div class="snap-start flex-none text-left {{ $memoryVideo['type'] === 'youtube' ? 'w-[85vw] sm:w-[520px]' : 'w-[78vw] sm:w-[340px]' }}">
-                            <div class="bg-hf-purple-900 rounded-3xl border-4 border-hf-purple-900 shadow-hard overflow-hidden">
-                                @if ($memoryVideo['type'] === 'instagram')
+                <div class="mt-8 {{ $isSingleMemoryVideo ? '' : 'overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0' }}">
+                    <div class="{{ $isSingleMemoryVideo ? 'flex justify-center' : 'flex gap-4 sm:gap-6 w-max mx-auto items-center' }}">
+                        @foreach ($memoryVideos as $memoryVideo)
+                            <div class="snap-center flex-none overflow-hidden rounded-3xl border-4 border-hf-purple-900 shadow-hard bg-black {{ $isSingleMemoryVideo ? 'max-w-4xl' : '' }}">
+                                @if ($memoryVideo['type'] === 'file')
+                                    <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="metadata"
+                                           aria-label="Aftermovie {{ $memoryVideo['event_name'] }}"
+                                           class="block bg-black {{ $isSingleMemoryVideo ? 'w-auto max-w-full max-h-[75vh]' : 'h-[60vh] sm:h-[480px] w-auto max-w-[85vw]' }}"></video>
+                                @elseif ($memoryVideo['type'] === 'youtube')
+                                    <div class="relative aspect-video {{ $isSingleMemoryVideo ? 'w-[min(56rem,calc(100vw-2rem))]' : 'w-[85vw] sm:w-[640px]' }}">
+                                        <iframe src="{{ $memoryVideo['embed_url'] }}?rel=0&modestbranding=1"
+                                                title="Aftermovie {{ $memoryVideo['event_name'] }}"
+                                                loading="lazy"
+                                                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                                                allowfullscreen
+                                                class="absolute inset-0 w-full h-full border-0"></iframe>
+                                    </div>
+                                @else
                                     <iframe src="{{ $memoryVideo['embed_url'] }}"
-                                            title="Kenangan {{ $memoryVideo['event_name'] }}"
+                                            title="Aftermovie {{ $memoryVideo['event_name'] }}"
                                             loading="lazy"
                                             allowfullscreen
                                             scrolling="no"
-                                            class="w-full h-[560px] sm:h-[600px] bg-white border-0"></iframe>
-                                @elseif ($memoryVideo['type'] === 'youtube')
-                                    <div x-data="{ playing: false }" class="relative aspect-video bg-black">
-                                        <template x-if="playing">
-                                            <iframe src="{{ $memoryVideo['embed_url'] }}?autoplay=1&rel=0"
-                                                    title="Kenangan {{ $memoryVideo['event_name'] }}"
-                                                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                                                    allowfullscreen
-                                                    class="absolute inset-0 w-full h-full border-0"></iframe>
-                                        </template>
-                                        <button type="button" x-show="! playing" x-on:click="playing = true"
-                                                class="group absolute inset-0 w-full h-full"
-                                                aria-label="Putar video kenangan {{ $memoryVideo['event_name'] }}">
-                                            <img src="{{ $memoryVideo['thumbnail_url'] }}" alt="" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
-                                            <span class="absolute inset-0 flex items-center justify-center">
-                                                <span class="w-16 h-16 sm:w-20 sm:h-20 bg-hf-yellow-400 rounded-full border-4 border-hf-purple-900 shadow-hard flex items-center justify-center group-hover:scale-110 transition-transform">
-                                                    <svg class="w-7 h-7 sm:w-9 sm:h-9 ml-1 fill-current text-hf-purple-900" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                                </span>
-                                            </span>
-                                        </button>
-                                    </div>
-                                @else
-                                    <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="metadata"
-                                           class="w-full max-h-[600px] bg-black"></video>
+                                            class="block w-[78vw] sm:w-[340px] h-[560px] sm:h-[600px] bg-white border-0"></iframe>
                                 @endif
                             </div>
-                            <span class="inline-block mt-3 px-3 py-1 text-xs font-sans font-black tracking-wider uppercase text-hf-purple-900 bg-hf-yellow-400 border-2 border-hf-purple-900 rounded-full shadow-hard-sm">
-                                {{ $memoryVideo['event_name'] }}
-                            </span>
-                        </div>
-                    @endforeach
-                </div>
+                        @endforeach
+                    </div>
                 </div>
 
             </div>

@@ -92,7 +92,7 @@ class EventVideoTest extends TestCase
             ->assertOk()
             ->assertSee('KENANGAN HARFEST')
             ->assertSee('https://www.instagram.com/reel/Db23iNcPqhl/embed', false)
-            ->assertSee('https://i.ytimg.com/vi/aBcDeFgHiJk/hqdefault.jpg', false)
+            ->assertSee('youtube-nocookie.com/embed/aBcDeFgHiJk?rel=0', false)
             ->assertSee('youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ', false);
     }
 
@@ -148,5 +148,50 @@ class EventVideoTest extends TestCase
             ->assertOk()
             ->assertDontSee('KENANGAN HARFEST')
             ->assertDontSee('DraftReel123');
+    }
+
+    public function test_admin_can_upload_and_remove_memory_video_files_shown_without_frame(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->admin)
+            ->put(route('admin.events.update', $this->event), $this->eventPayload([
+                'memory_video_files' => [
+                    UploadedFile::fake()->create('aftermovie.mp4', 4096, 'video/mp4'),
+                    UploadedFile::fake()->create('momen-seru.mp4', 2048, 'video/mp4'),
+                ],
+            ]))
+            ->assertSessionHasNoErrors();
+
+        [$firstPath, $secondPath] = $this->event->fresh()->memory_videos;
+        Storage::disk('public')->assertExists([$firstPath, $secondPath]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('KENANGAN HARFEST')
+            ->assertSee('AFTERMOVIE SERU')
+            ->assertSee('<video src="'.asset('storage/'.$firstPath).'" controls', false);
+
+        $this->actingAs($this->admin)
+            ->put(route('admin.events.update', $this->event), $this->eventPayload([
+                'remove_memory_videos' => [$firstPath],
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame([$secondPath], $this->event->fresh()->memory_videos);
+        Storage::disk('public')->assertMissing($firstPath);
+    }
+
+    public function test_memory_video_upload_rejects_non_video_files(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->admin)
+            ->put(route('admin.events.update', $this->event), $this->eventPayload([
+                'memory_video_files' => [UploadedFile::fake()->image('poster.png')],
+            ]))
+            ->assertSessionHasErrors('memory_video_files.0');
+
+        $this->assertNull($this->event->fresh()->memory_videos);
     }
 }

@@ -28,6 +28,7 @@ class Event extends Model
         'hero_video',
         'hero_video_url',
         'memory_video_urls',
+        'memory_videos',
         'status',
         'sales_open_at',
         'sales_close_at',
@@ -45,6 +46,7 @@ class Event extends Model
             'sales_close_at' => 'datetime',
             'edition' => 'integer',
             'memory_video_urls' => 'array',
+            'memory_videos' => 'array',
             'status' => EventStatus::class,
         ];
     }
@@ -185,7 +187,7 @@ class Event extends Model
     }
 
     /**
-     * Return the embeddable concert memory videos (aftermovie, reels) of this event.
+     * Return the embeddable concert memory videos of this event: uploaded files first, then links.
      *
      * @return list<array{type: 'youtube'|'instagram'|'file', id: ?string, url: string, embed_url: string, thumbnail_url: ?string}>
      */
@@ -193,11 +195,21 @@ class Event extends Model
     {
         $videoEmbedService = app(VideoEmbedService::class);
 
-        return collect($this->memory_video_urls ?? [])
+        $uploadedVideos = collect($this->memory_videos ?? [])
+            ->filter(fn (?string $path) => $path && Storage::disk('public')->exists($path))
+            ->map(fn (string $path) => [
+                'type' => 'file',
+                'id' => null,
+                'url' => asset('storage/'.$path),
+                'embed_url' => asset('storage/'.$path),
+                'thumbnail_url' => null,
+            ]);
+
+        $linkedVideos = collect($this->memory_video_urls ?? [])
             ->map(fn (?string $url) => $videoEmbedService->resolve($url))
-            ->filter()
-            ->values()
-            ->all();
+            ->filter();
+
+        return $uploadedVideos->concat($linkedVideos)->values()->all();
     }
 
     /**
