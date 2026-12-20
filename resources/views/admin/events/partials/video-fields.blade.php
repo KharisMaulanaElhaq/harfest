@@ -34,7 +34,7 @@
             @endif
 
             <div>
-                <label for="hero_video" class="block text-xs font-sans text-slate-700 font-bold mb-1">Unggah file video (MP4/WebM, maks 20 MB)</label>
+                <label for="hero_video" class="block text-xs font-sans text-slate-700 font-bold mb-1">Unggah file video (MP4/WebM, maks 100 MB)</label>
                 <input type="file" id="hero_video" name="hero_video" accept="video/mp4,video/webm"
                        class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-hf-purple-900 file:text-[11px] file:font-display file:bg-hf-yellow-400 file:text-hf-purple-900">
                 <p class="text-[10px] text-slate-400 mt-1">Saran: klip 10–30 detik, 720p, tanpa suara agar halaman tetap ringan.</p>

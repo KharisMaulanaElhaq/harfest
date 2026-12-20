@@ -265,7 +265,7 @@ class EventController extends Controller
     protected function videoRules(): array
     {
         return [
-            'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:20480'],
+            'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:102400'],
             'hero_video_url' => ['nullable', 'url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
                 $video = $this->videoEmbedService->resolve($value);
 
