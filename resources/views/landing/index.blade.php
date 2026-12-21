@@ -281,7 +281,7 @@
                             <div data-memory-slide x-show="active === {{ $memoryIndex }}" @if ($memoryIndex > 0) style="display: none;" @endif
                                  role="group" aria-roledescription="slide" aria-label="Video {{ $memoryIndex + 1 }} dari {{ count($memoryVideos) }}">
                                 @if ($memoryVideo['type'] === 'file')
-                                    <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="metadata"
+                                    <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="{{ $memoryIndex === 0 ? 'metadata' : 'none' }}"
                                            aria-label="Aftermovie {{ $memoryVideo['event_name'] }}"
                                            class="block bg-black"
                                            style="width: 100%; height: auto; max-height: 80vh; aspect-ratio: 16 / 9; object-fit: contain;"
