@@ -230,18 +230,47 @@
                 <div x-data="{
                         active: 0,
                         total: {{ count($memoryVideos) }},
-                        go(index) {
-                            this.$root.querySelectorAll('video').forEach((video) => video.pause());
-                            this.active = (index + this.total) % this.total;
-                            this.$nextTick(() => {
-                                const nextVideo = this.$root.querySelectorAll('[data-memory-slide]')[this.active]?.querySelector('video');
-                                if (nextVideo) {
-                                    nextVideo.muted = false;
-                                    nextVideo.play().catch(() => {});
-                                }
+                        inView: false,
+                        needsSoundTap: false,
+                        currentVideo() {
+                            return this.$root.querySelectorAll('[data-memory-slide]')[this.active]?.querySelector('video');
+                        },
+                        playCurrent() {
+                            const video = this.currentVideo();
+                            if (! video) {
+                                return;
+                            }
+                            /* Coba putar dengan suara; browser bisa menolak sebelum pengunjung klik apa pun, maka putar tanpa suara dulu */
+                            video.muted = false;
+                            video.play().then(() => {
+                                this.needsSoundTap = false;
+                            }).catch(() => {
+                                video.muted = true;
+                                this.needsSoundTap = true;
+                                video.play().catch(() => {});
                             });
                         },
+                        pauseAll() {
+                            this.$root.querySelectorAll('video').forEach((video) => video.pause());
+                        },
+                        enableSound() {
+                            const video = this.currentVideo();
+                            if (video) {
+                                video.muted = false;
+                                video.play().catch(() => {});
+                            }
+                            this.needsSoundTap = false;
+                        },
+                        go(index) {
+                            this.pauseAll();
+                            this.active = (index + this.total) % this.total;
+                            this.$nextTick(() => this.playCurrent());
+                        },
                      }"
+                     x-init="new IntersectionObserver(([entry]) => {
+                         inView = entry.isIntersecting;
+                         inView ? playCurrent() : pauseAll();
+                     }, { threshold: 0.5 }).observe($el)"
                      x-on:keydown.arrow-left="go(active - 1)"
                      x-on:keydown.arrow-right="go(active + 1)"
                      class="mt-8 relative mx-auto"
@@ -255,7 +284,8 @@
                                     <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="metadata"
                                            aria-label="Aftermovie {{ $memoryVideo['event_name'] }}"
                                            class="block bg-black"
-                                           style="width: 100%; height: auto; max-height: 80vh; aspect-ratio: 16 / 9; object-fit: contain;"></video>
+                                           style="width: 100%; height: auto; max-height: 80vh; aspect-ratio: 16 / 9; object-fit: contain;"
+                                           x-on:volumechange="if (! $event.target.muted) needsSoundTap = false"></video>
                                 @elseif ($memoryVideo['type'] === 'youtube')
                                     <div class="relative" style="width: 100%; aspect-ratio: 16 / 9;">
                                         <iframe src="{{ $memoryVideo['embed_url'] }}?rel=0&modestbranding=1"
@@ -276,6 +306,13 @@
                                 @endif
                             </div>
                         @endforeach
+
+                        <!-- Tombol nyalakan suara, muncul kalau browser memaksa video diputar tanpa suara -->
+                        <button type="button" x-show="needsSoundTap" x-on:click="enableSound()" style="display: none; position: absolute; top: 14px; right: 14px; z-index: 11;"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-hf-yellow-400 text-hf-purple-900 font-sans font-black text-xs sm:text-sm border-2 border-hf-purple-900 shadow-hard-sm">
+                            <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            <span>Nyalakan suara</span>
+                        </button>
 
                         @if (count($memoryVideos) > 1)
                             <!-- Tombol panah ala slide Instagram -->
