@@ -5,7 +5,7 @@ namespace App\Services;
 class VideoEmbedService
 {
     /**
-     * Resolve a public video link (YouTube, Instagram Reel/Post, or direct MP4/WebM file)
+     * Resolve a public video link (YouTube, Instagram Reel/Post, or direct WebM file)
      * into the data needed to embed it on the landing page.
      *
      * @return array{type: 'youtube'|'instagram'|'file', id: ?string, url: string, embed_url: string, thumbnail_url: ?string}|null
@@ -41,7 +41,7 @@ class VideoEmbedService
         $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
         $path = (string) parse_url($url, PHP_URL_PATH);
 
-        if (in_array($scheme, ['http', 'https'], true) && preg_match('/\.(mp4|webm)$/i', $path)) {
+        if (in_array($scheme, ['http', 'https'], true) && preg_match('/\.webm$/i', $path)) {
             return [
                 'type' => 'file',
                 'id' => null,

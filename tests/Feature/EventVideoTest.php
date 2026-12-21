@@ -64,7 +64,8 @@ class EventVideoTest extends TestCase
         $this->assertSame('dQw4w9WgXcQ', $videoEmbedService->resolve('https://youtu.be/dQw4w9WgXcQ?si=abc')['id']);
         $this->assertSame('dQw4w9WgXcQ', $videoEmbedService->resolve('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s')['id']);
         $this->assertSame('dQw4w9WgXcQ', $videoEmbedService->resolve('https://youtube.com/shorts/dQw4w9WgXcQ')['id']);
-        $this->assertSame('file', $videoEmbedService->resolve('https://cdn.example.com/aftermovie.mp4')['type']);
+        $this->assertSame('file', $videoEmbedService->resolve('https://cdn.example.com/aftermovie.webm')['type']);
+        $this->assertNull($videoEmbedService->resolve('https://cdn.example.com/aftermovie.mp4'));
 
         $this->assertNull($videoEmbedService->resolve('https://example.com/halaman-biasa'));
         $this->assertNull($videoEmbedService->resolve('javascript:alert(1)'));
@@ -114,7 +115,7 @@ class EventVideoTest extends TestCase
 
         $this->actingAs($this->admin)
             ->put(route('admin.events.update', $this->event), $this->eventPayload([
-                'hero_video' => UploadedFile::fake()->create('hero.mp4', 2048, 'video/mp4'),
+                'hero_video' => UploadedFile::fake()->create('hero.webm', 2048, 'video/webm'),
             ]))
             ->assertSessionHasNoErrors();
 
@@ -155,8 +156,8 @@ class EventVideoTest extends TestCase
         $this->actingAs($this->admin)
             ->put(route('admin.events.update', $this->event), $this->eventPayload([
                 'memory_video_files' => [
-                    UploadedFile::fake()->create('aftermovie.mp4', 4096, 'video/mp4'),
-                    UploadedFile::fake()->create('momen-seru.mp4', 2048, 'video/mp4'),
+                    UploadedFile::fake()->create('aftermovie.webm', 4096, 'video/webm'),
+                    UploadedFile::fake()->create('momen-seru.webm', 2048, 'video/webm'),
                 ],
             ]))
             ->assertSessionHasNoErrors();
@@ -184,15 +185,18 @@ class EventVideoTest extends TestCase
         Storage::disk('public')->assertMissing($firstPath);
     }
 
-    public function test_memory_video_upload_rejects_non_video_files(): void
+    public function test_memory_video_upload_rejects_non_webm_files(): void
     {
         Storage::fake('public');
 
         $this->actingAs($this->admin)
             ->put(route('admin.events.update', $this->event), $this->eventPayload([
-                'memory_video_files' => [UploadedFile::fake()->image('poster.png')],
+                'memory_video_files' => [
+                    UploadedFile::fake()->image('poster.png'),
+                    UploadedFile::fake()->create('aftermovie.mp4', 2048, 'video/mp4'),
+                ],
             ]))
-            ->assertSessionHasErrors('memory_video_files.0');
+            ->assertSessionHasErrors(['memory_video_files.0', 'memory_video_files.1']);
 
         $this->assertNull($this->event->fresh()->memory_videos);
     }

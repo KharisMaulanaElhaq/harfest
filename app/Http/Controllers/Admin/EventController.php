@@ -286,20 +286,20 @@ class EventController extends Controller
     protected function videoRules(): array
     {
         return [
-            'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:102400'],
+            'hero_video' => ['nullable', 'file', 'extensions:webm', 'mimetypes:video/webm', 'max:102400'],
             'hero_video_url' => ['nullable', 'url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
                 $video = $this->videoEmbedService->resolve($value);
 
                 if (! $video || $video['type'] === 'instagram') {
-                    $fail('Link video latar harus link YouTube atau file .mp4/.webm (link Instagram tidak bisa diputar otomatis sebagai latar).');
+                    $fail('Link video latar harus link YouTube atau file .webm (link Instagram tidak bisa diputar otomatis sebagai latar).');
                 }
             }],
             'memory_video_files' => ['nullable', 'array', 'max:6'],
-            'memory_video_files.*' => ['file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
+            'memory_video_files.*' => ['file', 'extensions:webm', 'mimetypes:video/webm', 'max:51200'],
             'memory_video_urls' => ['nullable', 'array', 'max:12'],
             'memory_video_urls.*' => ['url', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
                 if (! $this->videoEmbedService->isSupported($value)) {
-                    $fail("Link {$value} belum didukung. Gunakan link Instagram Reel, YouTube, atau file .mp4/.webm.");
+                    $fail("Link {$value} belum didukung. Gunakan link Instagram Reel, YouTube, atau file .webm.");
                 }
             }],
         ];
