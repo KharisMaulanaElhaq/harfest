@@ -5,14 +5,36 @@
 <section class="relative isolate pt-3 pb-10 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
          style="background: linear-gradient(150deg, #5a0a80 0%, #4d0070 45%, #5b0a78 100%); background-origin: border-box; background-clip: border-box;">
 
+    @if ($heroVideo ?? null)
+        <!-- Video latar hero (diputar otomatis tanpa suara, diatur dari admin event) -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            @if ($heroVideo['type'] === 'youtube')
+                <iframe src="{{ $heroVideo['embed_url'] }}?autoplay=1&mute=1&loop=1&playlist={{ $heroVideo['id'] }}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3"
+                        title="Video latar Harfest"
+                        allow="autoplay; encrypted-media"
+                        tabindex="-1"
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-0"
+                        style="width: max(100%, 177.78vh); height: max(100%, 56.25vw);"></iframe>
+            @else
+                <video src="{{ $heroVideo['embed_url'] }}" autoplay muted loop playsinline preload="metadata"
+                       class="absolute inset-0 w-full h-full object-cover"
+                       style="filter: contrast(1.15) saturate(1.1);"></video>
+            @endif
+            <!-- Tint gelap tipis agar video tetap jelas tapi teks masih terbaca -->
+            <div class="absolute inset-0"
+                 style="background: linear-gradient(180deg, rgba(30, 0, 45, 0.55) 0%, rgba(45, 0, 70, 0.35) 45%, rgba(30, 0, 45, 0.65) 100%);"></div>
+        </div>
+    @endif
+
     <!-- Pattern: tone-on-tone, sedikit lebih terang dari dasar -->
     <img src="{{ asset('images/brand/bg_pettern.png') }}"
          alt="Hero Pattern"
-         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 opacity-100 mix-blend-overlay select-none">
+         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 mix-blend-overlay select-none"
+         style="opacity: {{ ($heroVideo ?? null) ? '0.35' : '1' }};">
 
     <!-- Glow oranye kiri atas -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
-         style="background: radial-gradient(circle at 0% 0%,
+         style="opacity: {{ ($heroVideo ?? null) ? '0.3' : '1' }}; background: radial-gradient(circle at 0% 0%,
                 rgba(255, 150, 90, 0.90) 0%,
                 rgba(230, 90, 130, 0.50) 20%,
                 rgba(140, 30, 110, 0.20) 40%,
@@ -20,7 +42,7 @@
 
     <!-- Glow oranye-pink kanan bawah -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
-         style="background: radial-gradient(circle at 100% 100%,
+         style="opacity: {{ ($heroVideo ?? null) ? '0.3' : '1' }}; background: radial-gradient(circle at 100% 100%,
                 rgba(255, 150, 90, 0.90) 0%,
                 rgba(230, 90, 130, 0.50) 20%,
                 rgba(140, 30, 110, 0.20) 40%,
@@ -28,7 +50,7 @@
 
     <!-- Vignette halus agar logo tetap fokus -->
     <div class="absolute inset-0 pointer-events-none z-[1]"
-         style="background: radial-gradient(ellipse at center, transparent 45%, rgba(40, 0, 50, 0.35) 100%);"></div>
+         style="opacity: {{ ($heroVideo ?? null) ? '0.3' : '1' }}; background: radial-gradient(ellipse at center, transparent 45%, rgba(40, 0, 50, 0.35) 100%);"></div>
 
     <!-- Garis bawah (pengganti border-b-4), full width tanpa celah -->
     <div class="absolute bottom-0 left-0 right-0 h-1 bg-hf-purple-900 pointer-events-none z-[2]"></div>
@@ -191,6 +213,139 @@
 
         </div>
     </section>
+
+    @if (! empty($memoryVideos))
+        <!-- DECORATIVE DIVIDER KENANGAN -->
+        <x-pattern-divider variant="purple" />
+
+        <!-- 2b. KENANGAN HARFEST (Aftermovie dari edisi sebelumnya) -->
+        <section id="kenangan" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-hf-pattern relative border-b-4 border-hf-purple-900 overflow-hidden">
+            <div class="max-w-6xl mx-auto text-center relative z-10">
+
+                <x-section-title subtitle="AFTERMOVIE SERU" plate="true">
+                    KENANGAN HARFEST
+                </x-section-title>
+
+                <!-- Slider video: satu video penuh per slide, geser pakai tombol panah (ukuran pakai inline style agar tidak bergantung build CSS) -->
+                <div x-data="{
+                        active: 0,
+                        total: {{ count($memoryVideos) }},
+                        inView: false,
+                        needsSoundTap: false,
+                        currentVideo() {
+                            return this.$root.querySelectorAll('[data-memory-slide]')[this.active]?.querySelector('video');
+                        },
+                        playCurrent() {
+                            const video = this.currentVideo();
+                            if (! video) {
+                                return;
+                            }
+                            /* Coba putar dengan suara; browser bisa menolak sebelum pengunjung klik apa pun, maka putar tanpa suara dulu */
+                            video.muted = false;
+                            video.play().then(() => {
+                                this.needsSoundTap = false;
+                            }).catch(() => {
+                                video.muted = true;
+                                this.needsSoundTap = true;
+                                video.play().catch(() => {});
+                            });
+                        },
+                        pauseAll() {
+                            this.$root.querySelectorAll('video').forEach((video) => video.pause());
+                        },
+                        enableSound() {
+                            const video = this.currentVideo();
+                            if (video) {
+                                video.muted = false;
+                                video.play().catch(() => {});
+                            }
+                            this.needsSoundTap = false;
+                        },
+                        go(index) {
+                            this.pauseAll();
+                            this.active = (index + this.total) % this.total;
+                            this.$nextTick(() => this.playCurrent());
+                        },
+                     }"
+                     x-init="new IntersectionObserver(([entry]) => {
+                         inView = entry.isIntersecting;
+                         inView ? playCurrent() : pauseAll();
+                     }, { threshold: 0.5 }).observe($el)"
+                     x-on:keydown.arrow-left="go(active - 1)"
+                     x-on:keydown.arrow-right="go(active + 1)"
+                     class="mt-8 relative mx-auto"
+                     style="width: 100%; max-width: 72rem;">
+
+                    <div class="relative overflow-hidden rounded-3xl border-4 border-hf-purple-900 shadow-hard bg-black">
+                        @foreach ($memoryVideos as $memoryIndex => $memoryVideo)
+                            <div data-memory-slide x-show="active === {{ $memoryIndex }}" @if ($memoryIndex > 0) style="display: none;" @endif
+                                 role="group" aria-roledescription="slide" aria-label="Video {{ $memoryIndex + 1 }} dari {{ count($memoryVideos) }}">
+                                @if ($memoryVideo['type'] === 'file')
+                                    <video src="{{ $memoryVideo['embed_url'] }}" controls playsinline preload="{{ $memoryIndex === 0 ? 'metadata' : 'none' }}"
+                                           aria-label="Aftermovie {{ $memoryVideo['event_name'] }}"
+                                           class="block bg-black"
+                                           style="width: 100%; height: auto; max-height: 80vh; aspect-ratio: 16 / 9; object-fit: contain;"
+                                           x-on:volumechange="if (! $event.target.muted) needsSoundTap = false"></video>
+                                @elseif ($memoryVideo['type'] === 'youtube')
+                                    <div class="relative" style="width: 100%; aspect-ratio: 16 / 9;">
+                                        <iframe src="{{ $memoryVideo['embed_url'] }}?rel=0&modestbranding=1"
+                                                title="Aftermovie {{ $memoryVideo['event_name'] }}"
+                                                loading="lazy"
+                                                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                                                allowfullscreen
+                                                class="absolute inset-0 w-full h-full border-0"></iframe>
+                                    </div>
+                                @else
+                                    <iframe src="{{ $memoryVideo['embed_url'] }}"
+                                            title="Aftermovie {{ $memoryVideo['event_name'] }}"
+                                            loading="lazy"
+                                            allowfullscreen
+                                            scrolling="no"
+                                            class="block bg-white border-0 mx-auto"
+                                            style="width: 100%; max-width: 420px; height: 640px;"></iframe>
+                                @endif
+                            </div>
+                        @endforeach
+
+                        <!-- Tombol nyalakan suara, muncul kalau browser memaksa video diputar tanpa suara -->
+                        <button type="button" x-show="needsSoundTap" x-on:click="enableSound()" style="display: none; position: absolute; top: 14px; right: 14px; z-index: 11;"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-hf-yellow-400 text-hf-purple-900 font-sans font-black text-xs sm:text-sm border-2 border-hf-purple-900 shadow-hard-sm">
+                            <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            <span>Nyalakan suara</span>
+                        </button>
+
+                        @if (count($memoryVideos) > 1)
+                            <!-- Tombol panah ala slide Instagram -->
+                            <button type="button" x-on:click="go(active - 1)" aria-label="Video sebelumnya"
+                                    class="flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-hf-purple-900 shadow-hard-sm border-2 border-hf-purple-900 transition"
+                                    style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; z-index: 10;">
+                                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                            </button>
+                            <button type="button" x-on:click="go(active + 1)" aria-label="Video berikutnya"
+                                    class="flex items-center justify-center rounded-full bg-white/90 hover:bg-white text-hf-purple-900 shadow-hard-sm border-2 border-hf-purple-900 transition"
+                                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; z-index: 10;">
+                                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                            </button>
+                        @endif
+                    </div>
+
+                    @if (count($memoryVideos) > 1)
+                        <!-- Titik penanda slide -->
+                        <div class="flex justify-center gap-2 mt-4">
+                            @foreach ($memoryVideos as $memoryIndex => $memoryVideo)
+                                <button type="button" x-on:click="go({{ $memoryIndex }})" aria-label="Ke video {{ $memoryIndex + 1 }}"
+                                        class="rounded-full border-2 border-hf-purple-900 transition-all"
+                                        :class="active === {{ $memoryIndex }} ? 'bg-hf-yellow-400' : 'bg-white/60'"
+                                        :style="'height: 12px; width: ' + (active === {{ $memoryIndex }} ? '28px' : '12px')"
+                                        style="height: 12px; width: {{ $memoryIndex === 0 ? '28px' : '12px' }};"></button>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+
+            </div>
+        </section>
+    @endif
 
     <!-- DECORATIVE DIVIDER 2 -->
     <x-pattern-divider variant="yellow" />

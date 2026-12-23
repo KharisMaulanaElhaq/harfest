@@ -59,6 +59,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role.admin', 'admin
     // Admin Only: Khusus Administrator (Akses Ditolak 403 untuk Staff)
     Route::middleware('can:is-admin')->group(function () {
         Route::get('/event', fn () => redirect()->route('admin.events.index'))->name('event.index');
+        Route::delete('/events/{event}/videos', [App\Http\Controllers\Admin\EventController::class, 'destroyVideo'])->name('events.videos.destroy');
         Route::post('/events/{event}/duplicate', [App\Http\Controllers\Admin\EventController::class, 'duplicate'])->name('events.duplicate');
         Route::post('/events/{event}/status', [App\Http\Controllers\Admin\EventController::class, 'updateStatus'])->name('events.status');
         Route::patch('/events/{event}/status', [App\Http\Controllers\Admin\EventController::class, 'updateStatus'])->name('events.update-status');
