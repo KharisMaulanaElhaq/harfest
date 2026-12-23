@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>403 - Akses Dilarang • Harfest 2026</title>
+    <title>403 - Akses Dilarang • Harfest</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,7 @@
         </div>
 
         <p class="mt-6 text-xs text-purple-200">
-            Harfest 2026 • Universitas Harkat Negeri
+            Harfest • Universitas Harkat Negeri
         </p>
     </div>
 </body>

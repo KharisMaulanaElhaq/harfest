@@ -12,7 +12,7 @@
                         <span>← Kembali ke Detail Pesanan</span>
                     </a>
                     <h1 class="font-sans font-black text-2xl sm:text-4xl text-hf-yellow-400 uppercase tracking-wide mt-3 drop-shadow-[2px_2px_0_#4D0570]">
-                        E-Tiket Resmi {{ $event?->name ?? 'Harfest 2026' }}
+                        E-Tiket Resmi {{ $event?->name ?? 'Harfest '.harfest_year() }}
                     </h1>
                     <p class="text-xs sm:text-sm text-purple-200 font-sans mt-1">
                         Kode Pesanan: <strong class="text-white">{{ $order->booking_code }}</strong> • Total: <strong class="text-hf-yellow-400">{{ $tickets->count() }} E-Tiket</strong>

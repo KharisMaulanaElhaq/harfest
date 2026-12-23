@@ -1,12 +1,12 @@
 <x-app-layout>
-    <x-slot:title>Pilih Tiket - Harfest 2026</x-slot:title>
+    <x-slot:title>Pilih Tiket - Harfest {{ harfest_year() }}</x-slot:title>
 
     <div class="py-12 md:py-20 bg-hf-pattern min-h-screen">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Page Header -->
             <div class="text-center mb-12">
-                <x-section-title subtitle="TIKET RESMI HARFEST 2026">
+                <x-section-title :subtitle="'TIKET RESMI HARFEST '.harfest_year()">
                     PILIH TIKET KONSERMU!
                 </x-section-title>
                 <p class="font-sans text-sm sm:text-base text-purple-200 max-w-xl mx-auto mt-2">

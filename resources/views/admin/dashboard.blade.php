@@ -4,6 +4,28 @@
 
     <div class="space-y-8">
 
+        <!-- TANGGAL EVENT -->
+        @if ($currentAdminEvent)
+            <div class="bg-white p-5 rounded-3xl border-3 border-hf-purple-900 shadow-hard flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-display uppercase tracking-wider text-slate-500 block">📅 Tanggal Event</span>
+                    <h2 class="font-display text-xl text-hf-purple-900 uppercase">
+                        {{ format_wib($currentAdminEvent->event_date, 'l, d F Y, H:i') }}
+                    </h2>
+                    <p class="text-xs text-slate-500 font-sans mt-0.5">
+                        {{ $currentAdminEvent->name }} • {{ $currentAdminEvent->venue }}
+                    </p>
+                </div>
+
+                @can('is-admin')
+                    <a href="{{ route('admin.events.edit', $currentAdminEvent) }}#event_date"
+                       class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
+                        Atur Tanggal
+                    </a>
+                @endcan
+            </div>
+        @endif
+
         <!-- 1. STATS METRICS CARDS (HARFEST THEMED) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             

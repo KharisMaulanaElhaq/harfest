@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\Order;
 use App\Models\TicketType;
 use App\Models\User;
+use App\Services\EventService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,8 +19,11 @@ class AdminPanelTest extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected User $user;
+
     protected Event $event;
+
     protected TicketType $ticketType;
 
     protected function setUp(): void
@@ -217,12 +221,12 @@ class AdminPanelTest extends TestCase
         $exportResponse = $this->actingAs($this->admin)->get(route('admin.orders.export'));
         $exportResponse->assertOk();
         $exportResponse->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
-        
+
         $content = $exportResponse->streamedContent();
-        
+
         // Assert UTF-8 BOM present
         $this->assertStringStartsWith("\xEF\xBB\xBF", $content);
-        
+
         // Assert CSV headers present
         $this->assertStringContainsString('Kode Booking', $content);
         $this->assertStringContainsString('Nama Pembeli', $content);
@@ -237,7 +241,7 @@ class AdminPanelTest extends TestCase
             'name' => 'HARFEST REVOLUTION 2026',
             'venue' => 'Amfiteater Kampus Pusat',
         ]);
-        app(\App\Services\EventService::class)->clearCache();
+        app(EventService::class)->clearCache();
 
         // 2. Update ticket price
         $this->ticketType->update([
@@ -290,5 +294,48 @@ class AdminPanelTest extends TestCase
 
         // Staff MUST NOT access Payments (403)
         $this->actingAs($staff)->get(route('admin.payments.index'))->assertForbidden();
+    }
+
+    public function test_changing_event_date_in_admin_updates_date_and_year_on_public_pages(): void
+    {
+        $this->actingAs($this->admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee(route('admin.events.edit', $this->event).'#event_date', false);
+
+        $this->actingAs($this->admin)->put(route('admin.events.update', $this->event), [
+            'name' => 'Harkat Negeri Fest',
+            'description' => 'Festival Musik Tahunan',
+            'venue' => 'Lapangan Utama',
+            'event_date' => '2031-03-01T19:30',
+        ])->assertRedirect(route('admin.events.index'));
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Sabtu, 01 Maret 2031')
+            ->assertSee('FESTIVAL MUSIK KAMPUS 2031')
+            ->assertSee('<title>Harfest 2031 - Harkat Negeri Fest</title>', false)
+            ->assertDontSee('Harfest 2026');
+
+        $this->get(route('tickets.index'))->assertOk()->assertSee('TIKET RESMI HARFEST 2031');
+    }
+
+    public function test_eticket_shows_gate_and_show_time_from_event_date(): void
+    {
+        $this->event->update(['event_date' => '2031-03-01 19:30:00']);
+
+        $order = Order::create([
+            'user_id' => $this->user->id,
+            'event_id' => $this->event->id,
+            'ticket_type_id' => $this->ticketType->id,
+            'booking_code' => 'HF-20310301-GATE',
+            'expires_at' => now()->addDay(),
+            'quantity' => 1,
+            'total_price' => 40000,
+            'status' => OrderStatus::Paid,
+        ]);
+
+        $this->actingAs($this->user)->get(route('orders.tickets', $order->booking_code))
+            ->assertOk()
+            ->assertSee('Open Gate: 18:30 WIB | Show: 19:30 WIB');
     }
 }

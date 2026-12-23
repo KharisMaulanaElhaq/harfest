@@ -113,7 +113,7 @@
                             <label for="event_date" class="block font-display text-xs uppercase tracking-wider text-hf-purple-900 mb-1">
                                 Tanggal Pelaksanaan <span class="text-rose-500">*</span>
                             </label>
-                            <input type="datetime-local" id="event_date" name="event_date" 
+                            <input type="datetime-local" id="event_date" name="event_date" style="scroll-margin-top: 8rem"
                                    value="{{ old('event_date', $event->event_date?->format('Y-m-d\TH:i')) }}" required
                                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-hf-purple-900 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-hf-yellow-400">
                             @error('event_date') <p class="text-xs text-rose-600 font-bold mt-1">{{ $message }}</p> @enderror
