@@ -25,6 +25,7 @@ class Order extends Model
         'student_card_path',
         'status',
         'expires_at',
+        'midtrans_redirect_url',
     ];
 
     protected function casts(): array
@@ -82,9 +83,21 @@ class Order extends Model
     }
 
     /**
-     * Scope query to specific event.
+     * Scope query to orders that hold ticket quota.
      *
-     * @param  \App\Models\Event|int  $event
+     * A pending order stops holding quota at its deadline, even before app:expire-orders has run.
+     */
+    public function scopeHoldingQuota(Builder $query): Builder
+    {
+        return $query
+            ->whereIn('status', OrderStatus::countingStatuses())
+            ->where(fn (Builder $q) => $q
+                ->where('status', '!=', OrderStatus::PendingPayment)
+                ->orWhere('expires_at', '>=', now()));
+    }
+
+    /**
+     * Scope query to specific event.
      */
     public function scopeForEvent(Builder $query, Event|int $event): Builder
     {

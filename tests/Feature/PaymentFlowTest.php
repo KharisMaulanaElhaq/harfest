@@ -180,6 +180,8 @@ class PaymentFlowTest extends TestCase
 
     public function test_full_rejection_and_reupload_flow(): void
     {
+        $this->order->update(['expires_at' => now()->addMinutes(10)]);
+
         // 1. User uploads initial proof
         $file = UploadedFile::fake()->image('bukti_pertama.jpg');
         $this->actingAs($this->user)->post(route('orders.payment', $this->order->booking_code), [
@@ -192,7 +194,8 @@ class PaymentFlowTest extends TestCase
         $payment = $this->order->latestPayment;
         $this->assertEquals(OrderStatus::WaitingVerification, $this->order->status);
 
-        // 2. Admin rejects payment with reason
+        // 2. Admin rejects payment with reason after the 10 minute deadline has passed
+        $this->travel(30)->minutes();
         $rejectResponse = $this->actingAs($this->admin)->post(route('admin.payments.reject', $payment->id), [
             'reject_reason' => 'Nominal transfer kurang Rp 5.000, mohon periksa mutasi.',
         ]);

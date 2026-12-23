@@ -209,7 +209,7 @@
                         </button>
 
                         <p class="text-center text-xs text-gray-500 font-sans mt-3">
-                            Setelah tombol ditekan, kuota akan dikunci dan batas waktu pembayaran adalah 24 jam.
+                            Setelah tombol ditekan, kuota akan dikunci dan batas waktu pembayaran adalah {{ config('harfest.payment_deadline_minutes') }} menit.
                         </p>
                     </div>
 

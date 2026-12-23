@@ -192,7 +192,7 @@ Semua tabel memakai `id` bigint auto-increment dan `timestamps` kecuali dinyatak
 | student_id | varchar(30) null | NIM/ID |
 | student_card_path | varchar(255) null | disk privat |
 | status | enum | `pending_payment`, `waiting_verification`, `paid`, `rejected`, `expired`, `cancelled` |
-| expires_at | datetime | created_at + 24 jam |
+| expires_at | datetime | created_at + 10 menit |
 
 Index: `(user_id)`, `(status)`, `(ticket_type_id, status)`, `(event_id, status)`.
 
@@ -327,7 +327,7 @@ DB::transaction(function () {
         'quantity' => $qty,
         'total_price' => $type->price * $qty,
         'status' => OrderStatus::PendingPayment,
-        'expires_at' => now()->addHours(config('harfest.payment_deadline_hours')),
+        'expires_at' => now()->addMinutes(config('harfest.payment_deadline_minutes')),
         // student_id & student_card_path jika requires_student_id
     ]);
 });
@@ -392,7 +392,7 @@ Validasi upload: `mimes:jpg,jpeg,png,pdf|max:2048` (bukti), `mimes:jpg,jpeg,png|
 
 ```php
 return [
-    'payment_deadline_hours' => 24,
+    'payment_deadline_minutes' => 10,
     'max_qty_per_order' => 10,
     'bank' => [
         'name' => env('HARFEST_BANK_NAME', 'BCA'),

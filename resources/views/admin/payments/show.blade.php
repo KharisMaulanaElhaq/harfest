@@ -56,12 +56,14 @@
                             </h3>
                         </div>
 
+                        @if ($payment->proof_path)
                         <a href="{{ route('files.payment', $payment->id) }}" 
                            target="_blank" 
                            class="inline-flex items-center gap-1.5 px-3 py-1 bg-hf-purple-900 text-hf-yellow-400 font-display text-xs rounded-xl hover:bg-hf-purple-800 transition-colors">
                             <span>Buka Asli</span>
                             <span>↗</span>
                         </a>
+                        @endif
                     </div>
 
                     <!-- Bukti Preview Container -->
@@ -70,7 +72,19 @@
                     @endphp
 
                     <div class="bg-slate-100 rounded-2xl border-2 border-slate-300 p-2 sm:p-4 text-center overflow-hidden">
-                        @if ($isPdf)
+                        @if ($payment->isMidtrans())
+                            <div class="py-8 px-4 space-y-2 text-xs font-sans text-slate-700">
+                                <span class="font-display text-sm text-hf-purple-900 block">
+                                    Dibayar lewat Midtrans, tanpa bukti transfer
+                                </span>
+                                <span class="block break-all">ID Transaksi: <strong>{{ $payment->midtrans_transaction_id }}</strong></span>
+                                @if ($payment->status === \App\Enums\PaymentStatus::Pending)
+                                    <p class="text-rose-700 font-bold">
+                                        Uang sudah masuk, tetapi pesanan berstatus {{ $payment->order->status->label() }}. Cek sisa kuota sebelum menyetujui. Kalau ditolak, kembalikan dananya lewat dashboard Midtrans.
+                                    </p>
+                                @endif
+                            </div>
+                        @elseif ($isPdf)
                             <div class="py-10 space-y-3">
                                 <span class="text-5xl block">📄</span>
                                 <span class="font-display text-sm text-hf-purple-900 block">
@@ -293,7 +307,7 @@
                                 <span>🎉</span>
                                 <span>Pembayaran Disetujui</span>
                             </div>
-                            <p>Diverifikasi oleh: <strong>{{ $payment->verifier?->name ?? 'Admin' }}</strong></p>
+                            <p>Diverifikasi oleh: <strong>{{ $payment->verifier?->name ?? ($payment->isMidtrans() ? 'Midtrans (otomatis)' : 'Admin') }}</strong></p>
                             <p>Waktu Verifikasi: <strong>{{ format_wib($payment->verified_at) }}</strong></p>
                             <p class="text-emerald-700 pt-1">
                                 Tiket elektronik resmi sudah terbit dan dikirimkan ke akun pemesan.

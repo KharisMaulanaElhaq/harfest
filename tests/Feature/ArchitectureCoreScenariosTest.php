@@ -427,8 +427,8 @@ class ArchitectureCoreScenariosTest extends TestCase
             'expires_at' => now()->subMinutes(15), // sudah lewat
         ]);
 
-        // Sebelum command berjalan: kuota tersisa 7
-        $this->assertEquals(7, $this->singleTicket->fresh()->remaining_quota);
+        // Kuota sudah dilepas begitu batas bayar lewat, tanpa menunggu command
+        $this->assertEquals(10, $this->singleTicket->fresh()->remaining_quota);
 
         // Jalankan artisan command app:expire-orders
         $exitCode = Artisan::call('app:expire-orders');
@@ -437,7 +437,7 @@ class ArchitectureCoreScenariosTest extends TestCase
         // Status pesanan menjadi expired
         $this->assertEquals(OrderStatus::Expired, $expiredOrder->fresh()->status);
 
-        // Kuota tiket kembali penuh menjadi 10!
+        // Kuota tiket tetap penuh setelah command berjalan
         $this->assertEquals(10, $this->singleTicket->fresh()->remaining_quota);
     }
 }
