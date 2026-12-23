@@ -25,6 +25,7 @@ class Order extends Model
         'student_card_path',
         'status',
         'expires_at',
+        'midtrans_redirect_url',
     ];
 
     protected function casts(): array
@@ -83,8 +84,6 @@ class Order extends Model
 
     /**
      * Scope query to specific event.
-     *
-     * @param  \App\Models\Event|int  $event
      */
     public function scopeForEvent(Builder $query, Event|int $event): Builder
     {

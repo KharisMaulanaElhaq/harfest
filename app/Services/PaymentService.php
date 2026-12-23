@@ -63,6 +63,53 @@ class PaymentService
     }
 
     /**
+     * Record a payment settled by Midtrans and issue e-tickets.
+     *
+     * Idempotent: a transaction that is already recorded is ignored. When the order was already
+     * paid, cancelled, or expired, the payment waits for an admin decision instead.
+     */
+    public function recordMidtransPayment(Order $order, string $transactionId, string $channel): Order
+    {
+        return DB::transaction(function () use ($order, $transactionId, $channel) {
+            $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if (Payment::where('midtrans_transaction_id', $transactionId)->exists()) {
+                return $lockedOrder;
+            }
+
+            $canIssueTickets = in_array($lockedOrder->status, [
+                OrderStatus::PendingPayment,
+                OrderStatus::WaitingVerification,
+                OrderStatus::Rejected,
+            ], true);
+
+            if ($canIssueTickets) {
+                // Bukti transfer manual yang masih antre tidak perlu diverifikasi lagi
+                $lockedOrder->payments()->where('status', PaymentStatus::Pending)->update([
+                    'status' => PaymentStatus::Rejected,
+                    'reject_reason' => 'Pesanan sudah dibayar lewat Midtrans.',
+                ]);
+            }
+
+            Payment::create([
+                'order_id' => $lockedOrder->id,
+                'midtrans_transaction_id' => $transactionId,
+                'bank_name' => $channel,
+                'sender_name' => $lockedOrder->user->name,
+                'status' => $canIssueTickets ? PaymentStatus::Approved : PaymentStatus::Pending,
+                'verified_at' => $canIssueTickets ? now() : null,
+            ]);
+
+            if ($canIssueTickets) {
+                $lockedOrder->update(['status' => OrderStatus::Paid]);
+                $this->ticketService->issue($lockedOrder);
+            }
+
+            return $lockedOrder;
+        });
+    }
+
+    /**
      * Approve payment proof and issue e-tickets.
      *
      * Guarded against double-approve: throws ValidationException if the
@@ -114,9 +161,12 @@ class PaymentService
                 'verified_at' => now(),
             ]);
 
-            $order->update([
-                'status' => OrderStatus::Rejected,
-            ]);
+            // Pesanan yang sudah lunas atau ditutup tetap pada statusnya (mis. pembayaran Midtrans dobel atau terlambat)
+            if (! in_array($order->status, [OrderStatus::Paid, OrderStatus::Expired, OrderStatus::Cancelled], true)) {
+                $order->update([
+                    'status' => OrderStatus::Rejected,
+                ]);
+            }
 
             return $order;
         });
