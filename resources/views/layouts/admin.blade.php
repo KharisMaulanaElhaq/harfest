@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <x-pwa-meta />
 
-    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest Admin') : 'Admin Panel - Harfest 2026' }}</title>
+    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest Admin') : 'Admin Panel - Harfest '.harfest_year() }}</title>
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Google Fonts: Montserrat & Lilita One -->

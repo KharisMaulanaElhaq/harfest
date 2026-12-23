@@ -6,7 +6,7 @@
             Masuk ke Akun
         </h1>
         <p class="text-xs sm:text-sm text-gray-600 font-sans mt-1">
-            Lanjutkan pemesanan tiket konser Harfest 2026
+            Lanjutkan pemesanan tiket konser Harfest {{ harfest_year() }}
         </p>
     </div>
 

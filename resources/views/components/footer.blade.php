@@ -10,7 +10,7 @@
                     <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest Logo" class="h-14 w-auto object-contain drop-shadow-[2px_2px_0_#4D0570]">
                 </a>
                 <p class="text-sm font-sans text-purple-200 max-w-sm leading-relaxed">
-                    <strong>Harkat Negeri Fest (Harfest) 2026</strong> adalah panggung pesta musik kampus tahunan Universitas Harkat Negeri in collaboration with <strong>Jendela Creative Corps</strong>. Rayakan keberagaman karya dan energi anak muda!
+                    <strong>Harkat Negeri Fest (Harfest) {{ harfest_year() }}</strong> adalah panggung pesta musik kampus tahunan Universitas Harkat Negeri in collaboration with <strong>Jendela Creative Corps</strong>. Rayakan keberagaman karya dan energi anak muda!
                 </p>
                 <div class="flex items-center gap-4 pt-2">
                     <x-mascot type="blob" size="sm" />

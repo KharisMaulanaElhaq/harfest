@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot:title>Pesanan {{ $order->booking_code }} - Harfest 2026</x-slot:title>
+    <x-slot:title>Pesanan {{ $order->booking_code }} - Harfest {{ harfest_year($order->event) }}</x-slot:title>
 
     <div class="py-12 md:py-20 bg-hf-pattern min-h-screen">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">

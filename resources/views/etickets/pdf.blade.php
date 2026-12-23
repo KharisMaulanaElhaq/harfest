@@ -240,7 +240,7 @@
                                     @if (!empty($logoDataUri))
                                         <img src="{{ $logoDataUri }}" alt="Harfest Logo" class="logo-img">
                                     @else
-                                        <h2 class="brand-title">{{ $eventObj?->name ?? 'HARFEST 2026' }}</h2>
+                                        <h2 class="brand-title">{{ $eventObj?->name ?? 'HARFEST '.harfest_year() }}</h2>
                                     @endif
                                     <div class="brand-subtitle">{{ $eventObj?->tagline ?? 'Universitas Harkat Negeri' }}</div>
                                 </td>
@@ -263,9 +263,9 @@
                                 <td class="detail-cell">
                                     <span class="detail-label">Tanggal & Waktu:</span>
                                     <span class="detail-value">
-                                        {{ $eventObj?->event_date ? format_wib($eventObj->event_date) : 'Sabtu, 28 November 2026, 14:00 WIB' }}
+                                        {{ $eventObj?->event_date ? format_wib($eventObj->event_date) : 'Segera diumumkan' }}
                                     </span>
-                                    <span class="detail-sub">Open Gate: 14:00 WIB | Show: 15:00 WIB</span>
+                                    <span class="detail-sub">{{ $eventObj?->event_date ? 'Open Gate: '.$eventObj->event_date->copy()->subHour()->format('H:i').' WIB | Show: '.$eventObj->event_date->format('H:i').' WIB' : 'Jadwal menyusul' }}</span>
                                 </td>
                                 <td class="detail-cell" style="padding-left: 14px;">
                                     <span class="detail-label">Lokasi Acara:</span>
