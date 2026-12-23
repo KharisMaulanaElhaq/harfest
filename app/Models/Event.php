@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EventStatus;
+use App\Services\VideoEmbedService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,10 @@ class Event extends Model
         'tagline',
         'logo',
         'banner',
+        'hero_video',
+        'hero_video_url',
+        'memory_video_urls',
+        'memory_videos',
         'status',
         'sales_open_at',
         'sales_close_at',
@@ -40,6 +45,8 @@ class Event extends Model
             'sales_open_at' => 'datetime',
             'sales_close_at' => 'datetime',
             'edition' => 'integer',
+            'memory_video_urls' => 'array',
+            'memory_videos' => 'array',
             'status' => EventStatus::class,
         ];
     }
@@ -152,6 +159,57 @@ class Event extends Model
         }
 
         return null;
+    }
+
+    /**
+     * Return the hero background video: an uploaded file wins over a YouTube or MP4 link.
+     * Instagram links cannot autoplay as a background, so they are ignored here.
+     *
+     * @return array{type: 'youtube'|'file', id: ?string, url: string, embed_url: string, thumbnail_url: ?string}|null
+     */
+    public function heroVideo(): ?array
+    {
+        if ($this->hero_video && Storage::disk('public')->exists($this->hero_video)) {
+            $fileUrl = asset('storage/'.$this->hero_video);
+
+            return [
+                'type' => 'file',
+                'id' => null,
+                'url' => $fileUrl,
+                'embed_url' => $fileUrl,
+                'thumbnail_url' => null,
+            ];
+        }
+
+        $video = app(VideoEmbedService::class)->resolve($this->hero_video_url);
+
+        return $video && $video['type'] !== 'instagram' ? $video : null;
+    }
+
+    /**
+     * Return the embeddable concert memory videos of this event: uploaded files first, then links.
+     *
+     * @return list<array{type: 'youtube'|'instagram'|'file', id: ?string, url: string, embed_url: string, thumbnail_url: ?string}>
+     */
+    public function memoryVideos(): array
+    {
+        $videoEmbedService = app(VideoEmbedService::class);
+
+        $uploadedVideos = collect($this->memory_videos ?? [])
+            ->filter(fn (?string $path) => $path && Storage::disk('public')->exists($path))
+            ->map(fn (string $path) => [
+                'type' => 'file',
+                'id' => null,
+                'url' => asset('storage/'.$path),
+                'embed_url' => asset('storage/'.$path),
+                'thumbnail_url' => null,
+            ]);
+
+        $linkedVideos = collect($this->memory_video_urls ?? [])
+            ->map(fn (?string $url) => $videoEmbedService->resolve($url))
+            ->filter();
+
+        return $uploadedVideos->concat($linkedVideos)->values()->all();
     }
 
     /**
