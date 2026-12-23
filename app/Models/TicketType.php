@@ -153,11 +153,9 @@ class TicketType extends Model
      */
     public function scopeWithQuotaStats(Builder $query): Builder
     {
-        $countingStatuses = OrderStatus::countingStatuses();
-
         return $query
             ->withSum(
-                ['orders as committed_qty' => fn (Builder $q) => $q->whereIn('status', $countingStatuses)],
+                ['orders as committed_qty' => fn (Builder $q) => $q->holdingQuota()],
                 'quantity'
             )
             ->withSum(
@@ -177,7 +175,7 @@ class TicketType extends Model
         $used = isset($this->attributes['committed_qty'])
             ? (int) $this->attributes['committed_qty']
             : (int) $this->orders()
-                ->whereIn('status', OrderStatus::countingStatuses())
+                ->holdingQuota()
                 ->sum('quantity');
 
         return max(0, $this->quota - $used);
@@ -200,7 +198,7 @@ class TicketType extends Model
         return isset($this->attributes['committed_qty'])
             ? (int) $this->attributes['committed_qty']
             : (int) $this->orders()
-                ->whereIn('status', OrderStatus::countingStatuses())
+                ->holdingQuota()
                 ->sum('quantity');
     }
 

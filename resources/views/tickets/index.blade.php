@@ -93,7 +93,7 @@
                                     @endif
                                     <li class="flex items-center gap-2">
                                         <span class="text-emerald-500 font-bold">✓</span>
-                                        <span>Batas pembayaran 24 jam</span>
+                                        <span>Batas pembayaran {{ config('harfest.payment_deadline_minutes') }} menit</span>
                                     </li>
                                 </ul>
                             </div>

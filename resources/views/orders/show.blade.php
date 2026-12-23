@@ -376,7 +376,7 @@
                                 </div>
 
                                 <p class="text-xs text-rose-700 font-sans">
-                                    Silakan periksa kembali mutasi atau struk transfer Anda dan unggah ulang bukti yang sah di bawah ini sebelum pesanan kedaluwarsa.
+                                    Silakan periksa kembali mutasi atau struk transfer Anda dan unggah ulang bukti yang sah di bawah ini sebelum <strong>{{ format_wib($order->expires_at) }}</strong>.
                                 </p>
                             </div>
 
@@ -615,7 +615,7 @@
                             <div>
                                 <h4 class="font-display text-lg uppercase">Pesanan Kedaluwarsa</h4>
                                 <p class="text-xs sm:text-sm font-sans text-gray-600 mt-0.5">
-                                    Batas waktu pembayaran 24 jam telah berakhir. Silakan lakukan pemesanan ulang.
+                                    Batas waktu pembayaran telah berakhir. Silakan lakukan pemesanan ulang.
                                 </p>
                             </div>
                         </div>

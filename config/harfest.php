@@ -1,7 +1,8 @@
 <?php
 
 return [
-    'payment_deadline_hours' => (int) env('HARFEST_PAYMENT_DEADLINE_HOURS', 24),
+    'payment_deadline_minutes' => (int) env('HARFEST_PAYMENT_DEADLINE_MINUTES', 10),
+    'reupload_deadline_hours' => (int) env('HARFEST_REUPLOAD_DEADLINE_HOURS', 24),
     'max_qty_per_order' => (int) env('HARFEST_MAX_QTY_PER_ORDER', 10),
     'bank' => [
         'name' => env('HARFEST_BANK_NAME', 'BCA'),

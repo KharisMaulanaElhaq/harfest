@@ -83,6 +83,20 @@ class Order extends Model
     }
 
     /**
+     * Scope query to orders that hold ticket quota.
+     *
+     * A pending order stops holding quota at its deadline, even before app:expire-orders has run.
+     */
+    public function scopeHoldingQuota(Builder $query): Builder
+    {
+        return $query
+            ->whereIn('status', OrderStatus::countingStatuses())
+            ->where(fn (Builder $q) => $q
+                ->where('status', '!=', OrderStatus::PendingPayment)
+                ->orWhere('expires_at', '>=', now()));
+    }
+
+    /**
      * Scope query to specific event.
      */
     public function scopeForEvent(Builder $query, Event|int $event): Builder

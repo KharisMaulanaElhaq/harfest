@@ -163,8 +163,11 @@ class PaymentService
 
             // Pesanan yang sudah lunas atau ditutup tetap pada statusnya (mis. pembayaran Midtrans dobel atau terlambat)
             if (! in_array($order->status, [OrderStatus::Paid, OrderStatus::Expired, OrderStatus::Cancelled], true)) {
+                // Batas bayar awal sudah lewat saat admin memeriksa, jadi pembeli diberi waktu baru untuk mengunggah ulang
                 $order->update([
                     'status' => OrderStatus::Rejected,
+                    'expires_at' => now()->addHours(config('harfest.reupload_deadline_hours', 24)),
+                    'midtrans_redirect_url' => null,
                 ]);
             }
 
