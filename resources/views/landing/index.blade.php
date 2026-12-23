@@ -55,19 +55,6 @@
     <!-- Garis bawah (pengganti border-b-4), full width tanpa celah -->
     <div class="absolute bottom-0 left-0 right-0 h-1 bg-hf-purple-900 pointer-events-none z-[2]"></div>
 
-    
-<!-- Decorative Floating Mascots in Hero Corners (Absolute, outside text area, z-0) -->
-        <div class="hidden lg:block absolute left-4 xl:left-8 top-16 z-10 pointer-events-none opacity-85">
-            <img src="{{ asset('images/brand/globe.png') }}" 
-                 alt="Globe Mascot" 
-                 class="w-28 md:w-36 xl:w-44 h-auto object-contain animate-float drop-shadow-[4px_4px_0_#4D0570]">
-        </div>
-        <div class="hidden lg:block absolute right-4 xl:right-8 top-20 z-10 pointer-events-none opacity-85">
-            <img src="{{ asset('images/brand/player.png') }}" 
-                 alt="Player Mascot" 
-                 class="w-24 md:w-32 xl:w-36 h-auto object-contain animate-float-reverse drop-shadow-[4px_4px_0_#4D0570]">
-        </div>
-
         <div class="max-w-6xl mx-auto relative z-10 text-center flex flex-col items-center">
             
             <!-- Top Announcement Sticker Ribbon with Lightning Sparks (Short single line) -->
