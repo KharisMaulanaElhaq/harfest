@@ -100,7 +100,9 @@ class MidtransService
     }
 
     /**
-     * Verify that a notification was signed with our server key.
+     * Verify that a notification was signed by Midtrans.
+     *
+     * Midtrans signs with the Signature Secret Key since 28 October 2026, and with the server key before that.
      *
      * @param  array<string, mixed>  $payload
      */
@@ -112,7 +114,8 @@ class MidtransService
             }
         }
 
-        $expected = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].config('services.midtrans.server_key'));
+        $signatureKey = config('services.midtrans.signature_key') ?: config('services.midtrans.server_key');
+        $expected = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].$signatureKey);
 
         return hash_equals($expected, $payload['signature_key']);
     }

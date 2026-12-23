@@ -131,6 +131,19 @@ class MidtransPaymentTest extends TestCase
         $this->assertSame(OrderStatus::PendingPayment, $this->order->refresh()->status);
     }
 
+    public function test_configured_signature_key_replaces_the_server_key(): void
+    {
+        config(['services.midtrans.signature_key' => 'signature-secret']);
+        $this->fakeStatus(['transaction_status' => 'settlement']);
+
+        $this->postJson(route('midtrans.notification'), $this->notification())->assertForbidden();
+        $this->postJson(route('midtrans.notification'), [
+            'signature_key' => hash('sha512', $this->order->booking_code.'200'.'200000.00'.'signature-secret'),
+        ] + $this->notification())->assertOk();
+
+        $this->assertSame(OrderStatus::Paid, $this->order->refresh()->status);
+    }
+
     public function test_notification_for_unknown_order_is_acknowledged(): void
     {
         $this->postJson(route('midtrans.notification'), $this->notification('payment_notif_test_1'))->assertOk();
