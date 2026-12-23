@@ -42,7 +42,12 @@ function isStaticAsset(url) {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
 
-    if (request.method !== 'GET') {
+    // Video/audio (mis. video latar WebM di /storage) dan request Range dibiarkan langsung ke jaringan,
+    // supaya file besar tidak memenuhi cache HP dan pemutaran/seek video tetap normal.
+    if (request.method !== 'GET'
+        || request.headers.has('range')
+        || request.destination === 'video'
+        || request.destination === 'audio') {
         return;
     }
 
