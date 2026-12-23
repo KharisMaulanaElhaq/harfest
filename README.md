@@ -82,7 +82,7 @@ Tampilan web ini terinspirasi langsung dari feed Instagram `@harkatnegerifest`:
 | Layer | Teknologi |
 |---|---|
 | **Bahasa & Runtime** | PHP 8.3+ |
-| **Framework** | Laravel 12 (Monolith MVC Architecture) |
+| **Framework** | Laravel 13 (Monolith MVC Architecture) |
 | **Autentikasi** | Laravel Breeze (Blade stack) |
 | **Frontend & Styling** | Blade Components + Tailwind CSS + Alpine.js |
 | **Build Tool** | Vite |

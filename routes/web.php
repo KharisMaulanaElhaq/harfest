@@ -77,8 +77,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role.admin', 'admin
         Route::put('/payment-settings', [PaymentSettingController::class, 'update'])->name('payment-settings.update');
 
         Route::resource('users', UserController::class);
-
-        Route::resource('users', UserController::class);
     });
 });
 
