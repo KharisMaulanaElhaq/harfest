@@ -554,7 +554,7 @@
                     </div>
                     <h4 class="font-sans font-black text-lg text-hf-pink-400 uppercase mb-2">Transfer Bayar</h4>
                     <p class="text-xs text-purple-200 font-sans font-medium">
-                        Lakukan transfer tepat sesuai nominal ke rekening BCA atau scan QRIS panitia sebelum 24 jam.
+                        Lakukan transfer tepat sesuai nominal ke rekening BCA atau scan QRIS panitia dalam {{ config('harfest.payment_deadline_minutes') }} menit.
                     </p>
                 </div>
 

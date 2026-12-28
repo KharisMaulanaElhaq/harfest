@@ -59,7 +59,7 @@ class TimezoneWibTest extends TestCase
         ]);
     }
 
-    public function test_pesanan_dibuat_jam_14_00_wib_tampil_14_00_wib_dan_expires_at_plus_24_jam(): void
+    public function test_pesanan_dibuat_jam_14_00_wib_tampil_14_00_wib_dan_expires_at_plus_10_menit(): void
     {
         // Freeze time at 14:00 WIB (Asia/Jakarta)
         $knownDate = Carbon::parse('2026-11-02 14:00:00', 'Asia/Jakarta');
@@ -71,8 +71,8 @@ class TimezoneWibTest extends TestCase
         // 1. Assert created_at has time 14:00 WIB
         $this->assertEquals('14:00', $order->created_at->timezone('Asia/Jakarta')->format('H:i'));
 
-        // 2. Assert expires_at is exactly +24 hours (14:00 the next day)
-        $expectedExpiry = Carbon::parse('2026-11-03 14:00:00', 'Asia/Jakarta');
+        // 2. Assert expires_at is exactly +10 minutes
+        $expectedExpiry = Carbon::parse('2026-11-02 14:10:00', 'Asia/Jakarta');
         $this->assertEquals($expectedExpiry->toIso8601String(), $order->expires_at->toIso8601String());
 
         // 3. Assert detail page displays "14:00 WIB" and expires_at with WIB

@@ -109,6 +109,8 @@
                                 </p>
                             </div>
 
+                            <x-midtrans-payment :order="$order" />
+
                             <!-- Total Transfer Nominal -->
                             <div class="text-center py-2" x-data="{ copied: false }">
                                 <span class="text-xs text-gray-500 font-sans block uppercase font-bold">Jumlah Total Yang Harus Ditransfer:</span>
@@ -374,9 +376,11 @@
                                 </div>
 
                                 <p class="text-xs text-rose-700 font-sans">
-                                    Silakan periksa kembali mutasi atau struk transfer Anda dan unggah ulang bukti yang sah di bawah ini sebelum pesanan kedaluwarsa.
+                                    Silakan periksa kembali mutasi atau struk transfer Anda dan unggah ulang bukti yang sah di bawah ini sebelum <strong>{{ format_wib($order->expires_at) }}</strong>.
                                 </p>
                             </div>
+
+                            <x-midtrans-payment :order="$order" />
 
                             <!-- Form Upload Ulang -->
                             <div class="p-6 bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard">
@@ -564,12 +568,12 @@
                                         Pembayaran Terkonfirmasi Lunas!
                                     </h4>
                                     <p class="text-xs sm:text-sm font-sans text-emerald-800 mt-1">
-                                        Selamat! Pesanan Anda telah diverifikasi oleh panitia dan tiket resmi Harfest telah terbit.
+                                        Selamat! Pembayaran Anda sudah kami terima dan tiket resmi Harfest telah terbit.
                                     </p>
                                 </div>
                             </div>
 
-                            @if ($order->latestPayment)
+                            @if ($order->latestPayment?->proof_path)
                                 <div class="p-3.5 bg-white rounded-2xl border-2 border-emerald-200 text-xs flex items-center justify-between">
                                     <span class="text-gray-600 font-sans">Bukti Bayar Disetujui:</span>
                                     <a href="{{ route('files.payment', $order->latestPayment->id) }}" 
@@ -611,7 +615,7 @@
                             <div>
                                 <h4 class="font-display text-lg uppercase">Pesanan Kedaluwarsa</h4>
                                 <p class="text-xs sm:text-sm font-sans text-gray-600 mt-0.5">
-                                    Batas waktu pembayaran 24 jam telah berakhir. Silakan lakukan pemesanan ulang.
+                                    Batas waktu pembayaran telah berakhir. Silakan lakukan pemesanan ulang.
                                 </p>
                             </div>
                         </div>

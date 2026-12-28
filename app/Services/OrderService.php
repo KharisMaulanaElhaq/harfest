@@ -41,7 +41,7 @@ class OrderService
 
             // 4. Validasi sisa kuota
             $used = Order::where('ticket_type_id', $lockedType->id)
-                ->whereIn('status', OrderStatus::countingStatuses())
+                ->holdingQuota()
                 ->sum('quantity');
 
             $remaining = $lockedType->quota - $used;
@@ -81,7 +81,7 @@ class OrderService
                 'student_id' => $studentId,
                 'student_card_path' => $studentCardPath,
                 'status' => OrderStatus::PendingPayment,
-                'expires_at' => now()->addHours(config('harfest.payment_deadline_hours', 24)),
+                'expires_at' => now()->addMinutes(config('harfest.payment_deadline_minutes', 10)),
             ]);
         });
     }
