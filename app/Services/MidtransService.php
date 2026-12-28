@@ -69,7 +69,7 @@ class MidtransService
     /**
      * Fetch the transaction status from Midtrans and mark the order as paid when it is settled.
      *
-     * The status always comes from the Midtrans API, never from the browser or the notification body.
+     * The status comes from the Midtrans API, never from the browser. It needs a server key with Core API Read access.
      *
      * @throws ConnectionException
      * @throws RequestException
@@ -81,6 +81,42 @@ class MidtransService
             ->throwUnlessStatus(fn (int $code) => $code === 200 || $code === 404)
             ->json() ?? [];
 
+        return $this->settleOrder($order, $status);
+    }
+
+    /**
+     * Process a notification whose signature is already verified.
+     *
+     * Midtrans answers 401 or 403 when the server key may not read transaction statuses. The signed
+     * notification is used then, so a missing permission does not leave a paid order without tickets.
+     *
+     * @param  array<string, mixed>  $payload
+     *
+     * @throws ConnectionException
+     * @throws RequestException
+     */
+    public function handleNotification(Order $order, array $payload): Order
+    {
+        try {
+            return $this->syncOrder($order);
+        } catch (RequestException $exception) {
+            if (! in_array($exception->response->status(), [401, 403], true)) {
+                throw $exception;
+            }
+
+            Log::warning('Midtrans: server key tidak boleh membaca status transaksi. Beri izin Core API: Read.', ['booking_code' => $order->booking_code]);
+
+            return $this->settleOrder($order, $payload);
+        }
+    }
+
+    /**
+     * Mark the order as paid when the status is a settled payment that matches it.
+     *
+     * @param  array<string, mixed>  $status
+     */
+    protected function settleOrder(Order $order, array $status): Order
+    {
         if (! $this->isPaid($status)) {
             return $order->refresh();
         }

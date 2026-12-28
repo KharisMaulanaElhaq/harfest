@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 
 class MidtransController extends Controller
 {
@@ -69,7 +70,14 @@ class MidtransController extends Controller
     public function notification(Request $request, MidtransService $midtransService): JsonResponse
     {
         abort_unless(MidtransService::isEnabled(), 404);
-        abort_unless($midtransService->hasValidSignature($request->all()), 403);
+
+        if (! $midtransService->hasValidSignature($request->all())) {
+            Log::warning('Midtrans: notifikasi ditolak karena signature tidak cocok. Cek MIDTRANS_SIGNATURE_KEY.', [
+                'order_id' => $request->string('order_id')->limit(50)->toString(),
+            ]);
+
+            abort(403);
+        }
 
         $order = Order::where('booking_code', $request->input('order_id'))->first();
 
@@ -79,7 +87,7 @@ class MidtransController extends Controller
         }
 
         try {
-            $midtransService->syncOrder($order);
+            $midtransService->handleNotification($order, $request->all());
         } catch (ConnectionException|RequestException $exception) {
             report($exception);
 

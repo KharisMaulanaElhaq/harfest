@@ -156,6 +156,21 @@ class MidtransPaymentTest extends TestCase
         $this->postJson(route('midtrans.notification'), $this->notification())->assertStatus(503);
     }
 
+    public function test_signed_notification_is_used_when_server_key_may_not_read_status(): void
+    {
+        Http::fake(['api.sandbox.midtrans.com/*' => Http::response(['status_code' => '403'], 403)]);
+
+        $pending = ['transaction_status' => 'pending', 'transaction_id' => 'trx-1', 'payment_type' => 'bank_transfer', 'status_code' => '201'];
+        $pending['signature_key'] = hash('sha512', $this->order->booking_code.'201'.'200000.00'.self::SERVER_KEY);
+        $this->postJson(route('midtrans.notification'), $pending + $this->notification())->assertOk();
+        $this->assertSame(OrderStatus::PendingPayment, $this->order->refresh()->status);
+
+        $settled = ['transaction_id' => 'trx-1', 'payment_type' => 'bank_transfer'];
+        $this->postJson(route('midtrans.notification'), $settled + $this->notification())->assertOk();
+        $this->assertSame(OrderStatus::Paid, $this->order->refresh()->status);
+        $this->assertSame(6, $this->order->tickets()->count());
+    }
+
     public function test_order_stays_unpaid_when_transaction_is_not_a_matching_settlement(): void
     {
         $unpaid = [
