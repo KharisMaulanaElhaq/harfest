@@ -154,6 +154,26 @@ class AdminUserManagementTest extends TestCase
         $this->assertTrue(Hash::check('rahasia123', $created->password));
     }
 
+    public function test_staff_can_be_created_on_database_that_predates_the_staff_role(): void
+    {
+        $migration = require database_path('migrations/2026_12_28_000001_add_staff_to_users_role_column.php');
+        $migration->down();
+        $this->assertSame(UserRole::User, $this->staff->fresh()->role);
+
+        $migration->up();
+
+        $this->actingAs($this->admin)->post(route('admin.users.store'), [
+            'name' => 'Petugas Baru',
+            'email' => 'petugas.baru@harfest.test',
+            'phone' => '08555666777',
+            'role' => UserRole::Staff->value,
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ])->assertRedirect(route('admin.users.index'));
+
+        $this->assertDatabaseHas('users', ['email' => 'petugas.baru@harfest.test', 'role' => 'staff']);
+    }
+
     public function test_store_user_validates_required_and_unique_fields(): void
     {
         $emptyResponse = $this->actingAs($this->admin)->post(route('admin.users.store'), []);
