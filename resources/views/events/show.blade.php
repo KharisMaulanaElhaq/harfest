@@ -51,7 +51,7 @@
                     </x-button>
                 @else
                     <div class="inline-flex items-center gap-2 px-6 py-3 bg-hf-purple-900/90 text-white rounded-2xl border-3 border-hf-purple-900 shadow-hard font-sans font-black text-sm uppercase">
-                        <span class="text-lg">🔒</span>
+                        <span class="text-lg"><x-icon name="lock" /></span>
                         <span>Penjualan tiket sudah ditutup untuk edisi ini</span>
                     </div>
                 @endif
@@ -94,7 +94,7 @@
             <!-- Alternating Yellow/Pink Logo Boxes -->
             <div class="mt-12 pt-8 border-t-2 border-white/20">
                 <span class="text-xs font-black uppercase tracking-widest text-hf-yellow-400 block text-center mb-6">
-                    ✦ LINEUP LOGO SPOTLIGHT ✦
+                    LINEUP LOGO SPOTLIGHT
                 </span>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     @foreach ($regularBands as $idx => $band)
@@ -190,7 +190,7 @@
             </div>
         @else
             <div class="p-8 sm:p-12 rounded-3xl border-4 border-hf-purple-900 bg-hf-purple-900/80 text-center text-white font-sans max-w-2xl mx-auto my-8">
-                <span class="text-4xl block mb-3">🎫</span>
+                <span class="text-4xl block mb-3"><x-icon name="ticket" /></span>
                 <h4 class="font-sans font-black text-xl sm:text-2xl text-hf-yellow-400 uppercase tracking-tight mb-2">
                     Penjualan sudah ditutup
                 </h4>

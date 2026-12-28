@@ -9,7 +9,7 @@
                 <div>
                     <a href="{{ route('orders.show', $order->booking_code) }}" 
                        class="inline-flex items-center gap-2 font-sans font-bold text-xs sm:text-sm text-hf-yellow-400 hover:text-white bg-hf-purple-900/90 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-                        <span>← Kembali ke Detail Pesanan</span>
+                        <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Detail Pesanan</span>
                     </a>
                     <h1 class="font-sans font-black text-2xl sm:text-4xl text-hf-yellow-400 uppercase tracking-wide mt-3 drop-shadow-[2px_2px_0_#4D0570]">
                         E-Tiket Resmi {{ $event?->name ?? 'Harfest '.harfest_year() }}
@@ -22,12 +22,12 @@
                 <div class="flex flex-wrap items-center gap-2.5">
                     <a href="{{ route('orders.tickets.download', $order->booking_code) }}" 
                        class="px-5 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-sans font-black text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press flex items-center gap-2 cursor-pointer">
-                        <span>📥</span>
+                        <x-icon name="download" />
                         <span>Unduh Semua PDF</span>
                     </a>
                     <button onclick="window.print()" 
                             class="px-4 py-3 bg-white hover:bg-purple-100 text-hf-purple-900 font-sans font-bold text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press flex items-center gap-2 cursor-pointer">
-                        <span>🖨️</span>
+                        <x-icon name="printer" />
                         <span>Cetak / Simpan PDF</span>
                     </button>
                 </div>
@@ -35,7 +35,7 @@
 
             <!-- Notice Banner (Hidden on Print) -->
             <div class="mb-6 p-4 bg-purple-900/90 text-white rounded-2xl border-2 border-hf-purple-900 shadow-hard-sm flex items-start gap-3 no-print">
-                <span class="text-2xl">💡</span>
+                <span class="text-2xl"><x-icon name="info" /></span>
                 <div class="text-xs font-sans text-purple-200">
                     <strong class="text-white block font-sans font-black text-sm uppercase mb-0.5">Petunjuk Masuk Pintu Acara (Gate Check-in):</strong>
                     Tunjukkan kartu e-tiket di bawah ini langsung dari smartphone Anda atau hasil cetakan kepada panitia tiket di pintu masuk untuk discan. Tiap e-tiket memiliki QR unik dan hanya berlaku untuk 1 kali akses masuk.
@@ -59,7 +59,7 @@
             <div class="mt-10 text-center no-print flex flex-wrap justify-center items-center gap-4">
                 <a href="{{ route('orders.tickets.download', $order->booking_code) }}" 
                    class="px-8 py-4 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-sans font-black text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press inline-flex items-center gap-2 cursor-pointer">
-                    <span>📥</span>
+                    <x-icon name="download" />
                     <span>Unduh Semua E-Tiket (PDF)</span>
                 </a>
             </div>

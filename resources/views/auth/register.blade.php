@@ -57,7 +57,7 @@
 
         <div class="pt-2">
             <x-primary-button class="w-full">
-                Daftar Sekarang 🎉
+                Daftar Sekarang
             </x-primary-button>
         </div>
 

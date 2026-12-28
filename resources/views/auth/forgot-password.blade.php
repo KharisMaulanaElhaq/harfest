@@ -29,7 +29,7 @@
             </x-primary-button>
 
             <a href="{{ route('login') }}" class="text-center font-display text-sm text-hf-pink-500 hover:text-hf-purple-900 transition-colors py-2">
-                ← Kembali ke Halaman Masuk
+                <x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Halaman Masuk
             </a>
         </div>
     </form>

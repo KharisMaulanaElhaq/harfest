@@ -7,12 +7,12 @@
         <div class="flex items-center justify-between flex-wrap gap-3">
             <a href="{{ route('admin.users.index') }}"
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-                <span>← Kembali ke Daftar Pengguna</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Pengguna</span>
             </a>
 
             <a href="{{ route('admin.users.show', $user) }}"
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-purple-100 hover:bg-purple-200 px-4 py-2 rounded-xl border-2 border-purple-300">
-                <span>👁️ Lihat Detail Akun</span>
+                <span><x-icon name="eye" class="mr-1.5" /> Lihat Detail Akun</span>
             </a>
         </div>
 
@@ -67,7 +67,7 @@
                     </select>
                     @if (Auth::id() === $user->id)
                         <p class="text-[11px] text-amber-700 font-bold mt-1.5">
-                            ⚠️ Ini adalah akun Anda sendiri. Role Admin Anda tidak dapat diturunkan.
+                            <x-icon name="triangle-alert" class="mr-1.5" /> Ini adalah akun Anda sendiri. Role Admin Anda tidak dapat diturunkan.
                         </p>
                     @endif
                     @error('role') <p class="text-xs text-rose-600 font-bold mt-1">{{ $message }}</p> @enderror
@@ -112,14 +112,14 @@
                            {{ old('is_verified', $user->email_verified_at !== null) ? 'checked' : '' }}
                            class="w-5 h-5 rounded text-hf-purple-900 focus:ring-hf-yellow-400 border-2 border-hf-purple-900">
                     <label for="is_verified" class="text-xs font-sans text-hf-purple-900 font-black cursor-pointer">
-                        ✓ Email sudah terverifikasi
+                        Email sudah terverifikasi
                     </label>
                 </div>
 
                 <div class="pt-4 flex items-center gap-3">
                     <button type="submit"
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
-                        💾 Simpan Perubahan
+                        <x-icon name="save" class="mr-1.5" /> Simpan Perubahan
                     </button>
                     <a href="{{ route('admin.users.index') }}" class="px-4 py-3 text-xs font-display text-slate-500 hover:text-slate-800">
                         Batal

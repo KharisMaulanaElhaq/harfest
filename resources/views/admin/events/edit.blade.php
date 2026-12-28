@@ -7,14 +7,14 @@
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.events.index') }}" 
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-xs">
-                <span>← Kembali ke Daftar Event</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Event</span>
             </a>
 
             <div class="flex items-center gap-2">
                 <form action="{{ route('admin.events.switch', $event->id) }}" method="POST">
                     @csrf
                     <button type="submit" class="px-3.5 py-1.5 bg-hf-yellow-400 text-hf-purple-900 font-sans font-black text-xs rounded-xl border-2 border-hf-purple-900 shadow-hard-xs hover:bg-hf-yellow-500">
-                        ⚡ Jadikan Event Kerja
+                        Jadikan Event Kerja
                     </button>
                 </form>
             </div>
@@ -28,7 +28,7 @@
                 <!-- Basic Information -->
                 <div class="space-y-4">
                     <h3 class="font-display text-base text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-2 flex items-center gap-2">
-                        <span>🎪</span> Identitas Event & Edisi
+                        <x-icon name="calendar-days" /> Identitas Event & Edisi
                     </h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -96,7 +96,7 @@
                 <!-- Venue & Dates -->
                 <div class="space-y-4 pt-4 border-t-2 border-slate-100">
                     <h3 class="font-display text-base text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-2 flex items-center gap-2">
-                        <span>📍</span> Waktu & Tempat
+                        <x-icon name="map-pin" /> Waktu & Tempat
                     </h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -123,7 +123,7 @@
                     <!-- Sales Schedule -->
                     <div class="p-4 bg-purple-50/60 rounded-2xl border-2 border-purple-200 space-y-3">
                         <span class="font-display text-xs uppercase tracking-wider text-hf-purple-950 block">
-                            ⏰ Jadwal Periode Penjualan Tiket (Opsional)
+                            Jadwal Periode Penjualan Tiket (Opsional)
                         </span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -162,7 +162,7 @@
                 <!-- Media Uploads: Logo, Banner, Poster -->
                 <div class="space-y-4 pt-4 border-t-2 border-slate-100">
                     <h3 class="font-display text-base text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-2 flex items-center gap-2">
-                        <span>🎨</span> Aset Visual & Branding
+                        <x-icon name="image" /> Aset Visual & Branding
                     </h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -224,7 +224,7 @@
                 <div class="pt-6 border-t-2 border-slate-100 flex items-center gap-3">
                     <button type="submit" 
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
-                        💾 Simpan Perubahan Event
+                        <x-icon name="save" class="mr-1.5" /> Simpan Perubahan Event
                     </button>
                     <a href="{{ route('admin.events.index') }}" class="px-4 py-3 text-xs font-display text-slate-500 hover:text-slate-800">
                         Batal

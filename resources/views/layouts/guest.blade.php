@@ -20,7 +20,7 @@
     <!-- Back to Home Link -->
     <div class="w-full max-w-md mb-4 flex justify-between items-center">
         <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-sm font-bold text-hf-yellow-400 hover:text-white transition-colors bg-hf-purple-900/80 px-4 py-1.5 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-            <span>← Kembali ke Beranda</span>
+            <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Beranda</span>
         </a>
     </div>
 

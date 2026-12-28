@@ -34,7 +34,7 @@
                         Anda belum memesan tiket konser Harfest. Yuk pilih tiket dan amankan tempatmu sebelum kuota habis!
                     </p>
                     <a href="{{ route('tickets.index') }}" class="px-6 py-3 bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 rounded-2xl font-display text-base uppercase tracking-wider shadow-hard btn-press hover:bg-hf-yellow-500">
-                        Lihat Kategori Tiket 🔥
+                        Lihat Kategori Tiket
                     </a>
                 </div>
             @else
@@ -80,7 +80,7 @@
                                 <div>
                                     <a href="{{ route('orders.show', $order->booking_code) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-hf-purple-700 text-hf-yellow-400 border-2 border-hf-purple-900 rounded-2xl font-display text-sm uppercase tracking-wide shadow-hard-sm btn-press hover:bg-hf-purple-500">
                                         <span>Lihat Detail & Bayar</span>
-                                        <span>→</span>
+                                        <x-icon name="arrow-right" />
                                     </a>
                                 </div>
                             </div>

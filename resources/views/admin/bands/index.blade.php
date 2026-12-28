@@ -20,7 +20,7 @@
             <div>
                 <a href="{{ route('admin.bands.create') }}" 
                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-xs btn-press">
-                    <span>➕</span>
+                    <x-icon name="plus" />
                     <span>Tambah Band Lineup</span>
                 </a>
             </div>
@@ -45,7 +45,7 @@
                                 </span>
                                 @if ($band->is_headliner)
                                     <span class="px-2 py-0.5 bg-hf-pink-500 text-white font-display text-[10px] rounded-lg border border-hf-purple-900 font-black tracking-wider">
-                                        ⭐ HEADLINER
+                                        HEADLINER
                                     </span>
                                 @endif
                             </div>
@@ -67,7 +67,7 @@
                             @if ($band->instagram_url)
                                 <a href="https://instagram.com/{{ ltrim(str_replace('https://instagram.com/', '', $band->instagram_url), '@') }}" 
                                    target="_blank" class="text-[11px] text-hf-pink-500 font-bold hover:underline block">
-                                    📸 {{ $band->instagram_url }}
+                                    <x-icon name="camera" class="mr-1" /> {{ $band->instagram_url }}
                                 </a>
                             @endif
 
@@ -81,7 +81,7 @@
                     <div class="p-3 bg-slate-50 border-t-2 border-slate-200 flex items-center justify-between">
                         <a href="{{ route('admin.bands.edit', $band->id) }}" 
                            class="px-3 py-1.5 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border border-hf-purple-900">
-                            ✏️ Edit
+                            <x-icon name="pencil" class="mr-1.5" /> Edit
                         </a>
 
                         <form action="{{ route('admin.bands.destroy', $band->id) }}" method="POST" onsubmit="return confirm('Hapus band {{ $band->name }} dari lineup?');">

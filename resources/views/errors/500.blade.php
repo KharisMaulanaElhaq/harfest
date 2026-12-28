@@ -18,7 +18,7 @@
             <div class="relative inline-block animate-pulse">
                 <x-mascot type="retro" size="lg" />
                 <span class="absolute -top-3 -right-6 bg-red-500 text-white font-display text-sm px-3 py-1 rounded-full border-2 border-hf-purple-900 shadow-hard-sm uppercase rotate-6">
-                    Korslet! ⚡
+                    Korslet!
                 </span>
             </div>
         </div>
@@ -37,10 +37,10 @@
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="javascript:location.reload()" class="inline-flex items-center justify-center font-display uppercase tracking-wide text-sm sm:text-base px-6 py-3 rounded-2xl bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 shadow-hard hover:shadow-hard-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                    🔄 Muat Ulang Halaman
+                    <x-icon name="refresh-cw" class="mr-1.5" /> Muat Ulang Halaman
                 </a>
                 <a href="{{ url('/') }}" class="inline-flex items-center justify-center font-display uppercase tracking-wide text-sm sm:text-base px-6 py-3 rounded-2xl bg-hf-purple-700 text-white border-3 border-hf-purple-900 shadow-hard hover:shadow-hard-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                    🏠 Panggung Utama
+                    <x-icon name="house" class="mr-1.5" /> Panggung Utama
                 </a>
             </div>
         </div>

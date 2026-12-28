@@ -53,7 +53,7 @@
 
         <div class="pt-2">
             <x-primary-button class="w-full">
-                Masuk Sekarang 🔥
+                Masuk Sekarang
             </x-primary-button>
         </div>
 
@@ -68,7 +68,7 @@
 
         <!-- Quick Demo Accounts Helper -->
         <div class="mt-4 p-3 bg-purple-50 rounded-2xl border-2 border-dashed border-hf-purple-500 text-xs font-sans text-hf-purple-900">
-            <p class="font-bold mb-1 text-center">💡 Akun Demo Cepat:</p>
+            <p class="font-bold mb-1 text-center">Akun Demo Cepat:</p>
             <div class="flex flex-col gap-1 text-[11px]">
                 <div class="flex justify-between">
                     <span>User  : <strong class="select-all">user@harfest.test</strong></span>

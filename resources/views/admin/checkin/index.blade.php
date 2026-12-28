@@ -201,7 +201,8 @@
                         @click="audioEnabled = !audioEnabled" 
                         class="px-3 py-1.5 rounded-xl border-2 text-xs font-display flex items-center gap-1.5 transition-colors"
                         :class="audioEnabled ? 'bg-hf-purple-100 text-hf-purple-900 border-hf-purple-900' : 'bg-slate-100 text-slate-400 border-slate-300'">
-                    <span x-text="audioEnabled ? '🔔 Suara Aktif' : '🔕 Bisu'"></span>
+                    <span x-show="audioEnabled"><x-icon name="volume-2" class="mr-1" /> Suara Aktif</span>
+                    <span x-show="!audioEnabled" style="display: none;"><x-icon name="volume-x" class="mr-1" /> Bisu</span>
                 </button>
 
                 <!-- Mode Switcher Tabs -->
@@ -210,7 +211,7 @@
                             @click="switchTab('camera')" 
                             class="px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
                             :class="activeTab === 'camera' ? 'bg-hf-purple-900 text-hf-yellow-400 shadow-xs' : 'text-slate-600 hover:text-hf-purple-900'">
-                        <span>📷</span>
+                        <x-icon name="camera" />
                         <span>Kamera Scanner</span>
                     </button>
 
@@ -218,7 +219,7 @@
                             @click="switchTab('manual')" 
                             class="px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
                             :class="activeTab === 'manual' ? 'bg-hf-purple-900 text-hf-yellow-400 shadow-xs' : 'text-slate-600 hover:text-hf-purple-900'">
-                        <span>⌨️</span>
+                        <x-icon name="keyboard" />
                         <span>Input Manual</span>
                     </button>
                 </div>
@@ -237,7 +238,7 @@
                     
                     <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                         <span class="font-display text-sm text-hf-purple-900 uppercase flex items-center gap-2">
-                            <span>📷</span>
+                            <x-icon name="camera" />
                             <span>Kamera Scanner Aktif</span>
                         </span>
 
@@ -251,7 +252,7 @@
 
                     <!-- Alert / Catatan Akses Kamera -->
                     <div class="p-3 bg-amber-50 rounded-xl border-2 border-amber-300 text-amber-900 text-xs font-sans flex items-start gap-2.5 shadow-xs">
-                        <span class="text-base flex-shrink-0">💡</span>
+                        <span class="text-base flex-shrink-0"><x-icon name="info" /></span>
                         <div class="leading-relaxed">
                             <span class="font-bold">Catatan:</span> Akses kamera (QR Scanner) memerlukan koneksi HTTPS atau akses via <code class="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">localhost</code>/<code class="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">127.0.0.1</code>. Jika kamera tidak muncul, gunakan fitur Input Manual.
                         </div>
@@ -265,7 +266,7 @@
                         <div x-show="cameraError && !scannerRunning"
                              style="display: none;"
                              class="absolute inset-0 bg-slate-900/95 p-6 flex flex-col items-center justify-center text-center text-white space-y-3 z-10">
-                            <span class="text-4xl">📷</span>
+                            <span class="text-4xl"><x-icon name="camera" /></span>
                             <p class="text-xs sm:text-sm font-sans text-slate-200 max-w-xs" x-text="cameraError"></p>
                             <button type="button"
                                     @click="switchTab('manual')"
@@ -277,7 +278,7 @@
                         <!-- Processing overlay -->
                         <div x-show="isProcessing" 
                              class="absolute inset-0 bg-hf-purple-900/80 backdrop-blur-xs flex flex-col items-center justify-center text-white space-y-2 z-20">
-                            <span class="text-3xl animate-spin">⏳</span>
+                            <span class="text-3xl leading-none"><x-icon name="loader-circle" class="animate-spin" /></span>
                             <span class="font-display text-sm uppercase text-hf-yellow-400">Memeriksa Tiket...</span>
                         </div>
                     </div>
@@ -308,7 +309,7 @@
                     
                     <div class="border-b-2 border-slate-100 pb-3">
                         <span class="font-display text-base text-hf-purple-900 uppercase flex items-center gap-2">
-                            <span>⌨️</span>
+                            <x-icon name="keyboard" />
                             <span>Ketik Kode Tiket Manual</span>
                         </span>
                         <p class="text-xs text-slate-500 font-sans mt-0.5">
@@ -333,7 +334,7 @@
                         <button type="submit" 
                                 :disabled="isProcessing || !ticketCode.trim()"
                                 class="w-full py-4 px-6 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
-                            <span x-show="!isProcessing">🔍 Verifikasi & Check-in</span>
+                            <span x-show="!isProcessing"><x-icon name="search" class="mr-1.5" /> Verifikasi & Check-in</span>
                             <span x-show="isProcessing" style="display: none;">Memeriksa...</span>
                         </button>
                     </form>
@@ -355,7 +356,7 @@
                     <!-- IDLE STATE -->
                     <template x-if="!lastResult">
                         <div class="p-10 bg-white rounded-3xl border-4 border-dashed border-slate-300 text-center space-y-3">
-                            <span class="text-6xl block opacity-60">🎯</span>
+                            <span class="text-6xl block opacity-60"><x-icon name="scan-qr-code" /></span>
                             <h3 class="font-display text-2xl text-slate-400 uppercase tracking-wide">
                                 Menunggu Pemindaian
                             </h3>
@@ -369,7 +370,7 @@
                     <template x-if="lastResult && lastResult.result === 'success'">
                         <div class="p-6 sm:p-8 bg-emerald-500 text-white rounded-3xl border-4 border-hf-purple-950 shadow-hard-lg space-y-4 animate-in fade-in zoom-in-95 duration-200">
                             <div class="flex items-center gap-4">
-                                <span class="text-6xl sm:text-7xl shrink-0">✅</span>
+                                <span class="text-6xl sm:text-7xl shrink-0"><x-icon name="circle-check" /></span>
                                 <div>
                                     <span class="px-3 py-1 bg-white text-emerald-800 font-display text-xs uppercase rounded-xl border border-emerald-700 font-black inline-block mb-1">
                                         TIKET VALID
@@ -419,7 +420,7 @@
                     <template x-if="lastResult && lastResult.result === 'wrong_event'">
                         <div class="p-6 sm:p-8 bg-rose-600 text-white rounded-3xl border-4 border-hf-purple-950 shadow-hard-lg space-y-4 animate-in fade-in zoom-in-95 duration-200">
                             <div class="flex items-center gap-4">
-                                <span class="text-6xl sm:text-7xl shrink-0">🚫</span>
+                                <span class="text-6xl sm:text-7xl shrink-0"><x-icon name="ban" /></span>
                                 <div>
                                     <span class="px-3 py-1 bg-white text-rose-900 font-display text-xs uppercase rounded-xl border border-rose-800 font-black inline-block mb-1">
                                         EVENT BERBEDA
@@ -465,7 +466,7 @@
                     <template x-if="lastResult && lastResult.result === 'used'">
                         <div class="p-6 sm:p-8 bg-rose-600 text-white rounded-3xl border-4 border-hf-purple-950 shadow-hard-lg space-y-4 animate-in fade-in zoom-in-95 duration-200">
                             <div class="flex items-center gap-4">
-                                <span class="text-6xl sm:text-7xl shrink-0">⛔</span>
+                                <span class="text-6xl sm:text-7xl shrink-0"><x-icon name="ban" /></span>
                                 <div>
                                     <span class="px-3 py-1 bg-white text-rose-800 font-display text-xs uppercase rounded-xl border border-rose-700 font-black inline-block mb-1">
                                         AKSES DITOLAK
@@ -478,7 +479,7 @@
 
                             <div class="p-5 bg-white text-slate-900 rounded-2xl border-3 border-hf-purple-950 shadow-sm space-y-3 font-sans">
                                 <div class="p-3 bg-rose-50 text-rose-950 rounded-xl border border-rose-300 font-medium text-xs sm:text-sm">
-                                    <span class="font-bold block text-rose-800 mb-0.5">⚠️ Riwayat Penggunaan:</span>
+                                    <span class="font-bold block text-rose-800 mb-0.5"><x-icon name="triangle-alert" class="mr-1.5" /> Riwayat Penggunaan:</span>
                                     <span x-text="lastResult.message"></span>
                                 </div>
 
@@ -509,7 +510,7 @@
                     <template x-if="lastResult && lastResult.result === 'invalid'">
                         <div class="p-6 sm:p-8 bg-rose-700 text-white rounded-3xl border-4 border-hf-purple-950 shadow-hard-lg space-y-4 animate-in fade-in zoom-in-95 duration-200">
                             <div class="flex items-center gap-4">
-                                <span class="text-6xl sm:text-7xl shrink-0">❌</span>
+                                <span class="text-6xl sm:text-7xl shrink-0"><x-icon name="circle-x" /></span>
                                 <div>
                                     <span class="px-3 py-1 bg-white text-rose-900 font-display text-xs uppercase rounded-xl border border-rose-800 font-black inline-block mb-1">
                                         TIDAK VALID
@@ -538,7 +539,7 @@
                 <div class="bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard p-5 sm:p-6 space-y-3">
                     <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                         <span class="font-display text-base text-hf-purple-900 uppercase flex items-center gap-2">
-                            <span>📋</span>
+                            <x-icon name="clipboard-list" />
                             <span>Riwayat Pemindaian Sesi Ini</span>
                         </span>
 

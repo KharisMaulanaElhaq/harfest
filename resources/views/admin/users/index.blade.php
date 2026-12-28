@@ -10,7 +10,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-display uppercase tracking-wider text-slate-500">Total Akun</span>
                     <span class="w-9 h-9 rounded-2xl bg-hf-yellow-400 text-hf-purple-900 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-sm text-lg">
-                        👥
+                        <x-icon name="users" />
                     </span>
                 </div>
                 <div class="mt-3">
@@ -25,7 +25,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-display uppercase tracking-wider text-slate-500">Admin</span>
                     <span class="w-9 h-9 rounded-2xl bg-hf-purple-900 text-hf-yellow-400 flex items-center justify-center border-2 border-hf-purple-950 shadow-hard-sm text-lg">
-                        🛡️
+                        <x-icon name="shield" />
                     </span>
                 </div>
                 <div class="mt-3">
@@ -40,7 +40,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-display uppercase tracking-wider text-slate-500">Staff</span>
                     <span class="w-9 h-9 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-sm text-lg">
-                        🪪
+                        <x-icon name="id-card" />
                     </span>
                 </div>
                 <div class="mt-3">
@@ -55,7 +55,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-display uppercase tracking-wider text-slate-500">Pengguna</span>
                     <span class="w-9 h-9 rounded-2xl bg-hf-blue-400 text-hf-purple-900 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-sm text-lg">
-                        🎫
+                        <x-icon name="ticket" />
                     </span>
                 </div>
                 <div class="mt-3">
@@ -96,7 +96,7 @@
 
                     <a href="{{ route('admin.users.create') }}"
                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-sm btn-press cursor-pointer">
-                        <span>➕</span>
+                        <x-icon name="plus" />
                         <span>Tambah Pengguna</span>
                     </a>
                 </div>
@@ -109,7 +109,7 @@
                 <div class="sm:col-span-9">
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            🔍
+                            <x-icon name="search" />
                         </span>
                         <input type="text"
                                name="q"
@@ -199,7 +199,7 @@
                                 <td class="p-3.5 text-center whitespace-nowrap">
                                     @if ($listedUser->email_verified_at)
                                         <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full font-bold text-[10px]">
-                                            ✓ Terverifikasi
+                                            <x-icon name="check" class="mr-1.5" /> Terverifikasi
                                         </span>
                                     @else
                                         <span class="px-2.5 py-0.5 bg-slate-100 text-slate-500 border border-slate-300 rounded-full font-bold text-[10px]">

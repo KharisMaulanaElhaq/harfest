@@ -8,7 +8,7 @@
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.payments.index') }}" 
                class="inline-flex items-center gap-2 font-display text-xs sm:text-sm text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-xs">
-                <span>← Kembali ke Daftar Pembayaran</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Pembayaran</span>
             </a>
 
             <div class="flex items-center gap-2">
@@ -50,7 +50,7 @@
                 <div class="bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard p-5 sm:p-6 space-y-4">
                     <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="text-2xl">📸</span>
+                            <span class="text-2xl"><x-icon name="image" /></span>
                             <h3 class="font-display text-lg text-hf-purple-900 uppercase">
                                 Bukti Transfer Pembayaran
                             </h3>
@@ -61,7 +61,7 @@
                            target="_blank" 
                            class="inline-flex items-center gap-1.5 px-3 py-1 bg-hf-purple-900 text-hf-yellow-400 font-display text-xs rounded-xl hover:bg-hf-purple-800 transition-colors">
                             <span>Buka Asli</span>
-                            <span>↗</span>
+                            <x-icon name="arrow-up-right" />
                         </a>
                         @endif
                     </div>
@@ -86,7 +86,7 @@
                             </div>
                         @elseif ($isPdf)
                             <div class="py-10 space-y-3">
-                                <span class="text-5xl block">📄</span>
+                                <span class="text-5xl block"><x-icon name="file-text" /></span>
                                 <span class="font-display text-sm text-hf-purple-900 block">
                                     Dokumen Bukti Transfer (PDF)
                                 </span>
@@ -94,7 +94,7 @@
                                    target="_blank" 
                                    class="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 text-white font-display text-xs rounded-xl shadow-hard-xs hover:bg-rose-700">
                                     <span>Lihat File PDF di Tab Baru</span>
-                                    <span>↗</span>
+                                    <x-icon name="arrow-up-right" />
                                 </a>
                             </div>
                         @else
@@ -104,7 +104,7 @@
                                      class="max-h-[460px] mx-auto rounded-xl border-2 border-slate-300 shadow-sm object-contain bg-white">
                                 <div class="mt-2 text-center">
                                     <span class="text-xs text-slate-500 font-sans">
-                                        Klik "Buka Asli ↗" di sudut kanan atas untuk melihat resolusi penuh.
+                                        Klik "Buka Asli" di sudut kanan atas untuk melihat resolusi penuh.
                                     </span>
                                 </div>
                             </div>
@@ -140,7 +140,7 @@
                     <div class="bg-white rounded-3xl border-3 border-hf-pink-500 shadow-hard p-5 sm:p-6 space-y-4">
                         <div class="flex items-center justify-between border-b-2 border-pink-100 pb-3">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-2xl">🎓</span>
+                                <span class="text-2xl"><x-icon name="graduation-cap" /></span>
                                 <h3 class="font-display text-lg text-hf-pink-600 uppercase">
                                     Verifikasi Civitas Akademika
                                 </h3>
@@ -151,7 +151,7 @@
                                    target="_blank" 
                                    class="inline-flex items-center gap-1.5 px-3 py-1 bg-hf-pink-500 text-white font-display text-xs rounded-xl hover:bg-hf-pink-600 transition-colors">
                                     <span>Buka Foto KTM</span>
-                                    <span>↗</span>
+                                    <x-icon name="arrow-up-right" />
                                 </a>
                             @endif
                         </div>
@@ -186,7 +186,7 @@
                 <!-- Ringkasan Tagihan Card -->
                 <div class="bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard p-5 sm:p-6 space-y-4">
                     <h3 class="font-display text-lg text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-3 flex items-center gap-2">
-                        <span>📋</span>
+                        <x-icon name="clipboard-list" />
                         <span>Rincian Tagihan</span>
                     </h3>
 
@@ -229,7 +229,7 @@
                 <!-- AKSI VERIFIKASI CARD -->
                 <div class="bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard p-5 sm:p-6 space-y-5">
                     <h3 class="font-display text-lg text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-3 flex items-center gap-2">
-                        <span>⚖️</span>
+                        <x-icon name="clipboard-check" />
                         <span>Keputusan Panitia</span>
                     </h3>
 
@@ -242,7 +242,7 @@
                             @csrf
                             <button type="submit" 
                                     class="w-full py-3.5 px-6 bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press flex items-center justify-center gap-2 cursor-pointer">
-                                <span>✓</span>
+                                <x-icon name="check" />
                                 <span>Terima Pembayaran (Lunas)</span>
                             </button>
                         </form>
@@ -258,7 +258,7 @@
                             <button type="button" 
                                     @click="showRejectModal = !showRejectModal"
                                     class="w-full py-3 px-6 bg-rose-50 hover:bg-rose-100 text-rose-700 font-display text-sm uppercase rounded-2xl border-2 border-rose-400 shadow-hard-xs btn-press flex items-center justify-center gap-2">
-                                <span>✕</span>
+                                <x-icon name="x" />
                                 <span>Tolak Pembayaran Ini...</span>
                             </button>
 
@@ -304,7 +304,7 @@
                     @elseif ($payment->status === \App\Enums\PaymentStatus::Approved)
                         <div class="p-4 bg-emerald-50 rounded-2xl border-2 border-emerald-400 space-y-2 text-xs font-sans text-emerald-950">
                             <div class="flex items-center gap-2 font-display text-sm text-emerald-800 uppercase">
-                                <span>🎉</span>
+                                <x-icon name="circle-check" />
                                 <span>Pembayaran Disetujui</span>
                             </div>
                             <p>Diverifikasi oleh: <strong>{{ $payment->verifier?->name ?? ($payment->isMidtrans() ? 'Midtrans (otomatis)' : 'Admin') }}</strong></p>
@@ -316,7 +316,7 @@
                     @elseif ($payment->status === \App\Enums\PaymentStatus::Rejected)
                         <div class="p-4 bg-rose-50 rounded-2xl border-2 border-rose-400 space-y-2 text-xs font-sans text-rose-950">
                             <div class="flex items-center gap-2 font-display text-sm text-rose-800 uppercase">
-                                <span>⚠️</span>
+                                <x-icon name="triangle-alert" />
                                 <span>Pembayaran Ditolak</span>
                             </div>
                             <p>Ditolak oleh: <strong>{{ $payment->verifier?->name ?? 'Admin' }}</strong></p>

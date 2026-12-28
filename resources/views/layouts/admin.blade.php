@@ -78,7 +78,7 @@
                     <a href="{{ route('admin.dashboard') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.dashboard') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">📊</span>
+                            <span class="text-lg"><x-icon name="layout-dashboard" /></span>
                             <span>Dashboard</span>
                         </div>
                     </a>
@@ -88,7 +88,7 @@
                     <a href="{{ route('admin.payments.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.payments.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">💳</span>
+                            <span class="text-lg"><x-icon name="credit-card" /></span>
                             <span>Verifikasi Bayar</span>
                         </div>
                         @if ($pendingPaymentsCount > 0)
@@ -102,7 +102,7 @@
                     <a href="{{ route('admin.payment-settings.edit') }}"
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.payment-settings.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">🏦</span>
+                            <span class="text-lg"><x-icon name="landmark" /></span>
                             <span>Rekening & QRIS</span>
                         </div>
                     </a>
@@ -112,7 +112,7 @@
                     <a href="{{ route('admin.orders.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.orders.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">📦</span>
+                            <span class="text-lg"><x-icon name="shopping-bag" /></span>
                             <span>Data Pesanan</span>
                         </div>
                     </a>
@@ -122,7 +122,7 @@
                     <a href="{{ route('admin.events.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.events.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">🎪</span>
+                            <span class="text-lg"><x-icon name="calendar-days" /></span>
                             <span>Kelola Event</span>
                         </div>
                     </a>
@@ -131,7 +131,7 @@
                     <a href="{{ route('admin.ticket-types.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.ticket-types.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">🎟️</span>
+                            <span class="text-lg"><x-icon name="ticket" /></span>
                             <span>Kategori Tiket</span>
                         </div>
                     </a>
@@ -140,7 +140,7 @@
                     <a href="{{ route('admin.bands.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.bands.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">🎸</span>
+                            <span class="text-lg"><x-icon name="music" /></span>
                             <span>Lineup Band</span>
                         </div>
                     </a>
@@ -149,7 +149,7 @@
                     <a href="{{ route('admin.users.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.users.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">👥</span>
+                            <span class="text-lg"><x-icon name="users" /></span>
                             <span>Kelola Pengguna</span>
                         </div>
                     </a>
@@ -159,7 +159,7 @@
                     <a href="{{ route('admin.checkin.index') }}" 
                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 transition-all {{ request()->routeIs('admin.checkin.*') ? 'bg-hf-yellow-400 text-hf-purple-900 border-hf-purple-950 shadow-hard-sm font-black' : 'border-transparent text-purple-200 hover:bg-hf-purple-800 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <span class="text-lg">📷</span>
+                            <span class="text-lg"><x-icon name="scan-qr-code" /></span>
                             <span>Check-in Scanner</span>
                         </div>
                     </a>
@@ -182,14 +182,14 @@
 
                 <div class="pt-2 flex flex-col gap-1.5 text-xs font-sans">
                     <a href="{{ route('home') }}" target="_blank" class="text-purple-200 hover:text-hf-yellow-400 flex items-center gap-1.5">
-                        <span>🌐 Lihat Web Publik</span>
-                        <span class="text-[10px]">↗</span>
+                        <span><x-icon name="globe" class="mr-1.5" /> Lihat Web Publik</span>
+                        <span class="text-[10px]"><x-icon name="arrow-up-right" /></span>
                     </a>
 
                     <form method="POST" action="{{ route('logout') }}" class="pt-1">
                         @csrf
                         <button type="submit" class="text-rose-400 hover:text-rose-300 flex items-center gap-1.5 font-bold cursor-pointer">
-                            <span>🚪 Keluar (Logout)</span>
+                            <span><x-icon name="log-out" class="mr-1.5" /> Keluar (Logout)</span>
                         </button>
                     </form>
                 </div>
@@ -217,7 +217,7 @@
                 <div class="flex items-center gap-3">
                     <a href="{{ route('home') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-slate-300 hover:border-hf-purple-900 text-xs font-display text-slate-700 hover:text-hf-purple-900 transition-colors">
                         <span>Lihat Web</span>
-                        <span>↗</span>
+                        <x-icon name="arrow-up-right" />
                     </a>
 
                     <div class="px-2.5 py-1 {{ Auth::user()->isStaff() ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-purple-100 text-purple-900 border-purple-300' }} text-xs font-display font-bold rounded-xl border">
@@ -236,7 +236,7 @@
                      x-transition:leave-end="opacity-0 -translate-y-2"
                      class="mx-4 sm:mx-6 mt-4 p-4 bg-emerald-50 border-3 border-emerald-500 rounded-2xl shadow-hard-sm text-emerald-950 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <span class="text-xl">✅</span>
+                        <span class="text-xl"><x-icon name="circle-check" /></span>
                         <span class="font-sans font-bold text-sm">{{ session('success') }}</span>
                     </div>
                     <button type="button" @click="show = false" aria-label="Tutup notifikasi"
@@ -255,7 +255,7 @@
                      x-transition:leave-end="opacity-0 -translate-y-2"
                      class="mx-4 sm:mx-6 mt-4 p-4 bg-rose-50 border-3 border-rose-500 rounded-2xl shadow-hard-sm text-rose-950 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <span class="text-xl">⚠️</span>
+                        <span class="text-xl"><x-icon name="triangle-alert" /></span>
                         <span class="font-sans font-bold text-sm">{{ session('error') }}</span>
                     </div>
                     <button type="button" @click="show = false" aria-label="Tutup notifikasi"

@@ -37,10 +37,10 @@
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="{{ url('/') }}" class="inline-flex items-center justify-center font-display uppercase tracking-wide text-sm sm:text-base px-6 py-3 rounded-2xl bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 shadow-hard hover:shadow-hard-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                    🏠 Kembali ke Beranda
+                    <x-icon name="house" class="mr-1.5" /> Kembali ke Beranda
                 </a>
                 <a href="{{ route('orders.index') }}" class="inline-flex items-center justify-center font-display uppercase tracking-wide text-sm sm:text-base px-6 py-3 rounded-2xl bg-hf-pink-500 text-white border-3 border-hf-purple-900 shadow-hard hover:shadow-hard-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                    🎟️ Pesanan Saya
+                    <x-icon name="ticket" class="mr-1.5" /> Pesanan Saya
                 </a>
             </div>
         </div>

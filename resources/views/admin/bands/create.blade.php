@@ -7,7 +7,7 @@
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.bands.index') }}" 
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-xs">
-                <span>← Kembali ke Daftar Band</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Band</span>
             </a>
         </div>
 
@@ -36,7 +36,7 @@
                     <input type="checkbox" id="is_headliner" name="is_headliner" value="1" {{ old('is_headliner') ? 'checked' : '' }}
                            class="w-5 h-5 rounded text-hf-purple-900 focus:ring-hf-yellow-400 border-2 border-hf-purple-900">
                     <label for="is_headliner" class="text-xs font-sans text-hf-purple-900 font-black cursor-pointer">
-                        ⭐ Tandai sebagai Bintang Tamu Utama (Headliner)
+                        Tandai sebagai Bintang Tamu Utama (Headliner)
                     </label>
                 </div>
                 <p class="text-[11px] text-slate-500 -mt-2 ml-1">
@@ -114,7 +114,7 @@
                 <div class="pt-4 flex items-center gap-3">
                     <button type="submit" 
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
-                        ➕ Simpan Band
+                        <x-icon name="plus" class="mr-1.5" /> Simpan Band
                     </button>
                     <a href="{{ route('admin.bands.index') }}" class="px-4 py-3 text-xs font-display text-slate-500 hover:text-slate-800">
                         Batal

@@ -88,7 +88,7 @@
                     </a>
                     @if (Auth::user()->isAdmin() || Auth::user()->isStaff())
                         <a href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin') }}" class="px-3.5 py-1.5 bg-hf-pink-500 text-white rounded-xl border-2 border-hf-purple-900 shadow-hard-sm hover:bg-hf-pink-400 text-xs font-black tracking-widest uppercase">
-                            ⚡ {{ Auth::user()->isStaff() ? 'Panel Petugas' : 'Panel Admin' }}
+                            <x-icon name="layout-dashboard" class="mr-1.5" /> {{ Auth::user()->isStaff() ? 'Panel Petugas' : 'Panel Admin' }}
                         </a>
                     @endif
                 @endauth
@@ -102,7 +102,7 @@
                         <button @click="userDropdownOpen = !userDropdownOpen" 
                                 @click.away="userDropdownOpen = false"
                                 class="inline-flex items-center gap-2 px-4 py-2 bg-hf-magenta text-hf-yellow-400 font-sans font-extrabold text-sm uppercase tracking-wider border-3 border-hf-purple-900 rounded-2xl shadow-hard-sm hover:bg-hf-pink-500 transition-colors">
-                            <span>👋 {{ Auth::user()->name }}</span>
+                            <span><x-icon name="user" class="mr-1.5" /> {{ Auth::user()->name }}</span>
                             <svg class="w-4 h-4 fill-current transition-transform" :class="{'rotate-180': userDropdownOpen}" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
                             </svg>
@@ -124,19 +124,19 @@
                             </div>
 
                             <a href="{{ Route::has('orders.index') ? route('orders.index') : url('/orders') }}" class="block px-4 py-2.5 text-sm font-bold text-white hover:bg-hf-magenta hover:text-hf-yellow-400">
-                                🎟️ Pesanan & E-Tiket
+                                <x-icon name="ticket" class="mr-1.5" /> Pesanan & E-Tiket
                             </a>
 
                             @if (Auth::user()->isAdmin() || Auth::user()->isStaff())
                                 <a href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin') }}" class="block px-4 py-2.5 text-sm font-bold text-hf-pink-400 hover:bg-hf-magenta">
-                                    ⚙️ {{ Auth::user()->isStaff() ? 'Panel Staff' : 'Dashboard Admin' }}
+                                    <x-icon name="settings" class="mr-1.5" /> {{ Auth::user()->isStaff() ? 'Panel Staff' : 'Dashboard Admin' }}
                                 </a>
                             @endif
 
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit" class="w-full text-left px-4 py-2.5 text-sm font-bold text-rose-300 hover:bg-rose-950/60 hover:text-rose-200">
-                                    🚪 Keluar
+                                    <x-icon name="log-out" class="mr-1.5" /> Keluar
                                 </button>
                             </form>
                         </div>
@@ -147,7 +147,7 @@
                     </a>
                     <a href="{{ url('/#tiket') }}" class="inline-flex items-center gap-1.5 font-sans font-extrabold text-sm uppercase px-5 py-2.5 bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 rounded-2xl shadow-hard-sm btn-press hover:bg-hf-yellow-500">
                         <span>Beli Tiket</span>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd"/></svg>
+                        <x-icon name="ticket" />
                     </a>
                 @endauth
             </div>
@@ -178,25 +178,25 @@
          style="display: none;">
         
         <a href="{{ url('/') }}" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-xl text-base text-white hover:bg-hf-magenta hover:text-hf-yellow-400">
-            🎸 Beranda
+            <x-icon name="house" class="mr-1.5" /> Beranda
         </a>
         <a href="{{ route('events.index') }}" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-xl text-base text-white hover:bg-hf-magenta hover:text-hf-yellow-400">
-            🗓️ Daftar Event & Arsip
+            <x-icon name="calendar-days" class="mr-1.5" /> Daftar Event & Arsip
         </a>
         <a href="{{ url('/#lineup') }}" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-xl text-base text-white hover:bg-hf-magenta hover:text-hf-yellow-400">
-            👥 Lineup Band
+            <x-icon name="music" class="mr-1.5" /> Lineup Band
         </a>
         <a href="{{ url('/#tiket') }}" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-xl text-base text-white hover:bg-hf-magenta hover:text-hf-yellow-400">
-            🎟️ Harga & Beli Tiket
+            <x-icon name="ticket" class="mr-1.5" /> Harga & Beli Tiket
         </a>
 
         @auth
             <a href="{{ Route::has('orders.index') ? route('orders.index') : url('/orders') }}" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-xl text-base text-white hover:bg-hf-magenta hover:text-hf-yellow-400">
-                📦 Pesanan Saya
+                <x-icon name="shopping-bag" class="mr-1.5" /> Pesanan Saya
             </a>
             @if (Auth::user()->isAdmin() || Auth::user()->isStaff())
                 <a href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin') }}" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-xl text-base text-hf-pink-400 hover:bg-hf-magenta">
-                    ⚡ {{ Auth::user()->isStaff() ? 'Panel Petugas' : 'Panel Admin' }}
+                    <x-icon name="layout-dashboard" class="mr-1.5" /> {{ Auth::user()->isStaff() ? 'Panel Petugas' : 'Panel Admin' }}
                 </a>
             @endif
             <div class="pt-3 border-t-2 border-hf-purple-700 normal-case font-normal">
@@ -204,7 +204,7 @@
                 <form method="POST" action="{{ route('logout') }}" class="mt-2">
                     @csrf
                     <button type="submit" class="w-full text-left px-3 py-2 rounded-xl text-base font-bold text-rose-300 hover:bg-rose-950/50">
-                        🚪 Keluar (Logout)
+                        <x-icon name="log-out" class="mr-1.5" /> Keluar (Logout)
                     </button>
                 </form>
             </div>
