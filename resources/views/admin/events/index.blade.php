@@ -68,6 +68,7 @@
                                 <div>
                                     <span class="text-[10px] uppercase font-bold text-slate-400 block">Tanggal Konser:</span>
                                     <strong>{{ $ev->event_date ? format_wib($ev->event_date) : 'Belum ditentukan' }}</strong>
+                                    <a href="{{ route('admin.events.edit', $ev) }}#event_date" class="block text-xs font-bold text-purple-700 hover:underline">Ubah tanggal</a>
                                 </div>
                                 <div>
                                     <span class="text-[10px] uppercase font-bold text-slate-400 block">Lokasi:</span>

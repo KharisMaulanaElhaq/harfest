@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <x-pwa-meta />
 
-    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest') : 'Masuk / Daftar - Harfest 2026' }}</title>
+    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest') : 'Masuk / Daftar - Harfest '.harfest_year() }}</title>
 
     <!-- Google Fonts: Montserrat & Lilita One -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
             <!-- Logo Header inside Card -->
             <div class="flex flex-col items-center mb-6">
                 <a href="{{ url('/') }}">
-                    <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest Logo 2026" class="h-16 w-auto object-contain transform hover:scale-105 transition-transform drop-shadow-[2px_2px_0_#4D0570]">
+                    <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest Logo {{ harfest_year() }}" class="h-16 w-auto object-contain transform hover:scale-105 transition-transform drop-shadow-[2px_2px_0_#4D0570]">
                 </a>
             </div>
 

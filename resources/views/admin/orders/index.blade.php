@@ -12,7 +12,7 @@
                         Daftar Semua Pesanan
                     </h2>
                     <p class="text-xs text-slate-500 font-sans mt-0.5">
-                        Filter, cari, dan pantau status transaksi pemesanan konser Harfest 2026.
+                        Filter, cari, dan pantau status transaksi pemesanan konser {{ $currentAdminEvent?->name ?? 'Harfest '.harfest_year() }}.
                     </p>
                 </div>
 

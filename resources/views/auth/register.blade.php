@@ -6,7 +6,7 @@
             Daftar Akun
         </h1>
         <p class="text-xs sm:text-sm text-gray-600 font-sans mt-1">
-            Buat akun untuk memesan tiket konser Harfest 2026
+            Buat akun untuk memesan tiket konser Harfest {{ harfest_year() }}
         </p>
     </div>
 

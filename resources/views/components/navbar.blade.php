@@ -40,7 +40,7 @@
             <!-- Left: Logo (Official Harfest Logo: Globe + Harfest Plate + Player) -->
             <div class="flex items-center space-x-3">
                 <a href="{{ url('/') }}" class="flex items-center group transform hover:scale-105 transition-transform duration-200">
-                    <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest 2026 Logo" class="h-11 sm:h-16 w-auto object-contain select-none">
+                    <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest {{ harfest_year() }} Logo" class="h-11 sm:h-16 w-auto object-contain select-none">
                 </a>
             </div>
 

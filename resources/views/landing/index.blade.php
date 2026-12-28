@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot:title>Harfest 2026 - Harkat Negeri Fest</x-slot:title>
+    <x-slot:title>Harfest {{ harfest_year() }} - Harkat Negeri Fest</x-slot:title>
 
     <!-- 1. HERO SECTION -->
 <section class="relative isolate pt-3 pb-10 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
@@ -62,7 +62,7 @@
                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current text-hf-blue-400 flex-shrink-0" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
                 </svg>
-                <span>FESTIVAL MUSIK KAMPUS 2026</span>
+                <span>FESTIVAL MUSIK KAMPUS {{ harfest_year() }}</span>
                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current text-hf-blue-400 flex-shrink-0" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
                 </svg>
@@ -71,7 +71,7 @@
             <!-- OFFICIAL TRANSPARENT LOGO (Directly on Magenta Background, Compact Responsive) -->
             <div class="w-full max-w-4xl mx-auto flex justify-center items-center my-1 sm:my-3 px-2 sm:px-4 relative z-10">
                 <img src="{{ asset('images/brand/harfest-logo.png') }}" 
-                     alt="Harfest 2026 - Harkat Negeri Fest" 
+                     alt="Harfest {{ harfest_year() }} - Harkat Negeri Fest" 
                      class="w-full max-w-[270px] sm:max-w-3xl md:max-w-4xl h-auto object-contain select-none transform hover:scale-[1.01] transition-transform duration-300 drop-shadow-[4px_4px_0_#4D0570]">
             </div>
 
@@ -85,7 +85,7 @@
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
-                    <span>{{ $event ? $event->event_date->locale('id')->translatedFormat('l, d F Y') : 'Sabtu, 28 November 2026' }}</span>
+                    <span>{{ $event ? $event->event_date->locale('id')->translatedFormat('l, d F Y') : 'Segera diumumkan' }}</span>
                 </div>
 
                 <!-- Venue Pill -->
@@ -489,7 +489,7 @@
             <x-card variant="dark" class="text-center relative overflow-hidden bg-hf-purple-900 border-4 border-hf-purple-900 shadow-hard-lg">
                 <div class="relative z-10 max-w-3xl mx-auto">
                     <span class="inline-block px-4 py-1.5 mb-3 text-xs font-black tracking-wider text-hf-purple-900 uppercase bg-hf-yellow-400 border-2 border-hf-purple-900 rounded-full shadow-hard-sm">
-                        TENTANG HARFEST 2026
+                        TENTANG HARFEST {{ harfest_year() }}
                     </span>
 
                     <h2 class="font-sans font-black text-2xl sm:text-4xl text-hf-yellow-400 uppercase tracking-tight mb-4">
@@ -607,7 +607,7 @@
             </h2>
 
             <p class="text-sm sm:text-lg text-pink-100 font-sans max-w-xl mx-auto mb-8 font-semibold">
-                Amankan tiketmu sekarang juga dan jadilah bagian dari malam bersejarah festival musik kampus Harkat Negeri Fest 2026!
+                Amankan tiketmu sekarang juga dan jadilah bagian dari malam bersejarah festival musik kampus Harkat Negeri Fest {{ harfest_year() }}!
             </p>
 
             <x-button href="#tiket" variant="primary" size="lg" class="shadow-hard-lg group">

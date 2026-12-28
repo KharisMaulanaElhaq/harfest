@@ -99,7 +99,7 @@
                 </h3>
 
                 <p class="text-xs sm:text-sm text-pink-200 font-sans font-semibold leading-relaxed">
-                    Siap-siap dibuat kagum! Musisi nasional papan atas siap memeriahkan panggung utama Harfest 2026. Pantau terus update selanjutnya!
+                    Siap-siap dibuat kagum! Musisi nasional papan atas siap memeriahkan panggung utama Harfest {{ harfest_year() }}. Pantau terus update selanjutnya!
                 </p>
             </div>
         </div>
