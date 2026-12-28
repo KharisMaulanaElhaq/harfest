@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\ProfileController;
@@ -23,8 +24,12 @@ Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index'
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{event:slug}', [EventController::class, 'show'])->name('events.show');
 
+// Notifikasi server Midtrans (tanpa login, diverifikasi lewat signature)
+Route::post('/midtrans/notification', [MidtransController::class, 'notification'])->name('midtrans.notification');
+
 // User (auth)
 Route::middleware('auth')->group(function () {
+    Route::get('/midtrans/finish', [MidtransController::class, 'finish'])->name('midtrans.finish')->middleware('throttle:30,1');
     Route::get('/dashboard', function () {
         return redirect()->route('orders.index');
     })->name('dashboard');
@@ -34,6 +39,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{order:booking_code}', [OrderController::class, 'show'])->name('orders.show');
     Route::post('/orders/{order:booking_code}/payment', [PaymentProofController::class, 'store'])->name('orders.payment');
+    Route::post('/orders/{order:booking_code}/midtrans', [MidtransController::class, 'pay'])->name('orders.midtrans')->middleware('throttle:30,1');
     Route::post('/orders/{order:booking_code}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
     Route::get('/files/student-card/{order:booking_code}', [FileController::class, 'studentCard'])->name('files.student-card');
     Route::get('/files/payment/{payment}', [FileController::class, 'payment'])->name('files.payment');

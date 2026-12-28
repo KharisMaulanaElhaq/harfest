@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot:title>Pesanan {{ $order->booking_code }} - Harfest 2026</x-slot:title>
+    <x-slot:title>Pesanan {{ $order->booking_code }} - Harfest {{ harfest_year($order->event) }}</x-slot:title>
 
     <div class="py-12 md:py-20 bg-hf-pattern min-h-screen">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
@@ -7,7 +7,7 @@
             <!-- Breadcrumbs -->
             <div class="mb-6 flex justify-between items-center">
                 <a href="{{ route('orders.index') }}" class="inline-flex items-center gap-2 font-display text-xs sm:text-sm text-hf-yellow-400 hover:text-white bg-hf-purple-900/90 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-                    <span>← Kembali ke Riwayat Pesanan</span>
+                    <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Riwayat Pesanan</span>
                 </a>
 
                 <div class="text-xs text-purple-200 font-sans hidden sm:block">
@@ -76,7 +76,7 @@
                                 class="p-4 bg-hf-yellow-400 text-hf-purple-900 rounded-2xl border-3 border-hf-purple-900 shadow-hard-sm text-center">
                                 
                                 <span class="text-xs font-display uppercase tracking-wider block font-bold">
-                                    ⏱️ SISA WAKTU PEMBAYARAN
+                                    <x-icon name="clock" class="mr-1.5" /> SISA WAKTU PEMBAYARAN
                                 </span>
 
                                 <template x-if="!isExpired">
@@ -100,7 +100,7 @@
 
                                 <template x-if="isExpired">
                                     <div class="py-2 text-rose-700 font-display text-xl uppercase">
-                                        ⚠️ Batas waktu pembayaran telah habis
+                                        <x-icon name="triangle-alert" class="mr-1.5" /> Batas waktu pembayaran telah habis
                                     </div>
                                 </template>
 
@@ -108,6 +108,8 @@
                                     Batas pembayaran: <strong>{{ format_wib($order->expires_at) }}</strong>
                                 </p>
                             </div>
+
+                            <x-midtrans-payment :order="$order" />
 
                             <!-- Total Transfer Nominal -->
                             <div class="text-center py-2" x-data="{ copied: false }">
@@ -120,7 +122,7 @@
                                             @click="navigator.clipboard.writeText('{{ $order->total_price }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                             class="px-3 py-1.5 bg-hf-purple-700 text-hf-yellow-400 rounded-xl border-2 border-hf-purple-900 text-xs font-display btn-press">
                                         <span x-show="!copied">Salin Nominal</span>
-                                        <span x-show="copied" style="display: none;">Tersalin! ✓</span>
+                                        <span x-show="copied" style="display: none;">Tersalin!</span>
                                     </button>
                                 </div>
                                 <p class="text-xs text-rose-600 font-sans font-medium mt-1">
@@ -159,7 +161,7 @@
                                                     @click="navigator.clipboard.writeText('{{ $bankAccount }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                     class="px-2.5 py-1 bg-hf-yellow-400 text-hf-purple-900 text-xs font-display rounded-lg border border-hf-purple-900 hover:bg-hf-yellow-500">
                                                 <span x-show="!copied">Salin</span>
-                                                <span x-show="copied" style="display: none;">✓</span>
+                                                <span x-show="copied" style="display: none;"><x-icon name="check" /></span>
                                             </button>
                                         </div>
 
@@ -209,7 +211,7 @@
                             <!-- Upload Proof Section Form (FR-08) -->
                             <div class="mt-6 p-6 bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard">
                                 <div class="flex items-center gap-3 mb-4">
-                                    <span class="text-2xl">📤</span>
+                                    <span class="text-2xl"><x-icon name="upload" /></span>
                                     <div>
                                         <h4 class="font-display text-xl text-hf-purple-900 uppercase">
                                             Unggah Bukti Transfer
@@ -263,7 +265,7 @@
 
                                             <template x-if="!fileName">
                                                 <div class="space-y-1">
-                                                    <span class="text-3xl block">📎</span>
+                                                    <span class="text-3xl block"><x-icon name="paperclip" /></span>
                                                     <span class="font-display text-sm text-hf-purple-900 block">
                                                         Klik di sini untuk memilih file
                                                     </span>
@@ -279,9 +281,9 @@
                                                         <img :src="imagePreview" alt="Pratinjau Bukti" class="max-h-48 mx-auto rounded-xl border-2 border-hf-purple-900 shadow-sm object-contain">
                                                     </template>
                                                     <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-hf-purple-900 text-hf-yellow-400 font-display text-xs rounded-xl border border-hf-purple-900">
-                                                        <span>📄</span>
+                                                        <x-icon name="file-text" />
                                                         <span x-text="fileName" class="truncate max-w-xs"></span>
-                                                        <span class="text-white hover:text-rose-300 ml-1 font-sans">✕ Ganti</span>
+                                                        <span class="text-white hover:text-rose-300 ml-1 font-sans"><x-icon name="x" class="mr-1.5" /> Ganti</span>
                                                     </div>
                                                 </div>
                                             </template>
@@ -329,7 +331,7 @@
                                     <div class="pt-2">
                                         <button type="submit" 
                                                 class="w-full py-3.5 px-6 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press flex items-center justify-center gap-2">
-                                            <span>📤</span>
+                                            <x-icon name="upload" />
                                             <span>Kirim Bukti Pembayaran</span>
                                         </button>
                                     </div>
@@ -358,7 +360,7 @@
                             <!-- Alert Penolakan -->
                             <div class="p-5 sm:p-6 bg-rose-50 rounded-3xl border-3 border-rose-500 shadow-hard space-y-3">
                                 <div class="flex items-start gap-3">
-                                    <span class="text-3xl shrink-0">⚠️</span>
+                                    <span class="text-3xl shrink-0"><x-icon name="triangle-alert" /></span>
                                     <div>
                                         <h3 class="font-display text-xl text-rose-900 uppercase">
                                             Bukti Pembayaran Ditolak Panitia
@@ -374,14 +376,16 @@
                                 </div>
 
                                 <p class="text-xs text-rose-700 font-sans">
-                                    Silakan periksa kembali mutasi atau struk transfer Anda dan unggah ulang bukti yang sah di bawah ini sebelum pesanan kedaluwarsa.
+                                    Silakan periksa kembali mutasi atau struk transfer Anda dan unggah ulang bukti yang sah di bawah ini sebelum <strong>{{ format_wib($order->expires_at) }}</strong>.
                                 </p>
                             </div>
+
+                            <x-midtrans-payment :order="$order" />
 
                             <!-- Form Upload Ulang -->
                             <div class="p-6 bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard">
                                 <div class="flex items-center gap-3 mb-4">
-                                    <span class="text-2xl">🔄</span>
+                                    <span class="text-2xl"><x-icon name="refresh-cw" /></span>
                                     <div>
                                         <h4 class="font-display text-xl text-hf-purple-900 uppercase">
                                             Unggah Ulang Bukti Pembayaran
@@ -437,7 +441,7 @@
 
                                             <template x-if="!fileName">
                                                 <div class="space-y-1">
-                                                    <span class="text-3xl block">📎</span>
+                                                    <span class="text-3xl block"><x-icon name="paperclip" /></span>
                                                     <span class="font-display text-sm text-hf-purple-900 block">
                                                         Pilih file bukti transfer baru
                                                     </span>
@@ -453,9 +457,9 @@
                                                         <img :src="imagePreview" alt="Pratinjau Bukti" class="max-h-48 mx-auto rounded-xl border-2 border-hf-purple-900 shadow-sm object-contain">
                                                     </template>
                                                     <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-hf-purple-900 text-hf-yellow-400 font-display text-xs rounded-xl border border-hf-purple-900">
-                                                        <span>📄</span>
+                                                        <x-icon name="file-text" />
                                                         <span x-text="fileName" class="truncate max-w-xs"></span>
-                                                        <span class="text-white hover:text-rose-300 ml-1 font-sans">✕ Ganti</span>
+                                                        <span class="text-white hover:text-rose-300 ml-1 font-sans"><x-icon name="x" class="mr-1.5" /> Ganti</span>
                                                     </div>
                                                 </div>
                                             </template>
@@ -501,7 +505,7 @@
                                     <div class="pt-2">
                                         <button type="submit" 
                                                 class="w-full py-3.5 px-6 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press flex items-center justify-center gap-2">
-                                            <span>🔄</span>
+                                            <x-icon name="refresh-cw" />
                                             <span>Unggah Ulang Bukti Pembayaran</span>
                                         </button>
                                     </div>
@@ -514,7 +518,7 @@
                     @if ($order->status === \App\Enums\OrderStatus::WaitingVerification)
                         <div class="p-6 bg-blue-50 text-blue-950 rounded-3xl border-3 border-hf-blue-400 shadow-hard space-y-4">
                             <div class="flex items-start gap-4">
-                                <span class="text-4xl shrink-0">⏳</span>
+                                <span class="text-4xl shrink-0"><x-icon name="clock" /></span>
                                 <div class="space-y-1">
                                     <h4 class="font-display text-xl text-blue-900 uppercase">
                                         Bukti Pembayaran Sedang Diverifikasi
@@ -544,8 +548,8 @@
                                         <a href="{{ route('files.payment', $order->latestPayment->id) }}" 
                                            target="_blank" 
                                            class="inline-flex items-center gap-1.5 px-3 py-1 bg-hf-purple-900 text-hf-yellow-400 rounded-xl text-xs font-display border border-hf-purple-900 hover:bg-hf-purple-800">
-                                            <span>📄 Lihat Bukti Bayar</span>
-                                            <span>↗</span>
+                                            <span><x-icon name="file-text" class="mr-1.5" /> Lihat Bukti Bayar</span>
+                                            <x-icon name="arrow-up-right" />
                                         </a>
                                     </div>
                                 </div>
@@ -558,25 +562,25 @@
                     @elseif ($order->status === \App\Enums\OrderStatus::Paid)
                         <div class="p-6 bg-emerald-50 text-emerald-950 rounded-3xl border-3 border-emerald-500 shadow-hard space-y-4">
                             <div class="flex items-start gap-4">
-                                <span class="text-4xl shrink-0">🎉</span>
+                                <span class="text-4xl shrink-0"><x-icon name="circle-check" /></span>
                                 <div>
                                     <h4 class="font-display text-xl text-emerald-900 uppercase">
                                         Pembayaran Terkonfirmasi Lunas!
                                     </h4>
                                     <p class="text-xs sm:text-sm font-sans text-emerald-800 mt-1">
-                                        Selamat! Pesanan Anda telah diverifikasi oleh panitia dan tiket resmi Harfest telah terbit.
+                                        Selamat! Pembayaran Anda sudah kami terima dan tiket resmi Harfest telah terbit.
                                     </p>
                                 </div>
                             </div>
 
-                            @if ($order->latestPayment)
+                            @if ($order->latestPayment?->proof_path)
                                 <div class="p-3.5 bg-white rounded-2xl border-2 border-emerald-200 text-xs flex items-center justify-between">
                                     <span class="text-gray-600 font-sans">Bukti Bayar Disetujui:</span>
                                     <a href="{{ route('files.payment', $order->latestPayment->id) }}" 
                                        target="_blank" 
                                        class="font-display text-emerald-800 hover:underline inline-flex items-center gap-1">
                                         <span>Lihat Dokumen</span>
-                                        <span>↗</span>
+                                        <x-icon name="arrow-up-right" />
                                     </a>
                                 </div>
                             @endif
@@ -585,19 +589,19 @@
                             <div class="pt-2 flex flex-col sm:flex-row gap-3">
                                 <a href="{{ route('orders.tickets', $order->booking_code) }}" 
                                    class="inline-flex items-center justify-center gap-2.5 flex-1 py-4 px-6 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press">
-                                    <span>🎟️</span>
+                                    <x-icon name="ticket" />
                                     <span>Lihat E-Tiket QR ({{ $order->tickets()->count() }} Tiket)</span>
                                 </a>
                                 <a href="{{ route('orders.tickets.download', $order->booking_code) }}" 
                                    class="inline-flex items-center justify-center gap-2 py-4 px-6 bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press">
-                                    <span>📥</span>
+                                    <x-icon name="download" />
                                     <span>Unduh PDF</span>
                                 </a>
                             </div>
                         </div>
                     @elseif ($order->status === \App\Enums\OrderStatus::Cancelled)
                         <div class="p-5 bg-gray-100 text-gray-800 rounded-2xl border-3 border-gray-400 shadow-hard-sm flex items-center gap-3">
-                            <span class="text-3xl">🚫</span>
+                            <span class="text-3xl"><x-icon name="ban" /></span>
                             <div>
                                 <h4 class="font-display text-lg uppercase">Pesanan Dibatalkan</h4>
                                 <p class="text-xs sm:text-sm font-sans text-gray-600 mt-0.5">
@@ -607,11 +611,11 @@
                         </div>
                     @elseif ($order->status === \App\Enums\OrderStatus::Expired)
                         <div class="p-5 bg-gray-100 text-gray-800 rounded-2xl border-3 border-gray-400 shadow-hard-sm flex items-center gap-3">
-                            <span class="text-3xl">⌛</span>
+                            <span class="text-3xl"><x-icon name="clock" /></span>
                             <div>
                                 <h4 class="font-display text-lg uppercase">Pesanan Kedaluwarsa</h4>
                                 <p class="text-xs sm:text-sm font-sans text-gray-600 mt-0.5">
-                                    Batas waktu pembayaran 24 jam telah berakhir. Silakan lakukan pemesanan ulang.
+                                    Batas waktu pembayaran telah berakhir. Silakan lakukan pemesanan ulang.
                                 </p>
                             </div>
                         </div>
@@ -620,7 +624,7 @@
                     <!-- SECTION 3: RINCIAN TIKET & PESANAN -->
                     <div>
                         <h3 class="font-display text-xl text-hf-purple-900 uppercase tracking-wide mb-3 flex items-center gap-2">
-                            <span>📋</span>
+                            <x-icon name="clipboard-list" />
                             <span>Rincian Pesanan</span>
                         </h3>
 
@@ -681,8 +685,8 @@
                                         <a href="{{ route('files.student-card', $order->booking_code) }}" 
                                            target="_blank" 
                                            class="inline-flex items-center gap-1.5 px-3 py-1 bg-hf-pink-500 text-white rounded-xl text-xs font-display hover:bg-hf-pink-400">
-                                            <span>📷 Lihat Foto KTM</span>
-                                            <span>↗</span>
+                                            <span><x-icon name="camera" class="mr-1.5" /> Lihat Foto KTM</span>
+                                            <x-icon name="arrow-up-right" />
                                         </a>
                                     </div>
                                 @endif

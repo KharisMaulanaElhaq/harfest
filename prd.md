@@ -59,7 +59,7 @@ Kuota, harga, tanggal, dan bintang tamu **tidak boleh hardcode di view**, semuan
 1. Pengunjung membuka landing page, melihat info event, lineup, dan harga.
 2. Klik **Beli Tiket**, jika belum login diarahkan ke login/register.
 3. Pembeli memilih jenis tiket dan jumlah. Jika Civitas, isi NIM/ID dan upload foto KTM.
-4. Sistem membuat pesanan dengan status `pending_payment`, kode booking unik, dan batas bayar 24 jam.
+4. Sistem membuat pesanan dengan status `pending_payment`, kode booking unik, dan batas bayar 10 menit.
 5. Halaman pembayaran menampilkan nominal, kode booking, nomor rekening/QRIS panitia, dan countdown.
 6. Pembeli transfer di luar sistem, lalu upload bukti. Status menjadi `waiting_verification`.
 7. Admin membuka daftar verifikasi, melihat bukti, lalu **Terima** atau **Tolak (wajib alasan)**.
@@ -133,7 +133,7 @@ Prioritas: **M** = Must, **S** = Should, **C** = Could.
 ## 7. Aturan Bisnis
 
 - **Kuota**: sisa kuota = `quota` - jumlah `quantity` pesanan berstatus `pending_payment`, `waiting_verification`, `paid`. Dihitung dalam transaksi database dengan lock agar tidak oversell.
-- **Batas bayar**: 24 jam sejak pesanan dibuat. Command terjadwal mengubah pesanan lewat batas menjadi `expired`.
+- **Batas bayar**: 10 menit sejak pesanan dibuat. Command terjadwal mengubah pesanan lewat batas menjadi `expired`.
 - **Jumlah tiket digenerate** = `quantity` x `people_per_ticket`. Contoh: beli 2 paket Umum 3 Orang menghasilkan 6 e-tiket (1 QR per orang).
 - **Total harga** = `price` x `quantity`, dihitung di server (jangan percaya input dari client).
 - **Kepemilikan**: user hanya boleh mengakses pesanan, bukti bayar, dan tiket miliknya.

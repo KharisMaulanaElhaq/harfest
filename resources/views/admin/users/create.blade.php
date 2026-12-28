@@ -7,7 +7,7 @@
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.users.index') }}"
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-                <span>← Kembali ke Daftar Pengguna</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Pengguna</span>
             </a>
         </div>
 
@@ -97,14 +97,14 @@
                     <input type="checkbox" id="is_verified" name="is_verified" value="1" {{ old('is_verified', '1') ? 'checked' : '' }}
                            class="w-5 h-5 rounded text-hf-purple-900 focus:ring-hf-yellow-400 border-2 border-hf-purple-900">
                     <label for="is_verified" class="text-xs font-sans text-hf-purple-900 font-black cursor-pointer">
-                        ✓ Tandai email langsung terverifikasi
+                        Tandai email langsung terverifikasi
                     </label>
                 </div>
 
                 <div class="pt-4 flex items-center gap-3">
                     <button type="submit"
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
-                        ➕ Simpan Pengguna
+                        <x-icon name="plus" class="mr-1.5" /> Simpan Pengguna
                     </button>
                     <a href="{{ route('admin.users.index') }}" class="px-4 py-3 text-xs font-display text-slate-500 hover:text-slate-800">
                         Batal

@@ -30,7 +30,7 @@ Tampilan web ini terinspirasi langsung dari feed Instagram `@harkatnegerifest`:
   - Nomor booking unik berformat `HF-YYYYMMDD-XXXX`.
 - **Pembayaran Manual & Unggah Bukti**:
   - Info nomor rekening resmi, penerima, dan gambar QRIS.
-  - Countdown batas waktu pembayaran (24 jam).
+  - Countdown batas waktu pembayaran (10 menit).
   - Upload bukti transfer (JPG, PNG, PDF maks 2 MB) ke storage privat.
   - Alur penolakan & upload ulang jika bukti transfer tidak jelas/valid.
   - Fitur pembatalan pesanan mandiri selama status masih `pending_payment`.

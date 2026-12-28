@@ -16,13 +16,13 @@
         <div class="flex items-center justify-between flex-wrap gap-3">
             <a href="{{ route('admin.users.index') }}"
                class="inline-flex items-center gap-2 font-display text-xs sm:text-sm text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-                <span>← Kembali ke Daftar Pengguna</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Pengguna</span>
             </a>
 
             <div class="flex items-center gap-2">
                 <a href="{{ route('admin.users.edit', $user) }}"
                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-sm btn-press">
-                    <span>✏️ Edit Pengguna</span>
+                    <span><x-icon name="pencil" class="mr-1.5" /> Edit Pengguna</span>
                 </a>
 
                 @if (Auth::id() !== $user->id && $user->orders_count === 0)
@@ -32,7 +32,7 @@
                         @method('DELETE')
                         <button type="submit"
                                 class="inline-flex items-center gap-1.5 px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-sm btn-press cursor-pointer">
-                            <span>🗑️ Hapus</span>
+                            <span><x-icon name="trash-2" class="mr-1.5" /> Hapus</span>
                         </button>
                     </form>
                 @endif
@@ -63,7 +63,7 @@
                 <span class="text-xs text-purple-300 block">Terdaftar sejak:</span>
                 <span class="font-bold text-sm text-white block">{{ format_wib($user->created_at) }}</span>
                 <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold {{ $user->email_verified_at ? 'bg-emerald-400 text-emerald-950' : 'bg-purple-800 text-purple-200' }}">
-                    {{ $user->email_verified_at ? '✓ Email Terverifikasi' : 'Belum Verifikasi Email' }}
+                    {{ $user->email_verified_at ? 'Email Terverifikasi' : 'Belum Verifikasi Email' }}
                 </span>
             </div>
         </div>

@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <x-pwa-meta />
 
-    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest') : 'Harfest 2026 - Harkat Negeri Fest' }}</title>
+    <title>{{ isset($title) ? (str_contains($title, 'Harfest') ? $title : $title . ' - Harfest') : 'Harfest '.harfest_year().' - Harkat Negeri Fest' }}</title>
     <meta name="description" content="Pemesanan tiket online konser kampus Harfest Universitas Harkat Negeri. Pilih tiketmu sekarang!">
 
     <!-- Google Fonts: Montserrat (Weights 500, 600, 700, 800, 900) -->
@@ -32,7 +32,7 @@
              class="max-w-4xl mx-auto px-4 mt-6 w-full">
             <div class="p-4 bg-emerald-400 text-emerald-950 font-bold border-4 border-hf-purple-900 rounded-2xl shadow-hard flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="text-2xl">🎉</span>
+                    <span class="text-2xl"><x-icon name="circle-check" /></span>
                     <span>{{ session('success') ?? session('status') }}</span>
                 </div>
                 <button type="button" @click="show = false" aria-label="Tutup notifikasi"
@@ -53,7 +53,7 @@
              class="max-w-4xl mx-auto px-4 mt-6 w-full">
             <div class="p-4 bg-rose-500 text-white font-bold border-4 border-hf-purple-900 rounded-2xl shadow-hard flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="text-2xl">⚠️</span>
+                    <span class="text-2xl"><x-icon name="triangle-alert" /></span>
                     <span>{{ session('error') }}</span>
                 </div>
                 <button type="button" @click="show = false" aria-label="Tutup notifikasi"

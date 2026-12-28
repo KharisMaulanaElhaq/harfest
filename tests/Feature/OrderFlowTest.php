@@ -151,6 +151,24 @@ class OrderFlowTest extends TestCase
         $this->assertEquals(0, Order::count());
     }
 
+    public function test_unpaid_order_releases_quota_after_ten_minutes_without_the_scheduler(): void
+    {
+        $this->actingAs($this->user)->post('/orders', [
+            'ticket_type_id' => $this->regularTicket->id,
+            'quantity' => 10,
+        ]);
+
+        $this->travel(9)->minutes();
+        $this->assertSame(0, $this->regularTicket->refresh()->remaining_quota);
+
+        $this->travel(2)->minutes();
+        $this->assertSame(10, $this->regularTicket->refresh()->remaining_quota);
+
+        $this->actingAs($this->otherUser)
+            ->post('/orders', ['ticket_type_id' => $this->regularTicket->id, 'quantity' => 10])
+            ->assertSessionHasNoErrors();
+    }
+
     public function test_user_cannot_view_another_users_order(): void
     {
         $order = Order::create([

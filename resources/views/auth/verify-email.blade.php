@@ -35,7 +35,7 @@
             @csrf
 
             <button type="submit" class="font-display text-sm text-hf-pink-500 hover:text-hf-purple-900 transition-colors py-2">
-                ← Keluar dari Akun (Logout)
+                <x-icon name="arrow-left" class="mr-1.5" /> Keluar dari Akun (Logout)
             </button>
         </form>
     </div>

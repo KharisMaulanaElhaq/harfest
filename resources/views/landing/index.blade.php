@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot:title>Harfest 2026 - Harkat Negeri Fest</x-slot:title>
+    <x-slot:title>Harfest {{ harfest_year() }} - Harkat Negeri Fest</x-slot:title>
 
     <!-- 1. HERO SECTION -->
 <section class="relative isolate pt-3 pb-10 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
@@ -57,21 +57,15 @@
 
         <div class="max-w-6xl mx-auto relative z-10 text-center flex flex-col items-center">
             
-            <!-- Top Announcement Sticker Ribbon with Lightning Sparks (Short single line) -->
+            <!-- Top Announcement Sticker Ribbon (Short single line) -->
             <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 mb-2.5 sm:mb-6 bg-hf-yellow-400 text-hf-purple-900 font-sans font-black text-xs sm:text-sm tracking-wider uppercase border-2 sm:border-3 border-hf-purple-900 rounded-full shadow-hard-sm transform -rotate-1 select-none whitespace-nowrap">
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current text-hf-blue-400 flex-shrink-0" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
-                </svg>
-                <span>FESTIVAL MUSIK KAMPUS 2026</span>
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current text-hf-blue-400 flex-shrink-0" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
-                </svg>
+                <span>FESTIVAL MUSIK KAMPUS {{ harfest_year() }}</span>
             </div>
 
             <!-- OFFICIAL TRANSPARENT LOGO (Directly on Magenta Background, Compact Responsive) -->
             <div class="w-full max-w-4xl mx-auto flex justify-center items-center my-1 sm:my-3 px-2 sm:px-4 relative z-10">
                 <img src="{{ asset('images/brand/harfest-logo.png') }}" 
-                     alt="Harfest 2026 - Harkat Negeri Fest" 
+                     alt="Harfest {{ harfest_year() }} - Harkat Negeri Fest" 
                      class="w-full max-w-[270px] sm:max-w-3xl md:max-w-4xl h-auto object-contain select-none transform hover:scale-[1.01] transition-transform duration-300 drop-shadow-[4px_4px_0_#4D0570]">
             </div>
 
@@ -85,7 +79,7 @@
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
-                    <span>{{ $event ? $event->event_date->locale('id')->translatedFormat('l, d F Y') : 'Sabtu, 28 November 2026' }}</span>
+                    <span>{{ $event ? $event->event_date->locale('id')->translatedFormat('l, d F Y') : 'Segera diumumkan' }}</span>
                 </div>
 
                 <!-- Venue Pill -->
@@ -102,9 +96,7 @@
             <div class="mt-3.5 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 w-full sm:w-auto relative z-10">
                 <!-- Primary Buy Button (Kuning, Teks Ungu, Offset 4px) -->
                 <x-button href="#tiket" variant="primary" size="lg" class="w-full sm:w-auto group">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-1.5 sm:mr-2 text-hf-purple-900 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                        <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd" />
-                    </svg>
+                    <x-icon name="ticket" class="mr-2" />
                     <span>Beli Tiket Sekarang</span>
                 </x-button>
 
@@ -428,7 +420,7 @@
                                     @endif
                                     @if ($isBundling)
                                         <li class="flex items-center gap-2 text-hf-purple-900 font-bold">
-                                            <svg class="w-4 h-4 text-hf-yellow-500 flex-shrink-0 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <x-icon name="check" class="text-hf-yellow-500" />
                                             <span>Hemat dibanding tiket satuan</span>
                                         </li>
                                     @endif
@@ -456,7 +448,7 @@
                                 @else
                                     @auth
                                         <a href="{{ route('orders.create', $type->id) }}" class="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 rounded-2xl font-sans font-extrabold text-base uppercase tracking-wider shadow-hard btn-press hover:bg-hf-yellow-500 transition-all">
-                                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd"/></svg>
+                                            <x-icon name="ticket" />
                                             <span>Pesan Tiket Ini</span>
                                         </a>
                                     @else
@@ -489,7 +481,7 @@
             <x-card variant="dark" class="text-center relative overflow-hidden bg-hf-purple-900 border-4 border-hf-purple-900 shadow-hard-lg">
                 <div class="relative z-10 max-w-3xl mx-auto">
                     <span class="inline-block px-4 py-1.5 mb-3 text-xs font-black tracking-wider text-hf-purple-900 uppercase bg-hf-yellow-400 border-2 border-hf-purple-900 rounded-full shadow-hard-sm">
-                        TENTANG HARFEST 2026
+                        TENTANG HARFEST {{ harfest_year() }}
                     </span>
 
                     <h2 class="font-sans font-black text-2xl sm:text-4xl text-hf-yellow-400 uppercase tracking-tight mb-4">
@@ -554,7 +546,7 @@
                     </div>
                     <h4 class="font-sans font-black text-lg text-hf-pink-400 uppercase mb-2">Transfer Bayar</h4>
                     <p class="text-xs text-purple-200 font-sans font-medium">
-                        Lakukan transfer tepat sesuai nominal ke rekening BCA atau scan QRIS panitia sebelum 24 jam.
+                        Lakukan transfer tepat sesuai nominal ke rekening BCA atau scan QRIS panitia dalam {{ config('harfest.payment_deadline_minutes') }} menit.
                     </p>
                 </div>
 
@@ -607,13 +599,11 @@
             </h2>
 
             <p class="text-sm sm:text-lg text-pink-100 font-sans max-w-xl mx-auto mb-8 font-semibold">
-                Amankan tiketmu sekarang juga dan jadilah bagian dari malam bersejarah festival musik kampus Harkat Negeri Fest 2026!
+                Amankan tiketmu sekarang juga dan jadilah bagian dari malam bersejarah festival musik kampus Harkat Negeri Fest {{ harfest_year() }}!
             </p>
 
             <x-button href="#tiket" variant="primary" size="lg" class="shadow-hard-lg group">
-                <svg class="w-6 h-6 mr-2 text-hf-purple-900 flex-shrink-0 fill-current" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.025a.75.75 0 00-.914.593 8.462 8.462 0 001.077 5.86 8.441 8.441 0 004.832 3.82c.404.116.828.175 1.255.175a8.437 8.437 0 006.012-2.529 8.47 8.47 0 002.39-5.998c0-3.327-1.921-6.208-4.707-7.61a.75.75 0 00-.986.345 5.962 5.962 0 01-2.597 2.602zM12 10.5a3.75 3.75 0 00-3.75 3.75c0 .647.164 1.256.452 1.788a.75.75 0 001.298-.75A2.25 2.25 0 019.75 14.25a2.25 2.25 0 014.5 0c0 .388-.098.753-.272 1.072a.75.75 0 101.32.716c.45-.828.702-1.78.702-2.788A3.75 3.75 0 0012 10.5z" clip-rule="evenodd" />
-                </svg>
+                <x-icon name="ticket" class="mr-2" />
                 <span>BELI TIKET SEKARANG</span>
             </x-button>
         </div>

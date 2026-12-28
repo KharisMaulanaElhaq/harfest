@@ -19,7 +19,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('admin.payment-settings.edit') }}"
                    class="px-3 py-1.5 rounded-xl border-2 border-hf-purple-900 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 text-xs font-display shadow-hard-xs transition-colors">
-                    🏦 Atur Rekening & QRIS
+                    <x-icon name="landmark" class="mr-1.5" /> Atur Rekening & QRIS
                 </a>
 
                 <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-300 text-xs font-display">
@@ -77,7 +77,7 @@
                                     </span>
                                     @if ($payment->order->student_id)
                                         <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-pink-100 text-hf-pink-600 border border-pink-200">
-                                            🎓 CIVITAS
+                                            CIVITAS
                                         </span>
                                     @endif
                                 </td>
@@ -132,7 +132,7 @@
                                     <a href="{{ route('admin.payments.show', $payment->id) }}" 
                                        class="inline-flex items-center gap-1 px-3 py-1.5 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-xs btn-press">
                                         <span>Periksa</span>
-                                        <span>→</span>
+                                        <x-icon name="arrow-right" />
                                     </a>
                                 </td>
                             </tr>
@@ -140,7 +140,7 @@
                             <tr>
                                 <td colspan="8" class="p-10 text-center">
                                     <div class="max-w-sm mx-auto space-y-2">
-                                        <span class="text-4xl block">✨</span>
+                                        <span class="text-4xl block"><x-icon name="circle-check" /></span>
                                         <h3 class="font-display text-lg text-hf-purple-900 uppercase">
                                             Tidak Ada Pembayaran
                                         </h3>

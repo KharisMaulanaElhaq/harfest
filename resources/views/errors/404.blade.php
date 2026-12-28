@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>404 - Halaman Tidak Ditemukan • Harfest 2026</title>
+    <title>404 - Halaman Tidak Ditemukan • Harfest</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
             <div class="relative inline-block animate-bounce" style="animation-duration: 2.2s;">
                 <x-mascot type="blob" size="lg" />
                 <span class="absolute -top-3 -right-6 bg-hf-yellow-400 text-hf-purple-900 font-display text-sm px-3 py-1 rounded-full border-2 border-hf-purple-900 shadow-hard-sm uppercase -rotate-6">
-                    Nyasar ya? 😅
+                    Nyasar ya?
                 </span>
             </div>
         </div>
@@ -37,16 +37,16 @@
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="{{ url('/') }}" class="inline-flex items-center justify-center font-display uppercase tracking-wide text-sm sm:text-base px-6 py-3 rounded-2xl bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 shadow-hard hover:shadow-hard-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                    🏠 Panggung Utama (Home)
+                    <x-icon name="house" class="mr-1.5" /> Panggung Utama (Home)
                 </a>
                 <a href="{{ route('tickets.index') }}" class="inline-flex items-center justify-center font-display uppercase tracking-wide text-sm sm:text-base px-6 py-3 rounded-2xl bg-hf-pink-500 text-white border-3 border-hf-purple-900 shadow-hard hover:shadow-hard-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                    🎫 Beli Tiket Harfest
+                    <x-icon name="ticket" class="mr-1.5" /> Beli Tiket Harfest
                 </a>
             </div>
         </div>
 
         <p class="mt-6 text-xs text-purple-200">
-            Harfest 2026 • Universitas Harkat Negeri
+            Harfest • Universitas Harkat Negeri
         </p>
     </div>
 </body>

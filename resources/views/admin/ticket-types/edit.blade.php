@@ -7,7 +7,7 @@
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.ticket-types.index') }}" 
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-white hover:bg-slate-50 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-xs">
-                <span>← Kembali ke Daftar Tiket</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Kembali ke Daftar Tiket</span>
             </a>
         </div>
 
@@ -86,7 +86,7 @@
                 <div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-300 space-y-4">
                     <div>
                         <span class="font-display text-xs uppercase tracking-wider text-hf-purple-900 block">
-                            ⏰ Jadwal Jual Tiket Ini (Opsional, untuk Early Bird / Presale)
+                            Jadwal Jual Tiket Ini (Opsional, untuk Early Bird / Presale)
                         </span>
                         <span class="text-[10px] text-slate-500 block mt-1">
                             Kosongkan untuk mengikuti jadwal penjualan event. Tiket otomatis ditutup saat kuota habis atau tanggal selesai lewat.
@@ -135,7 +135,7 @@
                         <input type="checkbox" id="requires_student_id" name="requires_student_id" value="1" {{ old('requires_student_id', $ticketType->requires_student_id) ? 'checked' : '' }}
                                class="w-5 h-5 rounded text-hf-purple-900 focus:ring-hf-yellow-400">
                         <label for="requires_student_id" class="text-xs font-sans text-purple-950 font-bold cursor-pointer">
-                            🎓 Khusus Civitas Akademika (Wajib input NIM dan unggah foto KTM saat pesan)
+                            Khusus Civitas Akademika (Wajib input NIM dan unggah foto KTM saat pesan)
                         </label>
                     </div>
 
@@ -151,7 +151,7 @@
                 <div class="pt-4 flex items-center gap-3">
                     <button type="submit" 
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
-                        💾 Simpan Perubahan Tiket
+                        <x-icon name="save" class="mr-1.5" /> Simpan Perubahan Tiket
                     </button>
                     <a href="{{ route('admin.ticket-types.index') }}" class="px-4 py-3 text-xs font-display text-slate-500 hover:text-slate-800">
                         Batal

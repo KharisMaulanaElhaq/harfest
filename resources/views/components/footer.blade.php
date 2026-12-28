@@ -10,7 +10,7 @@
                     <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest Logo" class="h-14 w-auto object-contain drop-shadow-[2px_2px_0_#4D0570]">
                 </a>
                 <p class="text-sm font-sans text-purple-200 max-w-sm leading-relaxed">
-                    <strong>Harkat Negeri Fest (Harfest) 2026</strong> adalah panggung pesta musik kampus tahunan Universitas Harkat Negeri in collaboration with <strong>Jendela Creative Corps</strong>. Rayakan keberagaman karya dan energi anak muda!
+                    <strong>Harkat Negeri Fest (Harfest) {{ harfest_year() }}</strong> adalah panggung pesta musik kampus tahunan Universitas Harkat Negeri in collaboration with <strong>Jendela Creative Corps</strong>. Rayakan keberagaman karya dan energi anak muda!
                 </p>
                 <div class="flex items-center gap-4 pt-2">
                     <x-mascot type="blob" size="sm" />
@@ -24,10 +24,10 @@
                     Navigasi Event
                 </h4>
                 <ul class="space-y-2 text-sm font-sans font-medium">
-                    <li><a href="{{ url('/') }}" class="hover:text-hf-yellow-400 transition-colors">✦ Beranda Utama</a></li>
-                    <li><a href="{{ url('/#lineup') }}" class="hover:text-hf-yellow-400 transition-colors">✦ Lineup Bintang Tamu</a></li>
-                    <li><a href="{{ url('/#tiket') }}" class="hover:text-hf-yellow-400 transition-colors">✦ Informasi & Beli Tiket</a></li>
-                    <li><a href="{{ url('/orders') }}" class="hover:text-hf-yellow-400 transition-colors">✦ Cek Status Pesanan</a></li>
+                    <li><a href="{{ url('/') }}" class="hover:text-hf-yellow-400 transition-colors">Beranda Utama</a></li>
+                    <li><a href="{{ url('/#lineup') }}" class="hover:text-hf-yellow-400 transition-colors">Lineup Bintang Tamu</a></li>
+                    <li><a href="{{ url('/#tiket') }}" class="hover:text-hf-yellow-400 transition-colors">Informasi & Beli Tiket</a></li>
+                    <li><a href="{{ url('/orders') }}" class="hover:text-hf-yellow-400 transition-colors">Cek Status Pesanan</a></li>
                 </ul>
             </div>
 
@@ -43,7 +43,7 @@
                    target="_blank" 
                    rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-2xl border-3 border-hf-purple-900 shadow-hard-sm font-display text-sm tracking-wide btn-press hover:bg-emerald-600">
-                    <span>💬 WhatsApp Panitia</span>
+                    <span><x-icon name="message-circle" class="mr-1.5" /> WhatsApp Panitia</span>
                     <span class="text-xs bg-emerald-700 px-2 py-0.5 rounded-full font-sans">{{ config('harfest.contact_whatsapp') }}</span>
                 </a>
             </div>
@@ -52,7 +52,7 @@
         <!-- Bottom Copyright -->
         <div class="mt-10 pt-6 border-t-2 border-purple-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-purple-300 font-sans gap-3">
             <p>© {{ date('Y') }} Harfest - Universitas Harkat Negeri. All rights reserved.</p>
-            <p class="font-bold text-hf-yellow-400">Created with 💜 for Harfest Campus Concert</p>
+            <p class="font-bold text-hf-yellow-400">Created for Harfest Campus Concert</p>
         </div>
     </div>
 </footer>

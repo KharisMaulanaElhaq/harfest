@@ -58,7 +58,7 @@
             @endphp
             @if ($headliner)
                 <div class="p-2.5 bg-yellow-50 border-2 border-dashed border-yellow-300 rounded-2xl flex items-center gap-2 my-3">
-                    <span class="text-base">⭐</span>
+                    <span class="text-base"><x-icon name="star" /></span>
                     <div class="text-xs font-sans">
                         <span class="text-gray-500 font-bold">Headliner:</span>
                         <strong class="text-hf-purple-900 font-black ml-1">{{ $headliner->name }}</strong>

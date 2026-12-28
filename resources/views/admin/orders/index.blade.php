@@ -12,7 +12,7 @@
                         Daftar Semua Pesanan
                     </h2>
                     <p class="text-xs text-slate-500 font-sans mt-0.5">
-                        Filter, cari, dan pantau status transaksi pemesanan konser Harfest 2026.
+                        Filter, cari, dan pantau status transaksi pemesanan konser {{ $currentAdminEvent?->name ?? 'Harfest '.harfest_year() }}.
                     </p>
                 </div>
 
@@ -20,7 +20,7 @@
                 <div>
                     <a href="{{ route('admin.orders.export', request()->query()) }}" 
                        class="inline-flex items-center gap-2 px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-display text-xs uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
-                        <span>📥</span>
+                        <x-icon name="download" />
                         <span>Ekspor CSV (Excel)</span>
                     </a>
                 </div>
@@ -32,7 +32,7 @@
                 <div class="sm:col-span-8">
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            🔍
+                            <x-icon name="search" />
                         </span>
                         <input type="text" 
                                name="q" 
@@ -125,14 +125,14 @@
                                         <a href="{{ route('admin.payments.show', $order->latestPayment->id) }}" 
                                            class="inline-flex items-center gap-1 px-2.5 py-1 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-[11px] uppercase rounded-lg border border-hf-purple-900">
                                             <span>Bukti</span>
-                                            <span>→</span>
+                                            <x-icon name="arrow-right" />
                                         </a>
                                     @elseif ($order->status === \App\Enums\OrderStatus::Paid)
                                         <a href="{{ route('orders.tickets', $order->booking_code) }}" 
                                            target="_blank"
                                            class="inline-flex items-center gap-1 px-2.5 py-1 bg-hf-purple-900 text-hf-yellow-400 font-display text-[11px] uppercase rounded-lg">
                                             <span>Tiket</span>
-                                            <span>↗</span>
+                                            <x-icon name="arrow-up-right" />
                                         </a>
                                     @else
                                         <span class="text-slate-400 text-[11px] italic">-</span>

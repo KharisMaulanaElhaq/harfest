@@ -10,7 +10,7 @@
 <!-- Video: Hero Background & Kenangan Konser -->
 <div class="space-y-4 pt-4 border-t-2 border-slate-100">
     <h3 class="font-display text-base text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-2 flex items-center gap-2">
-        <span>🎬</span> Video Latar & Kenangan Konser
+        <x-icon name="video" /> Video Latar & Kenangan Konser
     </h3>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -29,7 +29,7 @@
                     <button type="submit" form="delete-event-video" name="video_path" value="{{ $currentEvent->hero_video }}"
                             onclick="return confirm('Hapus video latar ini?');"
                             class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-300 cursor-pointer">
-                        🗑 Hapus video latar
+                        <x-icon name="trash-2" class="mr-1.5" /> Hapus video latar
                     </button>
                 </div>
             @endif
@@ -69,7 +69,7 @@
                             <button type="submit" form="delete-event-video" name="video_path" value="{{ $memoryVideoPath }}"
                                     onclick="return confirm('Hapus video kenangan ini?');"
                                     class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-300 cursor-pointer">
-                                🗑 Hapus
+                                <x-icon name="trash-2" class="mr-1.5" /> Hapus
                             </button>
                         </div>
                     @endforeach

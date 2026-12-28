@@ -7,7 +7,7 @@
             <!-- Breadcrumbs / Back button -->
             <div class="mb-6">
                 <a href="{{ route('tickets.index') }}" class="inline-flex items-center gap-2 font-display text-xs sm:text-sm text-hf-yellow-400 hover:text-white bg-hf-purple-900/90 px-4 py-2 rounded-xl border-2 border-hf-purple-900 shadow-hard-sm">
-                    <span>← Ganti Kategori Tiket</span>
+                    <span><x-icon name="arrow-left" class="mr-1.5" /> Ganti Kategori Tiket</span>
                 </a>
             </div>
 
@@ -63,7 +63,7 @@
                     @if ($errors->has('event') || $errors->has('order') || $errors->any())
                         <div class="p-4 bg-rose-50 text-rose-900 border-2 border-rose-500 rounded-2xl text-xs sm:text-sm font-sans space-y-1">
                             <p class="font-bold flex items-center gap-2">
-                                <span>⚠️</span>
+                                <x-icon name="triangle-alert" />
                                 <span>Pesanan tidak dapat diproses:</span>
                             </p>
                             <ul class="list-disc list-inside space-y-0.5">
@@ -131,7 +131,7 @@
 
                         <!-- Ticket Count Indicator -->
                         <p class="text-xs text-purple-700 font-sans font-medium mt-2">
-                            🎟️ Pesanan ini akan menghasilkan: <strong x-text="qty * {{ $ticketType->people_per_ticket }}"></strong> E-Tiket QR individual (1 tiket per orang).
+                            <x-icon name="ticket" class="mr-1.5" /> Pesanan ini akan menghasilkan: <strong x-text="qty * {{ $ticketType->people_per_ticket }}"></strong> E-Tiket QR individual (1 tiket per orang).
                         </p>
                     </div>
 
@@ -139,7 +139,7 @@
                     @if ($ticketType->requires_student_id)
                         <div class="p-5 bg-pink-50 rounded-2xl border-3 border-dashed border-hf-pink-500 space-y-4">
                             <div class="flex items-center gap-2 text-hf-pink-500 font-display text-lg">
-                                <span>🎓</span>
+                                <x-icon name="graduation-cap" />
                                 <span>Verifikasi Civitas Akademika</span>
                             </div>
                             <p class="text-xs text-gray-600 font-sans">
@@ -205,11 +205,11 @@
                         <button type="submit" 
                                 class="w-full py-4 bg-hf-yellow-400 text-hf-purple-900 border-3 border-hf-purple-900 rounded-2xl font-display text-lg sm:text-xl uppercase tracking-wider shadow-hard-lg btn-press hover:bg-hf-yellow-500 active:bg-hf-yellow-400 flex items-center justify-center gap-2">
                             <span>Lanjut ke Pembayaran</span>
-                            <span>🔥</span>
+                            <x-icon name="arrow-right" />
                         </button>
 
                         <p class="text-center text-xs text-gray-500 font-sans mt-3">
-                            Setelah tombol ditekan, kuota akan dikunci dan batas waktu pembayaran adalah 24 jam.
+                            Setelah tombol ditekan, kuota akan dikunci dan batas waktu pembayaran adalah {{ config('harfest.payment_deadline_minutes') }} menit.
                         </p>
                     </div>
 

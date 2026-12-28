@@ -41,14 +41,14 @@
                         </div>
                         <!-- Sparkle sticker -->
                         <div class="absolute -top-3 -right-2 bg-hf-yellow-400 text-hf-purple-900 font-sans font-black text-[10px] px-2.5 py-0.5 rounded-full border-2 border-hf-purple-900 shadow-hard-sm uppercase transform rotate-6">
-                            ★ Headliner
+                            Headliner
                         </div>
                     </div>
 
                     <!-- Details -->
                     <div class="flex-grow space-y-3">
                         <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-hf-pink-500 text-white font-sans font-black text-xs uppercase tracking-wider rounded-full border border-hf-purple-900">
-                            <span>🔥 Bintang Tamu Utama</span>
+                            <span>Bintang Tamu Utama</span>
                         </div>
 
                         <h3 class="font-sans font-black text-3xl sm:text-4xl lg:text-5xl text-hf-yellow-400 tracking-tight uppercase leading-tight">
@@ -87,7 +87,7 @@
 
             <div class="relative z-10 max-w-md mx-auto space-y-4">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-hf-yellow-400 text-hf-purple-900 font-sans font-black text-xs uppercase tracking-wider rounded-full border-2 border-hf-purple-900 shadow-hard-sm">
-                    <span>✨ BINTANG TAMU UTAMA</span>
+                    <span>BINTANG TAMU UTAMA</span>
                 </div>
 
                 <div class="w-24 h-24 mx-auto rounded-3xl bg-hf-purple-950 border-3 border-hf-pink-500 flex items-center justify-center shadow-hard">
@@ -99,7 +99,7 @@
                 </h3>
 
                 <p class="text-xs sm:text-sm text-pink-200 font-sans font-semibold leading-relaxed">
-                    Siap-siap dibuat kagum! Musisi nasional papan atas siap memeriahkan panggung utama Harfest 2026. Pantau terus update selanjutnya!
+                    Siap-siap dibuat kagum! Musisi nasional papan atas siap memeriahkan panggung utama Harfest {{ harfest_year() }}. Pantau terus update selanjutnya!
                 </p>
             </div>
         </div>

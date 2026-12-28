@@ -8,7 +8,7 @@
         <div class="bg-white p-4 sm:p-5 rounded-2xl border-3 border-hf-purple-900 shadow-hard-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-display uppercase bg-purple-100 text-hf-purple-900 border border-purple-200 mb-1">
-                    🎪 Event Kerja Aktif: {{ $event->name }}
+                    <x-icon name="calendar-days" class="mr-1.5" /> Event Kerja Aktif: {{ $event->name }}
                 </span>
                 <h2 class="font-display text-xl text-hf-purple-900 uppercase">
                     Rekening Transfer & QRIS Panitia
@@ -20,7 +20,7 @@
 
             <a href="{{ route('admin.payments.index') }}"
                class="inline-flex items-center gap-2 font-display text-xs text-hf-purple-900 bg-slate-50 hover:bg-slate-100 px-4 py-2.5 rounded-xl border-2 border-hf-purple-900 shadow-hard-xs shrink-0">
-                <span>← Verifikasi Bayar</span>
+                <span><x-icon name="arrow-left" class="mr-1.5" /> Verifikasi Bayar</span>
             </a>
         </div>
 
@@ -33,7 +33,7 @@
                 <!-- Bank Transfer Settings -->
                 <div class="space-y-4">
                     <h3 class="font-display text-base text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-2 flex items-center gap-2">
-                        <span>🏦</span> Rekening Transfer Bank
+                        <x-icon name="landmark" /> Rekening Transfer Bank
                     </h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -96,7 +96,7 @@
                          }
                      }">
                     <h3 class="font-display text-base text-hf-purple-900 uppercase border-b-2 border-slate-100 pb-2 flex items-center gap-2">
-                        <span>📱</span> QRIS Panitia Harfest
+                        <x-icon name="qr-code" /> QRIS Panitia Harfest
                     </h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
@@ -159,7 +159,7 @@
                 <div class="pt-4 border-t-2 border-slate-100 flex items-center justify-end gap-3">
                     <button type="submit"
                             class="px-6 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-sm uppercase tracking-wider rounded-xl border-2 border-hf-purple-900 shadow-hard-sm btn-press transition-all">
-                        💾 Simpan Pengaturan Pembayaran
+                        <x-icon name="save" class="mr-1.5" /> Simpan Pengaturan Pembayaran
                     </button>
                 </div>
             </form>

@@ -157,7 +157,7 @@
 <body>
 
     <div class="page-header">
-        <h1 class="header-title">{{ $event?->name ?? 'Harfest 2026' }}</h1>
+        <h1 class="header-title">{{ $event?->name ?? 'Harfest '.harfest_year() }}</h1>
         <div class="header-subtitle">
             E-Tiket Resmi Konser Kampus Universitas Harkat Negeri • Kode Pesanan: <strong>{{ $order->booking_code }}</strong>
         </div>
@@ -182,9 +182,9 @@
                                 <td class="info-col">
                                     <div class="info-label">Tanggal & Waktu:</div>
                                     <div class="info-val">
-                                        {{ $event?->event_date?->translatedFormat('l, d F Y') ?? 'Sabtu, 28 November 2026' }}
+                                        {{ $event?->event_date?->translatedFormat('l, d F Y') ?? 'Segera diumumkan' }}
                                     </div>
-                                    <div style="font-size: 9px; color: #666;">Open Gate: 14:00 WIB</div>
+                                    <div style="font-size: 9px; color: #666;">{{ $event?->event_date ? 'Open Gate: '.$event->event_date->copy()->subHour()->format('H:i').' WIB' : 'Jadwal menyusul' }}</div>
                                 </td>
                                 <td class="info-col">
                                     <div class="info-label">Lokasi Acara:</div>

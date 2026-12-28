@@ -24,7 +24,7 @@
                     <img src="{{ asset('images/brand/harfest-logo.png') }}" alt="Harfest" class="h-8 w-auto">
                     <div>
                         <span class="font-sans font-black text-lg text-hf-purple-900 tracking-wider block leading-none">
-                            {{ $event?->name ?? 'HARFEST 2026' }}
+                            {{ $event?->name ?? 'HARFEST '.harfest_year() }}
                         </span>
                         <span class="font-sans text-[10px] text-hf-pink-500 font-bold uppercase tracking-wider">
                             {{ $event?->tagline ?? 'Universitas Harkat Negeri' }}
@@ -56,9 +56,9 @@
             <div>
                 <span class="text-gray-500 block text-[10px] uppercase font-bold">Tanggal & Waktu:</span>
                 <strong class="text-slate-900 block font-bold">
-                    {{ $event?->event_date ? format_wib($event->event_date) : 'Sabtu, 28 November 2026, 14:00 WIB' }}
+                    {{ $event?->event_date ? format_wib($event->event_date) : 'Segera diumumkan' }}
                 </strong>
-                <span class="text-gray-600">Open Gate: 14:00 WIB | Show: 15:00 WIB</span>
+                <span class="text-gray-600">{{ $event?->event_date ? 'Open Gate: '.$event->event_date->copy()->subHour()->format('H:i').' WIB | Show: '.$event->event_date->format('H:i').' WIB' : 'Jadwal menyusul' }}</span>
             </div>
 
             <div>
@@ -75,7 +75,7 @@
             <span>1 tiket berlaku untuk 1 kali masuk (Gate Check-in)</span>
             <a href="{{ route('orders.tickets.single.pdf', ['order' => $order->booking_code, 'ticket' => $ticket->ticket_code]) }}" 
                class="no-print inline-flex items-center gap-1.5 px-3 py-1 bg-hf-purple-100 hover:bg-hf-purple-200 text-hf-purple-900 rounded-lg font-bold border border-hf-purple-900/30 transition-colors">
-                <span>📄</span>
+                <x-icon name="file-text" />
                 <span>Unduh PDF Tiket Ini</span>
             </a>
         </div>
@@ -124,7 +124,7 @@
         <div class="mt-2.5">
             @if ($ticket->is_used)
                 <span class="inline-flex items-center gap-1 px-3 py-1 bg-rose-500 text-white font-sans font-bold text-[11px] uppercase rounded-xl border border-hf-purple-900 shadow-xs">
-                    <span>⛔</span>
+                    <x-icon name="ban" />
                     <span>Sudah Digunakan</span>
                 </span>
                 <span class="text-[10px] text-gray-500 block mt-1 font-sans">
@@ -132,7 +132,7 @@
                 </span>
             @else
                 <span class="inline-flex items-center gap-1 px-3 py-1 bg-emerald-500 text-white font-sans font-bold text-[11px] uppercase rounded-xl border border-hf-purple-900 shadow-xs">
-                    <span>✅</span>
+                    <x-icon name="circle-check" />
                     <span>Siap Digunakan</span>
                 </span>
             @endif

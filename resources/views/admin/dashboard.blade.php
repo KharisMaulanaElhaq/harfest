@@ -4,6 +4,28 @@
 
     <div class="space-y-8">
 
+        <!-- TANGGAL EVENT -->
+        @if ($currentAdminEvent)
+            <div class="bg-white p-5 rounded-3xl border-3 border-hf-purple-900 shadow-hard flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-display uppercase tracking-wider text-slate-500 block">Tanggal Event</span>
+                    <h2 class="font-display text-xl text-hf-purple-900 uppercase">
+                        {{ format_wib($currentAdminEvent->event_date, 'l, d F Y, H:i') }}
+                    </h2>
+                    <p class="text-xs text-slate-500 font-sans mt-0.5">
+                        {{ $currentAdminEvent->name }} • {{ $currentAdminEvent->venue }}
+                    </p>
+                </div>
+
+                @can('is-admin')
+                    <a href="{{ route('admin.events.edit', $currentAdminEvent) }}#event_date"
+                       class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-2xl border-3 border-hf-purple-900 shadow-hard btn-press cursor-pointer">
+                        Atur Tanggal
+                    </a>
+                @endcan
+            </div>
+        @endif
+
         <!-- 1. STATS METRICS CARDS (HARFEST THEMED) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             
@@ -12,7 +34,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display uppercase tracking-wider text-slate-500">Total Pendapatan</span>
                     <span class="w-10 h-10 rounded-2xl bg-hf-yellow-400 text-hf-purple-900 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-xs text-xl">
-                        💰
+                        <x-icon name="wallet" />
                     </span>
                 </div>
                 <div class="mt-4">
@@ -20,7 +42,7 @@
                         Rp{{ number_format($totalRevenue, 0, ',', '.') }}
                     </span>
                     <span class="text-[11px] text-emerald-600 font-sans font-bold flex items-center gap-1 mt-1">
-                        <span>✓</span>
+                        <x-icon name="check" />
                         <span>Khusus dari {{ $paidOrdersCount }} pesanan lunas</span>
                     </span>
                 </div>
@@ -31,7 +53,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display uppercase tracking-wider text-slate-500">Tiket Terjual (Paid)</span>
                     <span class="w-10 h-10 rounded-2xl bg-hf-pink-500 text-white flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-xs text-xl">
-                        🎟️
+                        <x-icon name="ticket" />
                     </span>
                 </div>
                 <div class="mt-4">
@@ -51,7 +73,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display uppercase tracking-wider text-slate-500">Menunggu Verifikasi</span>
                     <span class="w-10 h-10 rounded-2xl bg-hf-blue-400 text-hf-purple-900 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-xs text-xl {{ $waitingVerificationCount > 0 ? 'animate-bounce' : '' }}">
-                        ⏳
+                        <x-icon name="clock" />
                     </span>
                 </div>
                 <div class="mt-4">
@@ -63,7 +85,7 @@
                     </div>
                     <span class="text-[11px] text-hf-purple-800 font-sans font-bold group-hover:underline flex items-center gap-1 mt-1">
                         <span>Periksa sekarang</span>
-                        <span>→</span>
+                        <x-icon name="arrow-right" />
                     </span>
                 </div>
             </a>
@@ -72,7 +94,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display uppercase tracking-wider text-slate-500">Menunggu Verifikasi</span>
                     <span class="w-10 h-10 rounded-2xl bg-hf-blue-400 text-hf-purple-900 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-xs text-xl">
-                        ⏳
+                        <x-icon name="clock" />
                     </span>
                 </div>
                 <div class="mt-4">
@@ -94,7 +116,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display uppercase tracking-wider text-slate-500">Transaksi Lunas</span>
                     <span class="w-10 h-10 rounded-2xl bg-emerald-400 text-emerald-950 flex items-center justify-center border-2 border-hf-purple-900 shadow-hard-xs text-xl">
-                        ✅
+                        <x-icon name="circle-check" />
                     </span>
                 </div>
                 <div class="mt-4">
@@ -117,7 +139,7 @@
                 <div class="bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard p-5 sm:p-6 space-y-4">
                     <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                         <div class="flex items-center gap-2">
-                            <span class="text-xl">📊</span>
+                            <span class="text-xl"><x-icon name="chart-column" /></span>
                             <h3 class="font-display text-base text-hf-purple-900 uppercase">
                                 Sisa Kuota Tiket
                             </h3>
@@ -127,7 +149,7 @@
                         <a href="{{ route('admin.ticket-types.index') }}" 
                            class="text-xs font-display text-hf-pink-600 hover:text-hf-pink-500 flex items-center gap-1">
                             <span>Kelola Tiket</span>
-                            <span>→</span>
+                            <x-icon name="arrow-right" />
                         </a>
                         @endcan
                     </div>
@@ -171,11 +193,11 @@
                     <div class="flex gap-2">
                         <a href="{{ route('admin.checkin.index') }}" 
                            class="flex-1 py-3 px-4 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-950 shadow-hard-xs text-center">
-                            📷 Buka Scanner Gate
+                            <x-icon name="scan-qr-code" class="mr-1.5" /> Buka Scanner Gate
                         </a>
                         <a href="{{ route('admin.orders.index') }}" 
                            class="flex-1 py-3 px-4 bg-hf-pink-500 hover:bg-hf-pink-600 text-white font-display text-xs uppercase rounded-xl border-2 border-hf-purple-950 shadow-hard-xs text-center">
-                            📦 Ekspor CSV Pesanan
+                            <x-icon name="download" class="mr-1.5" /> Ekspor CSV Pesanan
                         </a>
                     </div>
                 </div>
@@ -186,7 +208,7 @@
                 <div class="bg-white rounded-3xl border-3 border-hf-purple-900 shadow-hard p-5 sm:p-6 space-y-4">
                     <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                         <div class="flex items-center gap-2">
-                            <span class="text-xl">📦</span>
+                            <span class="text-xl"><x-icon name="shopping-bag" /></span>
                             <h3 class="font-display text-base text-hf-purple-900 uppercase">
                                 Pesanan Terbaru
                             </h3>
@@ -195,7 +217,7 @@
                         <a href="{{ route('admin.orders.index') }}" 
                            class="text-xs font-display text-hf-purple-900 hover:underline flex items-center gap-1">
                             <span>Lihat Semua Pesanan</span>
-                            <span>→</span>
+                            <x-icon name="arrow-right" />
                         </a>
                     </div>
 

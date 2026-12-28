@@ -14,6 +14,7 @@ class Payment extends Model
     protected $fillable = [
         'order_id',
         'proof_path',
+        'midtrans_transaction_id',
         'bank_name',
         'sender_name',
         'status',
@@ -28,6 +29,11 @@ class Payment extends Model
             'status' => PaymentStatus::class,
             'verified_at' => 'datetime',
         ];
+    }
+
+    public function isMidtrans(): bool
+    {
+        return $this->midtrans_transaction_id !== null;
     }
 
     public function order(): BelongsTo

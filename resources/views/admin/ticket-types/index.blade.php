@@ -17,7 +17,7 @@
             <div>
                 <a href="{{ route('admin.ticket-types.create') }}" 
                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-xs btn-press">
-                    <span>➕</span>
+                    <x-icon name="plus" />
                     <span>Tambah Kategori Tiket</span>
                 </a>
             </div>
@@ -52,18 +52,18 @@
                                     <span class="text-[11px] text-slate-500 line-clamp-1 max-w-xs">{{ $type->description }}</span>
                                     @if ($type->requires_student_id)
                                         <span class="inline-block mt-1 px-1.5 py-0.2 bg-pink-100 text-pink-700 font-bold rounded text-[10px]">
-                                            🎓 Wajib KTM Civitas
+                                            Wajib KTM Civitas
                                         </span>
                                     @endif
                                     @if ($type->sales_start_at || $type->sales_end_at)
                                         <span class="block mt-1 text-[10px] text-amber-700 font-bold">
-                                            ⏰ {{ $type->sales_start_at ? format_wib($type->sales_start_at, 'd M Y, H:i') : 'Sekarang' }}
+                                            <x-icon name="clock" class="mr-1.5" /> {{ $type->sales_start_at ? format_wib($type->sales_start_at, 'd M Y, H:i') : 'Sekarang' }}
                                             s/d {{ $type->sales_end_at ? format_wib($type->sales_end_at, 'd M Y, H:i') : 'kuota habis' }}
                                         </span>
                                     @endif
                                     @if ($type->opensAfter)
                                         <span class="block mt-1 text-[10px] text-amber-700 font-bold">
-                                            ↪ Dibuka setelah {{ $type->opensAfter->name }} habis
+                                            <x-icon name="corner-down-right" class="mr-1.5" /> Dibuka setelah {{ $type->opensAfter->name }} habis
                                         </span>
                                     @endif
                                 </td>
@@ -112,7 +112,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="text-rose-600 hover:text-rose-800 font-bold text-xs p-1">
-                                                    ✕
+                                                    <x-icon name="trash-2" />
                                                 </button>
                                             </form>
                                         @endif

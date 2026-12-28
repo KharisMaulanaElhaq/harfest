@@ -18,7 +18,7 @@
             <div>
                 <a href="{{ route('admin.events.create') }}" 
                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-hf-yellow-400 hover:bg-hf-yellow-500 text-hf-purple-900 font-display text-xs uppercase rounded-xl border-2 border-hf-purple-900 shadow-hard-xs btn-press cursor-pointer">
-                    <span>➕</span>
+                    <x-icon name="plus" />
                     <span>Tambah Edisi Baru</span>
                 </a>
             </div>
@@ -42,7 +42,7 @@
                                     <x-status-badge :status="$ev->status" />
                                     @if ($isWorkingEvent)
                                         <span class="px-2 py-0.5 bg-emerald-400 text-emerald-950 font-sans text-[10px] font-black uppercase rounded-md">
-                                            ⚡ Event Kerja Admin
+                                            Event Kerja Admin
                                         </span>
                                     @endif
                                 </div>
@@ -58,7 +58,7 @@
 
                             <a href="{{ route('events.show', $ev->slug) }}" target="_blank"
                                class="shrink-0 text-[11px] font-sans font-bold {{ $isWorkingEvent ? 'text-hf-yellow-400 hover:text-white' : 'text-purple-700 hover:underline' }}">
-                                Preview ↗
+                                Preview <x-icon name="arrow-up-right" />
                             </a>
                         </div>
 
@@ -68,6 +68,7 @@
                                 <div>
                                     <span class="text-[10px] uppercase font-bold text-slate-400 block">Tanggal Konser:</span>
                                     <strong>{{ $ev->event_date ? format_wib($ev->event_date) : 'Belum ditentukan' }}</strong>
+                                    <a href="{{ route('admin.events.edit', $ev) }}#event_date" class="block text-xs font-bold text-purple-700 hover:underline">Ubah tanggal</a>
                                 </div>
                                 <div>
                                     <span class="text-[10px] uppercase font-bold text-slate-400 block">Lokasi:</span>
@@ -94,9 +95,9 @@
                                 <div class="min-w-0 flex-grow">
                                     <p class="font-bold text-[11px] text-slate-800">Slug: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-purple-700">/events/{{ $ev->slug }}</code></p>
                                     <div class="flex gap-3 text-slate-500 text-[11px] mt-1">
-                                        <span>🎸 {{ $ev->bands_count }} Band</span>
-                                        <span>🎟️ {{ $ev->ticket_types_count }} Tiket</span>
-                                        <span>📦 {{ $ev->orders_count }} Pesanan</span>
+                                        <span><x-icon name="music" class="mr-1.5" /> {{ $ev->bands_count }} Band</span>
+                                        <span><x-icon name="ticket" class="mr-1.5" /> {{ $ev->ticket_types_count }} Tiket</span>
+                                        <span><x-icon name="shopping-bag" class="mr-1.5" /> {{ $ev->orders_count }} Pesanan</span>
                                     </div>
                                 </div>
                             </div>
@@ -126,7 +127,7 @@
                             <!-- Edit Button -->
                             <a href="{{ route('admin.events.edit', $ev->id) }}" 
                                class="px-3 py-1.5 bg-hf-yellow-400 text-hf-purple-900 font-display text-xs uppercase rounded-xl border border-hf-purple-900 hover:bg-hf-yellow-500">
-                                ✏️ Edit
+                                <x-icon name="pencil" class="mr-1.5" /> Edit
                             </a>
 
                             <!-- Duplicate Button -->
@@ -135,7 +136,7 @@
                                 @csrf
                                 <button type="submit" 
                                         class="px-3 py-1.5 bg-purple-100 text-hf-purple-900 hover:bg-purple-200 font-display text-xs uppercase rounded-xl border border-purple-300">
-                                    📋 Duplikat
+                                    <x-icon name="copy" class="mr-1.5" /> Duplikat
                                 </button>
                             </form>
 
@@ -145,7 +146,7 @@
                                     @csrf
                                     <button type="submit" 
                                             class="px-3 py-1.5 bg-emerald-100 text-emerald-900 hover:bg-emerald-200 font-display text-xs uppercase rounded-xl border border-emerald-300">
-                                        ⚡ Buka Kerja
+                                        Buka Kerja
                                     </button>
                                 </form>
                             @endif

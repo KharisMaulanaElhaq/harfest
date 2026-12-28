@@ -66,7 +66,7 @@
                                     {{ $item->name }}
                                 </span>
                                 @if ($isSelected)
-                                    <span class="text-xs text-hf-yellow-400">✓</span>
+                                    <span class="text-xs text-hf-yellow-400"><x-icon name="check" /></span>
                                 @endif
                             </div>
                             <span class="text-[10px] text-purple-300 block">
